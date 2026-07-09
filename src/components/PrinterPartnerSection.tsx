@@ -1,4 +1,5 @@
 import { Check, ArrowRight } from "lucide-react";
+import { asset } from "@/lib/assets";
 
 export default function PrinterPartnerSection() {
   const benefits = [
@@ -51,7 +52,7 @@ export default function PrinterPartnerSection() {
         <div className="lg:col-span-5 flex justify-center items-center relative py-6">
           <div className="w-full max-w-[430px] rounded-2xl overflow-hidden shadow-warm-lg border border-border-warm bg-white select-none">
             <img 
-              src="/printer_mockup.png" 
+              src={asset("/printer_mockup.png")} 
               alt="Invitee Partner Web App Printer Dashboard and mobile invite mockup" 
               className="w-full h-auto object-cover" 
             />

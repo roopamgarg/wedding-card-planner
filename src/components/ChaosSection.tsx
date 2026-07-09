@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
+import { asset } from "@/lib/assets";
 
 export default function ChaosSection() {
   const cards = [
@@ -238,7 +239,7 @@ export default function ChaosSection() {
           {/* Party Popper Image */}
           <div className="w-full h-[95px] flex items-center justify-center overflow-hidden">
             <img 
-              src="/chaos_popper.png" 
+              src={asset("/chaos_popper.png")} 
               alt="Party popper confetti" 
               className="max-h-full max-w-full object-contain" 
             />

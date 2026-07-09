@@ -12,6 +12,7 @@ import {
   Sliders,
   Palette
 } from "lucide-react";
+import { asset } from "@/lib/assets";
 
 export default function WorkflowSection() {
   const [activeStep, setActiveStep] = useState(0);
@@ -346,10 +347,10 @@ export default function WorkflowSection() {
                         <img 
                           src={
                             selectedTheme === "royal" 
-                              ? "/reception_invite.png" 
+                              ? asset("/reception_invite.png") 
                               : selectedTheme === "marigold" 
-                              ? "/haldi_invite.png" 
-                              : "/sangeet_invite.png"
+                              ? asset("/haldi_invite.png") 
+                              : asset("/sangeet_invite.png")
                           } 
                           alt="Live theme preview" 
                           className="w-full h-full object-cover relative z-10" 
@@ -415,7 +416,7 @@ export default function WorkflowSection() {
                         {/* Final invite cover layout */}
                         <div className="w-full h-full relative overflow-hidden">
                           <img 
-                            src="/wedding_invite.png" 
+                            src={asset("/wedding_invite.png")} 
                             alt="Final Invitation Preview" 
                             className="w-full h-full object-cover" 
                           />

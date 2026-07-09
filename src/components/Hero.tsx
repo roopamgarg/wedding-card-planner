@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { asset } from "@/lib/assets";
 import { 
   Play, 
   ArrowRight, 
@@ -188,7 +189,7 @@ export default function Hero() {
           className="block md:hidden w-full max-w-lg mx-auto z-10 rounded-[20px] overflow-hidden border border-border-warm shadow-warm bg-white"
         >
           <img 
-            src="/hero_mockup_mobile.png" 
+            src={asset("/hero_mockup_mobile.png")} 
             alt="Invitee Wedding Dashboard Mockup Preview" 
             className="w-full h-auto object-cover" 
           />

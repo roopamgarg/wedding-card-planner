@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { asset } from "@/lib/assets";
 
 export default function TemplateGallery() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -10,25 +11,25 @@ export default function TemplateGallery() {
       id: "haldi",
       title: "Haldi Theme",
       description: "Warm ivory and yellow floral motif",
-      img: "/haldi_invite.png"
+      img: asset("/haldi_invite.png")
     },
     {
       id: "sangeet",
       title: "Sangeet Theme",
       description: "Dark emerald and gold luxury",
-      img: "/sangeet_invite.png"
+      img: asset("/sangeet_invite.png")
     },
     {
       id: "wedding",
       title: "Wedding Theme",
       description: "Ivory floral with classical arches",
-      img: "/wedding_invite.png"
+      img: asset("/wedding_invite.png")
     },
     {
       id: "reception",
       title: "Reception Theme",
       description: "Deep burgundy and gold heritage",
-      img: "/reception_invite.png"
+      img: asset("/reception_invite.png")
     }
   ];
 
