@@ -1,6 +1,3 @@
-"use client";
-
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
   Play, 
@@ -12,8 +9,6 @@ import {
   CheckSquare, 
   Bell, 
   Settings, 
-  Check, 
-  Clock, 
   Lock,
   TrendingUp,
   Heart
@@ -84,7 +79,7 @@ export default function Hero() {
         transition={{ duration: 0.7, delay: 0.4 }}
         className="flex flex-wrap justify-center items-center gap-4 mb-16"
       >
-        <Link
+        <a
           href="https://calendly.com/hello-viralengine/30min"
           target="_blank"
           rel="noopener noreferrer"
@@ -92,9 +87,9 @@ export default function Hero() {
         >
           Get a quote
           <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
-        </Link>
+        </a>
         
-        <Link
+        <a
           href="#how-it-works"
           className="group inline-flex items-center gap-2 px-6 py-4 text-base font-semibold text-charcoal hover:text-primary transition-colors duration-300"
         >
@@ -102,7 +97,7 @@ export default function Hero() {
             <Play className="h-4.5 w-4.5 fill-current ml-0.5" />
           </span>
           See How It Works
-        </Link>
+        </a>
       </motion.div>
 
       {/* 6. Dashboard Mockup & Floating Cards Area */}

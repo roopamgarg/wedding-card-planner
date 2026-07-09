@@ -1,7 +1,4 @@
-"use client";
-
 import { useRef } from "react";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -64,13 +61,13 @@ export default function TemplateGallery() {
           </p>
           
           <div className="flex items-center gap-4">
-            <Link
+            <a
               href="#explore-all"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-warm hover:bg-primary-dark transition-all duration-300"
             >
               Explore Templates
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </a>
             
             {/* Carousel navigation controls inside left panel */}
             <div className="flex gap-2">

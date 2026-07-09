@@ -1,8 +1,4 @@
-"use client";
-
-import { Check, ArrowRight, Laptop, Smartphone, TrendingUp, BarChart3 } from "lucide-react";
-import Link from "next/link";
-import { motion } from "framer-motion";
+import { Check, ArrowRight } from "lucide-react";
 
 export default function PrinterPartnerSection() {
   const benefits = [
@@ -39,7 +35,7 @@ export default function PrinterPartnerSection() {
           </ul>
           
           <div className="pt-2">
-            <Link
+            <a
               href="https://calendly.com/hello-viralengine/30min"
               target="_blank"
               rel="noopener noreferrer"
@@ -47,7 +43,7 @@ export default function PrinterPartnerSection() {
             >
               Get a quote
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </a>
           </div>
         </div>
 

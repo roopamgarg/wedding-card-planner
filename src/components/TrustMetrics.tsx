@@ -1,6 +1,4 @@
-"use client";
-
-import { Award, CheckCircle, Users2, Star } from "lucide-react";
+import { CheckCircle, Users2, Star, Send } from "lucide-react";
 
 export default function TrustMetrics() {
   const metrics = [
@@ -44,6 +42,3 @@ export default function TrustMetrics() {
     </div>
   );
 }
-
-// Dummy Icon for compile support since 'Send' is imported/referenced in object but missing in imports
-import { Send } from "lucide-react";
