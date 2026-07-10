@@ -1,8 +1,15 @@
-// Placeholder — real login view lands in INV-021.
-export default function LoginPage() {
+import AuthSplitLayout from "@/components/views/auth/AuthSplitLayout";
+import AuthForm from "@/components/views/auth/AuthForm";
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ redirect?: string }>;
+}) {
+  const { redirect } = await searchParams;
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="font-serif text-3xl text-primary">Log in to Invitee</h1>
-    </main>
+    <AuthSplitLayout>
+      <AuthForm mode="login" redirectTo={redirect} />
+    </AuthSplitLayout>
   );
 }

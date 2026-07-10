@@ -19,10 +19,10 @@ test.describe("route groups", () => {
 
   test("auth, app, and public routes respond", async ({ page }) => {
     await page.goto("/login");
-    await expect(page.getByRole("heading", { name: /Log in to Invitee/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome back/ })).toBeVisible();
 
     await page.goto("/signup");
-    await expect(page.getByRole("heading", { name: /Create your Invitee account/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome to Invitee/ })).toBeVisible();
 
     await page.goto("/i/some-token");
     await expect(page.getByRole("heading", { name: /You’re invited/ })).toBeVisible();

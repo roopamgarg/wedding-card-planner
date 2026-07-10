@@ -16,9 +16,9 @@ test.describe("auth middleware", () => {
 
   test("login and signup are reachable without a session", async ({ page }) => {
     await page.goto("/login");
-    await expect(page.getByRole("heading", { name: /Log in/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome back/ })).toBeVisible();
     await page.goto("/signup");
-    await expect(page.getByRole("heading", { name: /Create your/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Welcome to Invitee/ })).toBeVisible();
   });
 
   test("auth API is mounted", async ({ request }) => {

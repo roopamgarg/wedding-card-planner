@@ -6,9 +6,9 @@ import { expect, test } from "@playwright/test";
 test.describe("landing→app brand continuity", () => {
   test("auth screens use brand serif and burgundy", async ({ page }) => {
     await page.goto("/login");
-    const h1 = page.getByRole("heading", { name: /Log in/ });
-    await expect(h1).toBeVisible();
-    const { fontFamily, color } = await h1.evaluate((el) => {
+    const wordmark = page.getByText("Invitee", { exact: true });
+    await expect(wordmark).toBeVisible();
+    const { fontFamily, color } = await wordmark.evaluate((el) => {
       const s = getComputedStyle(el);
       return { fontFamily: s.fontFamily, color: s.color };
     });
