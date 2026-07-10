@@ -22,10 +22,10 @@ todos:
     status: completed
   - id: inv-007
     content: "INV-007: Remove static export; add Vercel config and retire GitHub Pages workflow"
-    status: pending
+    status: completed
   - id: inv-008
     content: "INV-008: Add .env.example and document required environment variables"
-    status: pending
+    status: completed
   - id: inv-009
     content: "INV-009: CANCELLED — no empty MVC scaffold; folders created with first file"
     status: cancelled

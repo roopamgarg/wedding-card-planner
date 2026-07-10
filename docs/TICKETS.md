@@ -14,8 +14,8 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-065 | Test infra: Vitest + Playwright + gate | W1 | 064 | completed |
 | INV-005 | packages/db workspace | W1 | 004, 064 | completed |
 | INV-006 | Prisma schema + initial migration | W1 | 005 | completed |
-| INV-007 | Vercel config; retire GitHub Pages | W1 | 005 | pending |
-| INV-008 | .env.example | W1 | 007 | pending |
+| INV-007 | Vercel config; retire GitHub Pages | W1 | 005 | completed |
+| INV-008 | .env.example | W1 | 007 | completed |
 | INV-009 | ~~Empty MVC scaffold~~ | — | — | cancelled |
 | INV-010 | ~~Service interfaces~~ | — | — | cancelled |
 | INV-011 | AuthService (Better Auth) | W2 | 006 | pending |
