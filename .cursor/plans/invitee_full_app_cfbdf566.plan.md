@@ -112,22 +112,22 @@ todos:
     status: completed
   - id: inv-037
     content: "INV-037: EmailService + Resend provider"
-    status: pending
+    status: completed
   - id: inv-038
     content: "INV-038: DEFERRED post-MVP — Twilio SMS (MVP uses sms:/wa.me deep links)"
     status: cancelled
   - id: inv-039
     content: "INV-039: WhatsApp deep-link service + sms link builder (no Twilio)"
-    status: pending
+    status: completed
   - id: inv-040
     content: "INV-040: Channel repository, controller, and settings page UI"
-    status: pending
+    status: completed
   - id: inv-041
     content: "INV-041: Channel OTP verification flow (link + verify)"
-    status: pending
+    status: completed
   - id: inv-042
     content: "INV-042: Share hub empty state gate (no channels linked)"
-    status: pending
+    status: completed
   - id: inv-043
     content: "INV-043: Delivery repository, controller, and sendInvites logic"
     status: pending
@@ -160,7 +160,7 @@ todos:
     status: completed
   - id: inv-053
     content: "INV-053: Channel linking UX wireframes + settings UI (no design yet)"
-    status: pending
+    status: completed
   - id: inv-054
     content: "INV-054: External send handoff return path (wa.me/sms → mark sent → delivery sync)"
     status: pending

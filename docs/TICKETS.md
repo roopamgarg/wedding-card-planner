@@ -48,14 +48,14 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-034 | Invitation repository/controller/schema | W5 | 032 | completed |
 | INV-035 | Generic InviteCard renderer | W5 | 034 | completed |
 | INV-036 | Personalization editor | W5 | 035, 033 | completed |
-| INV-037 | EmailService (Resend) | W6 | 004 | pending |
+| INV-037 | EmailService (Resend) | W6 | 004 | completed |
 | INV-038 | ~~Twilio SMS~~ (deferred post-MVP) | — | — | cancelled |
-| INV-039 | WhatsApp + SMS link services | W6 | 037 | pending |
-| INV-053 | Channel linking wireframes (gate 040/041) | W6 | 016 | pending |
-| INV-040 | Channel repo/controller/settings UI | W6 | 039, 017, 053 | pending |
-| INV-041 | Channel OTP verification | W6 | 040 | pending |
+| INV-039 | WhatsApp + SMS link services | W6 | 037 | completed |
+| INV-053 | Channel linking wireframes (gate 040/041) | W6 | 016 | completed |
+| INV-040 | Channel repo/controller/settings UI | W6 | 039, 017, 053 | completed |
+| INV-041 | Channel OTP verification | W6 | 040 | completed |
 | INV-054 | External send handoff ("I sent it") | W6/7 | 039, 044 | pending |
-| INV-042 | Share hub empty state gate | W6 | 040, 017 | pending |
+| INV-042 | Share hub empty state gate | W6 | 040, 017 | completed |
 | INV-056 | Public page wireframes (gate 046/047) | W7 | 004 | pending |
 | INV-043 | Delivery backend (sendInvites) | W7 | 034, 030, 039, 040 | pending |
 | INV-044 | SendInviteModal + channel picker | W7 | 042, 043 | pending |
