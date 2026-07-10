@@ -34,28 +34,28 @@ todos:
     status: cancelled
   - id: inv-011
     content: "INV-011: Implement AuthService + Better Auth provider"
-    status: pending
+    status: completed
   - id: inv-012
     content: "INV-012: Wire Better Auth API route and auth middleware"
-    status: pending
+    status: completed
   - id: inv-013
     content: "INV-013: Add DomainError types, requireSession, requireWeddingAccess helpers"
-    status: pending
+    status: completed
   - id: inv-014
     content: "INV-014: Implement activity.repository and shared controller patterns"
-    status: pending
+    status: completed
   - id: inv-015
     content: "INV-015: Update brand design tokens (colors, Playfair, Inter, gold accent)"
-    status: pending
+    status: completed
   - id: inv-016
     content: "INV-016: Install Ant Design, configure Invitee theme, and set up App Router registry"
-    status: pending
+    status: completed
   - id: inv-017
     content: "INV-017: Build app shell (Sidebar, Topbar) and w/[slug] layout"
-    status: pending
+    status: completed
   - id: inv-018
     content: "INV-018: Create route groups (marketing, auth, app, public)"
-    status: pending
+    status: completed
   - id: inv-019
     content: "INV-019: Update Navbar CTAs (Get Started, Log in)"
     status: pending
@@ -166,7 +166,7 @@ todos:
     status: pending
   - id: inv-055
     content: "INV-055: Landing→app brand continuity on first authenticated screen"
-    status: pending
+    status: completed
   - id: inv-056
     content: "INV-056: Public invite + RSVP wireframes (extend customize_invitation / responses_dashboard)"
     status: pending

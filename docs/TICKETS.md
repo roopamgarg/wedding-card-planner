@@ -18,15 +18,15 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-008 | .env.example | W1 | 007 | completed |
 | INV-009 | ~~Empty MVC scaffold~~ | — | — | cancelled |
 | INV-010 | ~~Service interfaces~~ | — | — | cancelled |
-| INV-011 | AuthService (Better Auth) | W2 | 006 | pending |
-| INV-012 | Auth API route + middleware | W2 | 011 | pending |
-| INV-013 | DomainError + requireSession/requireWeddingAccess | W2 | 004 | pending |
-| INV-014 | activity.repository | W2 | 006 | pending |
-| INV-015 | Brand design tokens | W2 | 004 | pending |
-| INV-016 | Ant Design + Invitee theme | W2 | 015 | pending |
-| INV-017 | App shell (Sidebar, Topbar, w/[slug] layout) | W2 | 016, 018 | pending |
-| INV-018 | Route groups | W2 | 007 | pending |
-| INV-055 | Landing→app brand continuity | W2 | 015, 016 | pending |
+| INV-011 | AuthService (Better Auth) | W2 | 006 | completed |
+| INV-012 | Auth API route + middleware | W2 | 011 | completed |
+| INV-013 | DomainError + requireSession/requireWeddingAccess | W2 | 004 | completed |
+| INV-014 | activity.repository | W2 | 006 | completed |
+| INV-015 | Brand design tokens | W2 | 004 | completed |
+| INV-016 | Ant Design + Invitee theme | W2 | 015 | completed |
+| INV-017 | App shell (Sidebar, Topbar, w/[slug] layout) | W2 | 016, 018 | completed |
+| INV-018 | Route groups | W2 | 007 | completed |
+| INV-055 | Landing→app brand continuity | W2 | 015, 016 | completed |
 | INV-019 | Navbar CTAs | W3 | 018 | pending |
 | INV-020 | Hero CTAs + landing in (marketing) | W3 | 019 | pending |
 | INV-021 | Login page | W3 | 012, 016, 018 | pending |
