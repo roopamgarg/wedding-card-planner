@@ -130,13 +130,13 @@ todos:
     status: completed
   - id: inv-043
     content: "INV-043: Delivery repository, controller, and sendInvites logic"
-    status: pending
+    status: completed
   - id: inv-044
     content: "INV-044: SendInviteModal with channel picker and message preview"
-    status: pending
+    status: completed
   - id: inv-045
     content: "INV-045: Delivery status board (sent, delivered, opened)"
-    status: pending
+    status: completed
   - id: inv-046
     content: "INV-046: Public invite page /i/[token] with open tracking"
     status: pending
@@ -154,7 +154,7 @@ todos:
     status: pending
   - id: inv-051
     content: "INV-051: DeliveryJob FSM + Resend webhook + WA/SMS user-confirmed-sent states"
-    status: pending
+    status: completed
   - id: inv-052
     content: "INV-052: Global async UI states (loading skeletons, errors, retry) for all data screens"
     status: completed
@@ -163,13 +163,13 @@ todos:
     status: completed
   - id: inv-054
     content: "INV-054: External send handoff return path (wa.me/sms → mark sent → delivery sync)"
-    status: pending
+    status: completed
   - id: inv-055
     content: "INV-055: Landing→app brand continuity on first authenticated screen"
     status: completed
   - id: inv-056
     content: "INV-056: Public invite + RSVP wireframes (extend customize_invitation / responses_dashboard)"
-    status: pending
+    status: completed
   - id: inv-057
     content: "INV-057: Mobile access matrix layout + bulk select helpers"
     status: completed

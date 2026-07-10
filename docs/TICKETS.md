@@ -54,13 +54,13 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-053 | Channel linking wireframes (gate 040/041) | W6 | 016 | completed |
 | INV-040 | Channel repo/controller/settings UI | W6 | 039, 017, 053 | completed |
 | INV-041 | Channel OTP verification | W6 | 040 | completed |
-| INV-054 | External send handoff ("I sent it") | W6/7 | 039, 044 | pending |
+| INV-054 | External send handoff ("I sent it") | W6/7 | 039, 044 | completed |
 | INV-042 | Share hub empty state gate | W6 | 040, 017 | completed |
-| INV-056 | Public page wireframes (gate 046/047) | W7 | 004 | pending |
-| INV-043 | Delivery backend (sendInvites) | W7 | 034, 030, 039, 040 | pending |
-| INV-044 | SendInviteModal + channel picker | W7 | 042, 043 | pending |
-| INV-051 | Delivery FSM + Resend webhook | W7 | 043 | pending |
-| INV-045 | Delivery status board | W7 | 043, 044, 051 | pending |
+| INV-056 | Public page wireframes (gate 046/047) | W7 | 004 | completed |
+| INV-043 | Delivery backend (sendInvites) | W7 | 034, 030, 039, 040 | completed |
+| INV-044 | SendInviteModal + channel picker | W7 | 042, 043 | completed |
+| INV-051 | Delivery FSM + Resend webhook | W7 | 043 | completed |
+| INV-045 | Delivery status board | W7 | 043, 044, 051 | completed |
 | INV-046 | Public invite page /i/[token] | W8 | 035, 043, 056 | pending |
 | INV-047 | Public RSVP page /rsvp/[token] | W8 | 046, 056 | pending |
 | INV-048 | RSVP admin dashboard | W8 | 047 | pending |
