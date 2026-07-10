@@ -1,3 +1,5 @@
+"use client";
+
 import { CheckCircle, Users2, Star, Send } from "lucide-react";
 
 export default function TrustMetrics() {
