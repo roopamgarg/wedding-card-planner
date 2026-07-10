@@ -193,10 +193,10 @@ todos:
     status: pending
   - id: inv-064
     content: "INV-064: Migrate Vite SPA to Next.js 15 apps/web monorepo layout"
-    status: pending
+    status: completed
   - id: inv-065
     content: "INV-065: Test infrastructure — Vitest unit + Playwright e2e + per-ticket test gate"
-    status: pending
+    status: completed
 isProject: false
 ---
 

@@ -10,8 +10,8 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-002 | invitee-mvc-layers.mdc (glob-scoped rule) | W1 | 001 | completed |
 | INV-003 | Update AGENTS.md | W1 | 001 | completed |
 | INV-004 | docs/TICKETS.md tracker | W1 | 003 | completed |
-| INV-064 | Migrate Vite SPA → Next.js 15 apps/web | W1 | 004 | pending |
-| INV-065 | Test infra: Vitest + Playwright + gate | W1 | 064 | pending |
+| INV-064 | Migrate Vite SPA → Next.js 15 apps/web | W1 | 004 | completed |
+| INV-065 | Test infra: Vitest + Playwright + gate | W1 | 064 | completed |
 | INV-005 | packages/db workspace | W1 | 004, 064 | pending |
 | INV-006 | Prisma schema + initial migration | W1 | 005 | pending |
 | INV-007 | Vercel config; retire GitHub Pages | W1 | 005 | pending |
