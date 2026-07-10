@@ -14,10 +14,12 @@ const prisma = new PrismaClient({
 
 describe("schema", () => {
   beforeAll(async () => {
+    await prisma.wedding.deleteMany();
     await prisma.user.deleteMany();
   });
 
   afterAll(async () => {
+    await prisma.wedding.deleteMany();
     await prisma.user.deleteMany();
     await prisma.$disconnect();
   });
