@@ -36,13 +36,13 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-025 | Onboarding wizard views | W3 | 016, 018 | completed |
 | INV-026 | Onboarding actions + redirect | W3 | 024, 025 | completed |
 | INV-052 | AsyncBoundary (global async states) | W3 | 016 | completed |
-| INV-027 | Event backend | W4 | 024 | pending |
-| INV-028 | Events page UI | W4 | 027, 017 | pending |
-| INV-029 | Guest circles backend + UI | W4 | 024 | pending |
-| INV-030 | Guest list backend + UI | W4 | 029 | pending |
-| INV-031 | Access matrix UI + toggle | W4 | 027, 030 | pending |
-| INV-057 | Mobile access matrix | W4 | 031 | pending |
-| INV-060 | Paste-from-clipboard guest entry | W4 | 030 | pending |
+| INV-027 | Event backend | W4 | 024 | completed |
+| INV-028 | Events page UI | W4 | 027, 017 | completed |
+| INV-029 | Guest circles backend + UI | W4 | 024 | completed |
+| INV-030 | Guest list backend + UI | W4 | 029 | completed |
+| INV-031 | Access matrix UI + toggle | W4 | 027, 030 | completed |
+| INV-057 | Mobile access matrix | W4 | 031 | completed |
+| INV-060 | Paste-from-clipboard guest entry | W4 | 030 | completed |
 | INV-032 | Seed templates + repository | W5 | 006 | pending |
 | INV-033 | Studio template gallery | W5 | 032, 017 | pending |
 | INV-034 | Invitation repository/controller/schema | W5 | 032 | pending |

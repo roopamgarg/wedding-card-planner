@@ -82,19 +82,19 @@ todos:
     status: completed
   - id: inv-027
     content: "INV-027: Event repository, controller, validators, and server actions"
-    status: pending
+    status: completed
   - id: inv-028
     content: "INV-028: Events page UI (CRUD, active toggle, sort via buttons)"
-    status: pending
+    status: completed
   - id: inv-029
     content: "INV-029: Guest circle repository, controller, and management UI"
-    status: pending
+    status: completed
   - id: inv-030
     content: "INV-030: Guest repository, controller, list UI (search, filter; CSV deferred)"
-    status: pending
+    status: completed
   - id: inv-031
     content: "INV-031: Guest×event access matrix UI and toggleEventAccess action"
-    status: pending
+    status: completed
   - id: inv-032
     content: "INV-032: Seed invitation templates and template.repository"
     status: pending
@@ -172,7 +172,7 @@ todos:
     status: pending
   - id: inv-057
     content: "INV-057: Mobile access matrix layout + bulk select helpers"
-    status: pending
+    status: completed
   - id: inv-058
     content: "INV-058: A11y baseline (contrast, focus, OTP labels, matrix keyboard nav)"
     status: pending
@@ -181,7 +181,7 @@ todos:
     status: pending
   - id: inv-060
     content: "INV-060: Paste-from-clipboard guest entry (CSV import substitute)"
-    status: pending
+    status: completed
   - id: inv-061
     content: "INV-061: Post-send recovery (resend one, edit message, cancel pending delivery)"
     status: pending
