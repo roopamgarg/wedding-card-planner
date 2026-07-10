@@ -15,7 +15,8 @@
 
 # vite
 /dist/
-/.next/
+/apps/web/.next/
+/apps/web/out/
 
 # production
 /build

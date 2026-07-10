@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 
@@ -17,7 +19,7 @@ export default function Navbar() {
         <div className="flex h-20 items-center justify-between">
           {/* Logo & Tagline */}
           <div className="flex flex-col items-start justify-center">
-            <a href={import.meta.env.BASE_URL} className="flex items-center gap-2 group">
+            <a href="/" className="flex items-center gap-2 group">
               <span className="font-serif text-2xl font-bold tracking-tight text-primary transition-colors group-hover:text-primary-light">
                 Invitee
               </span>

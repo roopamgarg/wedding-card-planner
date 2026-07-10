@@ -7,7 +7,7 @@ import PrinterPartnerSection from "@/components/PrinterPartnerSection";
 import TrustMetrics from "@/components/TrustMetrics";
 import Footer from "@/components/Footer";
 
-export default function App() {
+export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-ivory text-charcoal">
       <Navbar />
