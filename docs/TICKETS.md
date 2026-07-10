@@ -43,11 +43,11 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-031 | Access matrix UI + toggle | W4 | 027, 030 | completed |
 | INV-057 | Mobile access matrix | W4 | 031 | completed |
 | INV-060 | Paste-from-clipboard guest entry | W4 | 030 | completed |
-| INV-032 | Seed templates + repository | W5 | 006 | pending |
-| INV-033 | Studio template gallery | W5 | 032, 017 | pending |
-| INV-034 | Invitation repository/controller/schema | W5 | 032 | pending |
-| INV-035 | Generic InviteCard renderer | W5 | 034 | pending |
-| INV-036 | Personalization editor | W5 | 035, 033 | pending |
+| INV-032 | Seed templates + repository | W5 | 006 | completed |
+| INV-033 | Studio template gallery | W5 | 032, 017 | completed |
+| INV-034 | Invitation repository/controller/schema | W5 | 032 | completed |
+| INV-035 | Generic InviteCard renderer | W5 | 034 | completed |
+| INV-036 | Personalization editor | W5 | 035, 033 | completed |
 | INV-037 | EmailService (Resend) | W6 | 004 | pending |
 | INV-038 | ~~Twilio SMS~~ (deferred post-MVP) | — | — | cancelled |
 | INV-039 | WhatsApp + SMS link services | W6 | 037 | pending |

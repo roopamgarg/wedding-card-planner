@@ -97,19 +97,19 @@ todos:
     status: completed
   - id: inv-032
     content: "INV-032: Seed invitation templates and template.repository"
-    status: pending
+    status: completed
   - id: inv-033
     content: "INV-033: Studio template gallery page"
-    status: pending
+    status: completed
   - id: inv-034
     content: "INV-034: Invitation repository, controller, and contentJson schema"
-    status: pending
+    status: completed
   - id: inv-035
     content: "INV-035: Generic InviteCard renderer (contentJson + template configJson)"
-    status: pending
+    status: completed
   - id: inv-036
     content: "INV-036: Personalization editor (split pane preview + form)"
-    status: pending
+    status: completed
   - id: inv-037
     content: "INV-037: EmailService + Resend provider"
     status: pending
