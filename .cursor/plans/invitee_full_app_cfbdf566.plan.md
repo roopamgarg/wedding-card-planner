@@ -191,6 +191,12 @@ todos:
   - id: inv-063
     content: "INV-063: Onboarding edge cases (validation, duplicate name, defer events, co-planner CTA)"
     status: pending
+  - id: inv-064
+    content: "INV-064: Migrate Vite SPA to Next.js 15 apps/web monorepo layout"
+    status: pending
+  - id: inv-065
+    content: "INV-065: Test infrastructure — Vitest unit + Playwright e2e + per-ticket test gate"
+    status: pending
 isProject: false
 ---
 
@@ -868,11 +874,11 @@ Apply [`.cursor/rules/ponytail.mdc`](.cursor/rules/ponytail.mdc) on every ticket
 1. **Climb the ladder** — does `designs/` + existing code already solve this?
 2. Prefer **deletion** over addition (static export, Calendly-only path)
 3. **`// ponytail:` comments** on shortcuts naming ceiling + upgrade path
-4. **One runnable check** per non-trivial controller (`node --test`), no test framework
+4. ~~One runnable check per controller, no test framework~~ **Superseded** — every ticket ships unit + e2e tests per the **Testing Protocol** section below
 5. **Shortest MVC diff** — repo file when second query on same table; not before
 6. **Wireframes = markdown notes** referencing existing `designs/*/code.html`, not new Figma (INV-053, INV-056)
 7. **One `AsyncBoundary` component** reused everywhere (INV-052), not per-screen boilerplate
-8. **Playwright smoke** only — no Cypress, no fixture library (INV-062)
+8. **Playwright** for all e2e — no Cypress; per-ticket specs per the Testing Protocol (shared auth/wedding fixtures allowed, no heavyweight fixture library)
 
 ### Ponytail Round 2 (after plan-review loop)
 
@@ -900,7 +906,7 @@ Plan-review added INV-051–063 (+10 tickets). Ponytail verdict on each:
 
 | Wave | Tickets | Ships |
 |------|---------|-------|
-| W1 | INV-001–008 | Rules, DB, Vercel, env |
+| W1 | INV-001–004, **064–065**, 005–008 | Rules, Next.js cutover, test infra, DB, Vercel, env |
 | W2 | INV-011–018, 055 | Auth, theme, shell, continuity |
 | W3 | INV-019–026, 052 | Landing, auth, onboarding, AsyncBoundary |
 | W4 | INV-027–031, 057, 060 | Events, guests, matrix, paste |
@@ -945,7 +951,7 @@ Plan-review added INV-051–063 (+10 tickets). Ponytail verdict on each:
 
 **Public tokens:** crypto random tokens, optional expiry, rate-limited RSVP POST (idempotent).
 
-**Testing (per wave):** `prisma migrate` smoke + 1–2 `node --test` controller checks + 1 Playwright golden path by Wave 4 (signup → share → guest RSVP).
+**Testing (per ticket):** superseded by the **Testing Protocol** section — every ticket ships unit tests (Vitest) + e2e coverage (Playwright) and the suite must be green before the next ticket starts. The Wave 4 golden path (signup → share → guest RSVP) remains as a cumulative journey spec.
 
 **Timeline:** **6–8 weeks** (was 4–6).
 
@@ -971,7 +977,7 @@ Plan-review added INV-051–063 (+10 tickets). Ponytail verdict on each:
 
 | Wave | Tickets | Ships |
 |------|---------|-------|
-| W1 | INV-001–008 | Rules, DB schema+migration, Vercel cutover, env |
+| W1 | INV-001–004, **064–065**, 005–008 | Rules, Next.js cutover, test infra, DB schema+migration, Vercel, env |
 | W2 | INV-011–018, 055 | Auth, theme, route groups, landing→app continuity |
 | W3 | INV-019–026, 052 | Landing bridge, auth, onboarding, AsyncBoundary |
 | W4 | INV-027–031, 057, 060 | Events, guests, matrix mobile, paste import |
@@ -999,9 +1005,48 @@ Plan-review added INV-051–063 (+10 tickets). Ponytail verdict on each:
 | `completed` | All acceptance criteria met and validated |
 | `cancelled` | Ticket superseded or descoped (note reason in TICKETS.md) |
 
+### Testing Protocol (per ticket — hard gate)
+
+**Every code ticket ships with unit tests and e2e coverage. The full test suite must be green before the ticket is marked `completed` and before the next ticket starts. No exceptions, no "fix tests later."**
+
+**Stack** (set up in INV-065, before any product code):
+
+| Kind | Tool | Location | Command |
+|------|------|----------|---------|
+| Unit / component | **Vitest** (+ React Testing Library, jsdom) | `*.test.ts(x)` colocated with source | `npm run test` |
+| Repository integration | Vitest against a disposable test Postgres (Docker) | `packages/db` + repository specs | `npm run test` |
+| E2e | **Playwright** | `apps/web/e2e/*.spec.ts` | `npm run test:e2e` |
+
+**Unit test requirements by MVC layer** (tests mirror the architecture):
+
+| Layer | What to test | What to mock |
+|-------|-------------|--------------|
+| Validators (`lib/validators/`) | Accept valid input; reject each invalid field with the right error | Nothing |
+| Repositories (`lib/models/repositories/`) | CRUD round-trips, `weddingId` scoping (tenant isolation), unique constraints (slug, token) | Nothing — run against test Postgres |
+| Controllers (`lib/controllers/`) | Happy path, authz rejection (`requireWeddingAccess`), validation failure, activity logged, domain errors thrown | Repositories + services |
+| Services (`lib/services/`) | Domain DTO → vendor payload mapping, vendor error → typed `ServiceError`, link builders (`wa.me`, `sms:`) produce correct URIs | The SDK (Resend, Better Auth) |
+| Views (`components/views/`) | Renders from props, user interaction fires the right callback/action, empty/loading/error states | Server actions |
+
+**E2e requirements:**
+
+- Every **UI ticket** gets a Playwright spec driving its acceptance criteria through the real page (e.g. INV-031: toggle a matrix cell → reload → persisted).
+- Every **backend-only ticket** (repository/controller/service) is covered by unit tests plus the epic's journey spec once its consuming UI lands — it does not need its own e2e file.
+- **Cumulative journey specs** grow per epic: auth (signup→login→logout), onboarding (signup→wizard→dashboard), guests (add→circle→matrix), studio (pick→edit→save), share (link channel→send→status), public (open `/i/[token]`→RSVP→admin sees it). The Wave 4+ golden path (signup → share → guest RSVP) stays green from then on.
+- E2e runs against a real dev server with a seeded test database; external SDKs stubbed at the service layer via env flag (e.g. `EMAIL_PROVIDER=fake`).
+
+**Gate mechanics:**
+
+1. Write tests in the same ticket branch as the code — tests are part of the ticket's acceptance criteria, derived from its **Acceptance criteria** list (every criterion maps to ≥1 test).
+2. Before marking `completed`: `npm run lint && npm run test && npm run test:e2e` all pass — including all previously green suites (**zero regressions**).
+3. If a test cannot pass because of a defect in an already-`completed` ticket, reopen that ticket (`in_progress`), fix it, re-run the full suite, then resume.
+4. Docs/wireframe tickets (INV-004, 053, 056, 062) have no test gate — their gate is the artifact committed and reviewed.
+
 ### Validation checklist (before marking `completed`)
 
 - All acceptance criteria for the ticket are met
+- **Unit tests written for every acceptance criterion and passing (`npm run test`)**
+- **E2e spec written (UI tickets) or journey spec updated, and passing (`npm run test:e2e`)**
+- **Full suite green — no regressions in previously passing tests**
 - Code follows MVC + service layer rules (`.cursor/rules/`)
 - `npm run lint` passes
 - No Prisma/SDK imports outside designated layers
@@ -1013,6 +1058,7 @@ Plan-review added INV-051–063 (+10 tickets). Ponytail verdict on each:
 ### Rules for agents
 
 - Work tickets in dependency order — do not start a ticket until its **Blocked by** tickets are `completed`
+- **Do not start the next ticket until the current ticket's unit + e2e tests pass and the full suite is green** (see Testing Protocol)
 - One ticket in `in_progress` per agent at a time
 - Mark `in_progress` immediately when starting; mark `completed` only after validation
 - If a ticket is too large during implementation, split it and add new tickets to both this plan and `docs/TICKETS.md` — do not mark complete until the split children are done
@@ -1077,7 +1123,7 @@ Ticket tracker mirroring all INV-* tickets with status, blocked-by, design ref, 
 ### Epic 1: Foundation & Infrastructure
 
 #### INV-005: Create packages/db workspace
-**Blocked by:** INV-004  
+**Blocked by:** INV-004, INV-064  
 **Files:** `packages/db/package.json`, `packages/db/src/index.ts`, root `package.json` workspaces
 
 Add `@wedding-card-planner/db` package exporting Prisma client singleton.
@@ -1762,6 +1808,39 @@ Inline validation errors, duplicate wedding name handling, skip/defer optional e
 
 ---
 
+### Epic 14: Platform Cutover & Test Infrastructure (added after Vite migration review)
+
+#### INV-064: Migrate Vite SPA to Next.js 15 monorepo
+**Blocked by:** INV-004  
+**Files:** `apps/web/` (new), root `package.json` workspaces, move `src/components/*` → `apps/web/components/`, `public/*` → `apps/web/public/`, remove `vite.config.ts` + root Vite files
+
+The repo is currently a flat Vite + React SPA at the root. Recreate the `apps/web` Next.js 15 App Router layout the rest of this plan assumes; port the existing marketing components unchanged.
+
+**Acceptance criteria:**
+- `npm run dev` serves the landing page at `/` via Next.js with all existing sections rendering (Hero, Workflow, Chaos, TemplateGallery, TrustMetrics, PrinterPartner, Footer)
+- Root workspaces configured (`apps/*`, `packages/*`); Vite config and root `src/` removed
+- Tailwind v4 styling and fonts unchanged (visual parity with the Vite build)
+- Existing GitHub Pages deploy retired or disabled (superseded by INV-007 Vercel cutover)
+
+**Tests:** e2e — Playwright spec loads `/` and asserts each landing section is visible (this is also the first spec proving INV-065 infra works).
+
+---
+
+#### INV-065: Test infrastructure (Vitest + Playwright + gate)
+**Blocked by:** INV-064  
+**Files:** `vitest.config.ts`, `apps/web/e2e/playwright.config.ts`, `packages/db` test-database setup (Docker compose or script), root `package.json` scripts
+
+Set up the Testing Protocol stack before any product ticket: Vitest (+ React Testing Library, jsdom), Playwright, disposable test Postgres, and the `test` / `test:e2e` npm scripts used as the per-ticket gate.
+
+**Acceptance criteria:**
+- `npm run test` runs Vitest across `apps/web` and `packages/db`
+- `npm run test:e2e` boots the dev server with seeded test DB and runs Playwright
+- One passing example of each: unit test, component test, e2e spec (landing page from INV-064)
+- CI-ready: both commands exit non-zero on failure
+- Service-layer fake providers switchable via env (e.g. `EMAIL_PROVIDER=fake`) documented
+
+---
+
 ## Ticket Dependency Graph (summary)
 
 ```mermaid
@@ -1793,17 +1872,18 @@ flowchart TD
 Work tickets in dependency order (see **Blocked by** on each ticket):
 
 1. INV-001 → INV-004 (coding rules + ticket tracker)
-2. INV-005 → INV-014 (foundation)
-3. INV-015 → INV-018 (design + route groups) — parallel with INV-019 after INV-018
-4. INV-019 → INV-022 (landing bridge + auth UI)
-5. INV-023 → INV-026 (onboarding)
-6. INV-027 → INV-028 (events)
-7. INV-029 → INV-031 (guests + matrix)
-8. INV-032 → INV-036 (invitation studio)
-9. INV-037, INV-039 (email + deep-link services)
-10. INV-040 → INV-042 (channel linking)
-11. INV-043 → INV-045 (distribution)
-12. INV-046 → INV-048 (public + RSVP)
-13. INV-049 → INV-050 (dashboard)
+2. INV-064 → INV-065 (Next.js migration + test infrastructure — gate for all subsequent tickets)
+3. INV-005 → INV-014 (foundation)
+4. INV-015 → INV-018 (design + route groups) — parallel with INV-019 after INV-018
+5. INV-019 → INV-022 (landing bridge + auth UI)
+6. INV-023 → INV-026 (onboarding)
+7. INV-027 → INV-028 (events)
+8. INV-029 → INV-031 (guests + matrix)
+9. INV-032 → INV-036 (invitation studio)
+10. INV-037, INV-039 (email + deep-link services)
+11. INV-040 → INV-042 (channel linking)
+12. INV-043 → INV-045 (distribution)
+13. INV-046 → INV-048 (public + RSVP)
+14. INV-049 → INV-050 (dashboard)
 
-Estimated effort: **6–8 weeks** for a single developer building the full brief with production-quality UI.
+Estimated effort: **8–10 weeks** for a single developer building the full brief with production-quality UI (was 6–8; per-ticket unit + e2e testing under the Testing Protocol adds ~25%).
