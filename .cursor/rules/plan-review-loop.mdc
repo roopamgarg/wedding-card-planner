@@ -1,0 +1,27 @@
+---
+description: Iteratively review any implementation plan with the plan-reviewer and ux-development-plan-evaluator subagents until both score at least 90%
+alwaysApply: false
+---
+
+# Plan Review Loop
+
+Whenever you produce or finalize an implementation plan, you MUST validate it before treating it as ready.
+
+## Workflow
+
+1. Draft the plan.
+2. Send the plan to **both** subagents in parallel (single message, two `Task` calls):
+   - `plan-reviewer`
+   - `ux-development-plan-evaluator`
+3. Read both scores (0–100).
+4. **Gate:** Proceed only if **both** subagents return **≥ 90%**.
+5. If either is **< 90%**, revise the plan using their feedback and repeat from step 2.
+6. Continue looping until both score ≥ 90% (or the user explicitly tells you to stop).
+
+## Rules
+
+- Never skip a reviewer — both must pass on the same plan version.
+- Always re-review the full revised plan, not just the changed parts.
+- Surface each round's scores and the key feedback you acted on.
+- If a reviewer cannot return a numeric score, treat that round as not passing and fix the gap.
+- Stop early only on explicit user instruction.

@@ -1,0 +1,50 @@
+---
+description: Invitee MVC layer rules for lib, app, and components.
+globs: apps/web/lib/**,apps/web/app/**,apps/web/components/**
+alwaysApply: false
+---
+
+# Invitee MVC Layers
+
+## Controllers (`lib/controllers/`)
+
+- Validate input with Zod from `lib/validators/`
+- Call `requireSession()` / `requireWeddingAccess()` before mutations
+- Coordinate repositories + services; log activity via `ActivityRepository`
+- Return plain objects or throw `DomainError`
+- No React, no Prisma imports
+
+## Repositories (`lib/models/repositories/`)
+
+- **Only** layer that imports `@wedding-card-planner/db`
+- One file per aggregate: `wedding.repository.ts`, `guest.repository.ts`, etc.
+- Return Prisma picks or Zod-inferred shapes — no vendor types
+
+## Services (`lib/services/`)
+
+- One file per vendor; SDK import at bottom of that file only
+- Domain-shaped API: `sendInvite({ to, inviteUrl })` not raw vendor payloads
+- No DB access — persistence stays in repositories
+- Normalize errors to typed service errors for controllers
+
+## Server actions (`lib/actions/`)
+
+```typescript
+"use server";
+export async function createGuest(input: CreateGuestInput) {
+  const session = await requireSession();
+  return GuestController.create(session.userId, input);
+}
+```
+
+## Views (`components/views/`, `app/**/page.tsx`)
+
+- Receive props / action callbacks only
+- `page.tsx` under ~30 lines — compose view components
+- Marketing components (`Hero`, `Navbar`) stay Tailwind-only — no antd
+- Product app uses antd via `AntdProvider`
+
+## Validators (`lib/validators/`)
+
+- Zod schemas shared by controllers and optional client forms
+- Use `z.infer<typeof schema>` — no duplicate DTO files
