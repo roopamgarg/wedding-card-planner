@@ -198,7 +198,7 @@ isProject: false
 
 ## Current State
 
-The repo is a **static marketing site only** ([`apps/web/app/page.tsx`](apps/web/app/page.tsx)): one route `/`, `output: "export"` in [`apps/web/next.config.ts`](apps/web/next.config.ts), GitHub Pages deploy, no auth/API/DB. Product UX exists only as mock data inside [`apps/web/components/WorkflowSection.tsx`](apps/web/components/WorkflowSection.tsx) and [`apps/web/components/Hero.tsx`](apps/web/components/Hero.tsx).
+The repo is a **static marketing site only**, now a flat Vite + React SPA at the repo root ([`src/App.tsx`](src/App.tsx), [`vite.config.ts`](vite.config.ts)) — the Next.js `apps/web` monorepo layout this plan targets does not exist yet and must be (re)created in Wave 1. One route `/`, GitHub Pages deploy, no auth/API/DB. Product UX exists only as mock data inside [`src/components/WorkflowSection.tsx`](src/components/WorkflowSection.tsx) and [`src/components/Hero.tsx`](src/components/Hero.tsx).
 
 ## Target Architecture
 
@@ -256,7 +256,7 @@ flowchart TB
 
 ## Design References (per screen)
 
-All designs live under [`designs/stitch_digital_wedding_invitation_suite/`](designs/stitch_digital_wedding_invitation_suite/). Each folder contains `screen.png` (visual reference) and `code.html` (layout/HTML reference). **Agents must open the matching design before building any UI ticket.**
+All designs live under [`designs/stitch_digital_wedding_invitation_suite/`](designs/stitch_digital_wedding_invitation_suite/) at the repo root — all 16 screen folders plus `heritage_modernity/DESIGN.md` are present and verified on this branch. Each folder contains `screen.png` (visual reference) and `code.html` (layout/HTML reference). **Agents must open the matching design before building any UI ticket.** Existing marketing components referenced as UX patterns live in [`src/components/`](src/components/) until the Next.js migration moves them to `apps/web/components/`.
 
 | Route / Screen | Design folder | Ticket(s) | Notes |
 |----------------|---------------|-----------|-------|
@@ -276,7 +276,7 @@ All designs live under [`designs/stitch_digital_wedding_invitation_suite/`](desi
 | `/w/[slug]/share` — review | [`invitee_review_before_sending/`](designs/stitch_digital_wedding_invitation_suite/invitee_review_before_sending/) | INV-044 | Final review before send |
 | `/w/[slug]/share` — delivery | [`invitee_delivery_progress/`](designs/stitch_digital_wedding_invitation_suite/invitee_delivery_progress/) | INV-045 | Sending progress + status |
 | `/w/[slug]/rsvp` — admin | [`invitee_responses_dashboard/`](designs/stitch_digital_wedding_invitation_suite/invitee_responses_dashboard/) | INV-048 | Responses dashboard |
-| `/` — marketing landing | *(existing [`apps/web/components/`](apps/web/components/))* | INV-019, INV-020 | Already in repo |
+| `/` — marketing landing | *(existing [`src/components/`](src/components/))* | INV-019, INV-020 | Already in repo |
 | `/w/[slug]/settings/channels` | **No design yet** | INV-040, INV-041 | Follow DESIGN.md; reference `invitee_review_before_sending` sender UI |
 | `/i/[token]` — public invite | **No design yet** | INV-046 | Extend `invitee_customize_invitation` mobile preview |
 | `/rsvp/[token]` — public RSVP | **No design yet** | INV-047 | Extend `invitee_responses_dashboard` guest form |
@@ -566,7 +566,7 @@ model Delivery {
 //   InvitationTemplate, Invitation, LinkedChannel, Rsvp, Todo, Activity
 ```
 
-Seed script: pre-load invitation templates (Royal Rose, Urban Minimal, Marigold Minimalist, Emerald Royale) matching existing PNGs in [`apps/web/public/`](apps/web/public/).
+Seed script: pre-load invitation templates (Haldi, Sangeet, Wedding, Reception themes) matching existing PNGs in [`public/`](public/) (`haldi_invite.png`, `sangeet_invite.png`, `wedding_invite.png`, `reception_invite.png`) and the entries in [`src/components/TemplateGallery.tsx`](src/components/TemplateGallery.tsx).
 
 ### 1.3 Auth
 
@@ -578,7 +578,7 @@ Seed script: pre-load invitation templates (Royal Rose, Urban Minimal, Marigold 
 
 ### 1.4 Design system alignment
 
-Update [`apps/web/app/globals.css`](apps/web/app/globals.css) and [`apps/web/app/layout.tsx`](apps/web/app/layout.tsx) per brief:
+Update the global CSS tokens and font loading per brief — currently in [`src/index.css`](src/index.css) and [`index.html`](index.html); after the Next.js migration these become `apps/web/app/globals.css` and `apps/web/app/layout.tsx`:
 
 | Token | Current | Target |
 |-------|---------|--------|
@@ -606,7 +606,7 @@ Product UI uses antd components (`Button`, `Card`, `Input`, `Badge`, `Tabs`, `Mo
 
 ### 2.1 Update marketing CTAs
 
-In [`apps/web/components/Navbar.tsx`](apps/web/components/Navbar.tsx) and [`apps/web/components/Hero.tsx`](apps/web/components/Hero.tsx):
+In [`src/components/Navbar.tsx`](src/components/Navbar.tsx) and [`src/components/Hero.tsx`](src/components/Hero.tsx):
 
 - Replace Calendly-only CTAs with **"Get Started"** → `/signup` (keep "Get a quote" as secondary or footer link)
 - Add **"Log in"** link in navbar for returning users
@@ -637,7 +637,7 @@ App shell sidebar nav mirrors WorkflowSection steps: Dashboard, Events, Guests, 
 **`/onboarding`** — 3-step wizard:
 
 1. **Couple**: partner names, wedding date
-2. **Events**: pre-populated Indian wedding defaults (Haldi, Mehendi/Sangeet, Wedding, Reception) — reuse toggle UX from [`WorkflowSection.tsx`](apps/web/components/WorkflowSection.tsx)
+2. **Events**: pre-populated Indian wedding defaults (Haldi, Mehendi/Sangeet, Wedding, Reception) — reuse toggle UX from [`WorkflowSection.tsx`](src/components/WorkflowSection.tsx)
 3. **Theme**: pick default invitation palette
 
 Server action creates wedding via `WeddingController.create()` → repository persists `Wedding` + default `Event` rows + default `GuestCircle` rows → redirects to `/w/{slug}/dashboard`.
@@ -656,7 +656,7 @@ Server action creates wedding via `WeddingController.create()` → repository pe
 
 - Guest table with search, filter by circle, paste-from-clipboard import (INV-060; CSV deferred)
 - Guest circles management (create/rename/delete)
-- **Access matrix**: checkbox grid (guests × events) — port ChaosSection spreadsheet concept from [`apps/web/components/ChaosSection.tsx`](apps/web/components/ChaosSection.tsx) into a real editable matrix component
+- **Access matrix**: checkbox grid (guests × events) — port ChaosSection spreadsheet concept from [`src/components/ChaosSection.tsx`](src/components/ChaosSection.tsx) into a real editable matrix component
 - Persist `GuestEventAccess` via `GuestController.toggleEventAccess()` on every matrix toggle
 
 ---
@@ -665,7 +665,7 @@ Server action creates wedding via `WeddingController.create()` → repository pe
 
 ### Template gallery (`/w/[slug]/studio`)
 
-- Grid of seeded templates with preview cards (reuse [`TemplateGallery.tsx`](apps/web/components/TemplateGallery.tsx) layout)
+- Grid of seeded templates with preview cards (reuse [`TemplateGallery.tsx`](src/components/TemplateGallery.tsx) layout)
 - Filter by style; select template per event or one master design
 
 ### Personalization editor (`/w/[slug]/studio/[invitationId]`)
@@ -742,7 +742,7 @@ All delivery goes through `DeliveryController` → `EmailService` / `SmsService`
 - Priority todos (seating, menus, etc.) — CRUD with check-off
 - Live activity feed from `Activity` table (invite sent, RSVP received, guest added)
 - Quick stats: total guests, confirmed headcount, invites sent/opened
-- Port visual language from Hero dashboard mockup in [`apps/web/components/Hero.tsx`](apps/web/components/Hero.tsx) into real data-driven widgets
+- Port visual language from Hero dashboard mockup in [`src/components/Hero.tsx`](src/components/Hero.tsx) into real data-driven widgets
 
 ---
 
@@ -1189,7 +1189,7 @@ Shared `DomainError`, `requireSession()`, `requireWeddingAccess(slug, userId, ro
 
 #### INV-015: Update brand design tokens
 **Blocked by:** INV-004  
-**Files:** `apps/web/app/globals.css`, `apps/web/app/layout.tsx`, `lib/theme/antd-theme.ts`  
+**Files:** global CSS + font loading (currently `src/index.css` + `index.html`; `apps/web/app/globals.css` + `layout.tsx` post-migration), `lib/theme/antd-theme.ts`  
 **Design reference:** [`designs/stitch_digital_wedding_invitation_suite/heritage_modernity/DESIGN.md`](designs/stitch_digital_wedding_invitation_suite/heritage_modernity/DESIGN.md)
 
 Apply tokens from DESIGN.md: `primary-container` #800020, `background` #fbf9f5, Playfair Display, Inter, gold `tertiary-container` #cca730.
@@ -1432,7 +1432,7 @@ Checkbox grid (guests × events). Persists `GuestEventAccess` on toggle.
 **Blocked by:** INV-006  
 **Files:** `packages/db/prisma/seed.ts`, `invitation-template.repository.ts`
 
-Seed Royal Rose, Urban Minimal, Marigold Minimalist, Emerald Royale with PNG preview URLs.
+Seed Haldi, Sangeet, Wedding, and Reception themes with PNG preview URLs (`public/*_invite.png`, matching `src/components/TemplateGallery.tsx`).
 
 **Acceptance criteria:**
 - `prisma db seed` populates templates
