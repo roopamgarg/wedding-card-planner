@@ -4,16 +4,16 @@ overview: Transform the static Invitee marketing site into a full-stack wedding 
 todos:
   - id: inv-001
     content: "INV-001: Create invitee-architecture.mdc (always-apply Cursor rule)"
-    status: pending
+    status: completed
   - id: inv-002
     content: "INV-002: Create invitee-mvc-layers.mdc (glob-scoped MVC + service rules)"
-    status: pending
+    status: completed
   - id: inv-003
     content: "INV-003: Update AGENTS.md with architecture summary and feature checklist"
-    status: pending
+    status: completed
   - id: inv-004
     content: "INV-004: Create docs/TICKETS.md tracker (skip duplicate CODING_STANDARDS.md)"
-    status: pending
+    status: completed
   - id: inv-005
     content: "INV-005: Create packages/db workspace with Prisma client export"
     status: pending
