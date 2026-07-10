@@ -113,54 +113,54 @@ export default function Hero() {
           <svg className="hidden 2xl:block absolute inset-0 overflow-visible w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arrow-2xl" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5B112B" />
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#800020" />
               </marker>
             </defs>
             {/* Left Connectors (pointing right) */}
-            <motion.path d="M -70,70 Q -20,60 20,70" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
-            <motion.path d="M -70,230 Q -20,220 20,230" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
-            <motion.path d="M -100,450 C -40,430 -25,330 20,310" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
+            <motion.path d="M -70,70 Q -20,60 20,70" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
+            <motion.path d="M -70,230 Q -20,220 20,230" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
+            <motion.path d="M -100,450 C -40,430 -25,330 20,310" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
             
             {/* Right Connectors (pointing left) */}
-            <motion.path d="M 966,80 Q 910,70 876,80" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
-            <motion.path d="M 976,190 Q 920,200 876,230" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
-            <motion.path d="M 996,410 C 940,390 910,360 876,350" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
+            <motion.path d="M 966,80 Q 910,70 876,80" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
+            <motion.path d="M 976,190 Q 920,200 876,230" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
+            <motion.path d="M 996,410 C 940,390 910,360 876,350" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-2xl)" />
           </svg>
 
           {/* ================= XL Screens SVG (Dashboard width: 896px) ================= */}
           <svg className="hidden xl:block 2xl:hidden absolute inset-0 overflow-visible w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arrow-xl" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5B112B" />
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#800020" />
               </marker>
             </defs>
             {/* Left Connectors (pointing right) */}
-            <motion.path d="M -10,70 Q 10,65 20,70" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
-            <motion.path d="M -10,230 Q 10,225 20,230" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
-            <motion.path d="M -40,450 C -10,430 5,335 20,310" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
+            <motion.path d="M -10,70 Q 10,65 20,70" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
+            <motion.path d="M -10,230 Q 10,225 20,230" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
+            <motion.path d="M -40,450 C -10,430 5,335 20,310" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
             
             {/* Right Connectors (pointing left) */}
-            <motion.path d="M 906,80 Q 885,75 876,80" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
-            <motion.path d="M 916,190 Q 890,205 876,230" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
-            <motion.path d="M 936,410 C 900,390 890,365 876,350" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
+            <motion.path d="M 906,80 Q 885,75 876,80" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
+            <motion.path d="M 916,190 Q 890,205 876,230" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
+            <motion.path d="M 936,410 C 900,390 890,365 876,350" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-xl)" />
           </svg>
 
           {/* ================= LG Screens SVG (Dashboard width: 768px) ================= */}
           <svg className="hidden lg:block xl:hidden absolute inset-0 overflow-visible w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arrow-lg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5B112B" />
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#800020" />
               </marker>
             </defs>
             {/* Left Connectors (pointing right) */}
-            <motion.path d="M 60,70 Q 40,65 20,70" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
-            <motion.path d="M 70,230 Q 45,225 20,230" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
-            <motion.path d="M 40,450 C 35,430 28,335 20,310" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
+            <motion.path d="M 60,70 Q 40,65 20,70" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
+            <motion.path d="M 70,230 Q 45,225 20,230" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
+            <motion.path d="M 40,450 C 35,430 28,335 20,310" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
             
             {/* Right Connectors (pointing left) */}
-            <motion.path d="M 708,80 Q 725,75 748,80" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
-            <motion.path d="M 708,190 Q 720,205 748,230" fill="none" stroke="#5B112B" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
-            <motion.path d="M 728,410 C 730,390 735,365 748,350" fill="none" stroke="#5B112B" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
+            <motion.path d="M 708,80 Q 725,75 748,80" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
+            <motion.path d="M 708,190 Q 720,205 748,230" fill="none" stroke="#800020" strokeWidth="1.2" strokeDasharray="3 3" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
+            <motion.path d="M 728,410 C 730,390 735,365 748,350" fill="none" stroke="#800020" strokeWidth="1.2" variants={pathVariants} initial="hidden" animate="visible" markerEnd="url(#arrow-lg)" />
           </svg>
           
         </div>
@@ -168,14 +168,14 @@ export default function Hero() {
         {/* Symmetrical foliage SVG backgrounds behind dashboard */}
         <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between pointer-events-none opacity-10 z-0 overflow-visible">
           {/* Left Leaf illustration */}
-          <svg className="w-48 h-64 -translate-x-12 hidden lg:block" viewBox="0 0 100 150" fill="none" stroke="#5B112B" strokeWidth="1.5">
+          <svg className="w-48 h-64 -translate-x-12 hidden lg:block" viewBox="0 0 100 150" fill="none" stroke="#800020" strokeWidth="1.5">
             <path d="M10 130 C30 100 60 70 70 30" />
             <path d="M35 110 C50 100 60 90 70 80" />
             <path d="M45 90 C60 80 70 70 75 55" />
             <path d="M15 125 C25 120 40 120 50 125" />
           </svg>
           {/* Right Leaf illustration */}
-          <svg className="w-48 h-64 translate-x-12 scale-x-[-1] hidden lg:block" viewBox="0 0 100 150" fill="none" stroke="#5B112B" strokeWidth="1.5">
+          <svg className="w-48 h-64 translate-x-12 scale-x-[-1] hidden lg:block" viewBox="0 0 100 150" fill="none" stroke="#800020" strokeWidth="1.5">
             <path d="M10 130 C30 100 60 70 70 30" />
             <path d="M35 110 C50 100 60 90 70 80" />
             <path d="M45 90 C60 80 70 70 75 55" />
@@ -298,7 +298,7 @@ export default function Hero() {
                     { name: "Office Team", status: "Opened", time: "1h ago", style: "bg-blue-50 text-blue-700 border-blue-100" },
                     { name: "Verma Family", status: "Attending", time: "2h ago", style: "bg-emerald-50 text-emerald-700 border-emerald-100" },
                   ].map((rsvp, i) => (
-                    <div key={i} className="flex justify-between items-center p-2 rounded-lg border border-border-warm bg-[#FCF9F3]/30 text-xs shadow-warm-sm">
+                    <div key={i} className="flex justify-between items-center p-2 rounded-lg border border-border-warm bg-[#fbf9f5]/30 text-xs shadow-warm-sm">
                       <div>
                         <p className="font-bold text-charcoal">{rsvp.name}</p>
                         <p className="text-[9px] text-charcoal/40">{rsvp.time}</p>

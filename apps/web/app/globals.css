@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #5B112B;
-  --color-primary-dark: #4A0B21;
-  --color-primary-light: #7E2041;
-  --color-ivory: #FCF9F3;
+  --color-primary: #800020;
+  --color-primary-dark: #570013;
+  --color-primary-light: #af2b3e;
+  --color-ivory: #fbf9f5;
+  --color-gold: #C9A227;
+  --color-gold-container: #cca730;
   --color-charcoal: #232323;
   --color-charcoal-muted: #555555;
   --color-blush: #F7EBE8;
@@ -13,8 +15,8 @@
   --color-border-warm: #EFE3DF;
   --color-border-active: #D3BEB8;
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Poppins", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
   --font-handwritten: "Caveat", cursive;
 
   --shadow-warm-sm: 0 2px 8px rgba(91, 17, 43, 0.02);
@@ -23,7 +25,7 @@
 }
 
 :root {
-  --background: #FCF9F3;
+  --background: #fbf9f5;
   --foreground: #232323;
 }
 
@@ -48,7 +50,7 @@ body {
   bottom: -4px;
   width: 104%;
   height: 8px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,7 C30,2 70,2 100,7' stroke='%235B112B' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,7 C30,2 70,2 100,7' stroke='%23800020' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>");
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
@@ -59,7 +61,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FCF9F3;
+  background: #fbf9f5;
 }
 
 ::-webkit-scrollbar-thumb {

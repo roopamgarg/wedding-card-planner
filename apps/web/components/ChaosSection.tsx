@@ -75,7 +75,7 @@ export default function ChaosSection() {
         <div className="w-full max-w-sm flex flex-col gap-3 min-h-[180px] justify-center select-none">
           {[
             { label: "Not Invited", val: "126", color: "text-[#D97706] bg-[#FAF3E5] border-amber-100", dot: "bg-[#D97706]" },
-            { label: "Sent", val: "721", color: "text-[#5B112B] bg-[#FAF0EE] border-red-100", dot: "bg-[#5B112B]" },
+            { label: "Sent", val: "721", color: "text-[#800020] bg-[#FAF0EE] border-red-100", dot: "bg-[#800020]" },
             { label: "Opened", val: "312", color: "text-[#2563EB] bg-[#EEF2FF] border-blue-100", dot: "bg-[#2563EB]" },
             { label: "Responded", val: "489", color: "text-[#059669] bg-[#ECFDF5] border-emerald-100", dot: "bg-[#059669]" },
           ].map((item, i) => (

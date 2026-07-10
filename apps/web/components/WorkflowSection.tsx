@@ -49,7 +49,7 @@ export default function WorkflowSection() {
   // Theme customizer state
   const [selectedTheme, setSelectedTheme] = useState("royal");
   const themes = [
-    { id: "royal", name: "Royal Heritage", primary: "#5B112B", bg: "#FCF9F3", desc: "Deep burgundy & ivory" },
+    { id: "royal", name: "Royal Heritage", primary: "#800020", bg: "#fbf9f5", desc: "Deep burgundy & ivory" },
     { id: "marigold", name: "Marigold Minimalist", primary: "#D97706", bg: "#FFFDF5", desc: "Warm yellow & saffron" },
     { id: "emerald", name: "Emerald Royale", primary: "#064E3B", bg: "#F4FDF7", desc: "Rich emerald & gold accents" },
   ];
@@ -78,7 +78,7 @@ export default function WorkflowSection() {
               className={`flex-1 min-w-[150px] p-4 rounded-xl border text-left transition-all duration-300 ${
                 activeStep === idx 
                   ? "bg-primary border-primary text-white shadow-warm" 
-                  : "bg-white border-border-warm text-charcoal hover:border-border-active hover:bg-[#FCF9F3]/40"
+                  : "bg-white border-border-warm text-charcoal hover:border-border-active hover:bg-[#fbf9f5]/40"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -227,7 +227,7 @@ export default function WorkflowSection() {
                           />
                         </div>
                         
-                        <div className="hidden sm:flex items-center gap-1.5 border border-border-warm rounded-full px-3 py-1.5 text-xs text-charcoal/50 bg-[#FCF9F3]/30">
+                        <div className="hidden sm:flex items-center gap-1.5 border border-border-warm rounded-full px-3 py-1.5 text-xs text-charcoal/50 bg-[#fbf9f5]/30">
                           <Filter className="h-3 w-3" />
                           <span>All Categories</span>
                         </div>
@@ -239,7 +239,7 @@ export default function WorkflowSection() {
                     </div>
 
                     {/* Guest grid layout representing matrix setup */}
-                    <div className="flex-1 overflow-y-auto border border-border-warm rounded-xl bg-[#FCF9F3]/30">
+                    <div className="flex-1 overflow-y-auto border border-border-warm rounded-xl bg-[#fbf9f5]/30">
                       <table className="w-full text-xs text-left border-collapse">
                         <thead>
                           <tr className="bg-[#FAF6F0]/60 border-b border-border-warm font-bold text-charcoal/50 uppercase tracking-wider text-[9.5px]">
