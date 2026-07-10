@@ -10,6 +10,7 @@ process.env.DATABASE_URL =
 const { prisma } = await import("@wedding-card-planner/db");
 const { ActivityRepository } = await import("./activity.repository");
 const { WeddingMemberRepository } = await import("./wedding-member.repository");
+const { WeddingRepository } = await import("./wedding.repository");
 
 describe("repositories (integration)", () => {
   beforeAll(async () => {
@@ -76,6 +77,48 @@ describe("repositories (integration)", () => {
     it("respects the limit", async () => {
       const list = await ActivityRepository.listByWedding("wed-1", 1);
       expect(list).toHaveLength(1);
+    });
+  });
+
+  describe("WeddingRepository", () => {
+    it("creates a wedding with events and default circles atomically", async () => {
+      const slug = await WeddingRepository.generateUniqueSlug("Asha", "Vikram");
+      const wedding = await WeddingRepository.create({
+        slug,
+        partner1: "Asha",
+        partner2: "Vikram",
+        ownerId: "owner-1",
+        eventNames: ["Haldi", "Wedding"],
+      });
+      expect(wedding.slug).toBe("asha-and-vikram");
+
+      const full = await prisma.wedding.findUnique({
+        where: { slug: wedding.slug },
+        include: { events: true, circles: true },
+      });
+      expect(full?.events.map((e) => e.name)).toEqual(["Haldi", "Wedding"]);
+      expect(full?.circles.map((c) => c.name).sort()).toEqual([
+        "Family",
+        "Friends",
+        "Office",
+      ]);
+    });
+
+    it("dedupes slugs for identical couple names", async () => {
+      const slug2 = await WeddingRepository.generateUniqueSlug("Asha", "Vikram");
+      expect(slug2).toBe("asha-and-vikram-2");
+    });
+
+    it("findBySlug returns the DTO, listForUser scopes to member/owner", async () => {
+      const found = await WeddingRepository.findBySlug("asha-and-vikram");
+      expect(found?.partner1).toBe("Asha");
+
+      const forOwner = await WeddingRepository.listForUser("owner-1");
+      expect(forOwner.map((w) => w.slug)).toContain("asha-and-vikram");
+
+      const forPlanner = await WeddingRepository.listForUser("planner-1");
+      expect(forPlanner.map((w) => w.slug)).toContain("repo-test-wedding");
+      expect(forPlanner.map((w) => w.slug)).not.toContain("asha-and-vikram");
     });
   });
 

@@ -10,6 +10,7 @@ export default defineConfig({
     },
   },
   test: {
+    globals: true, // enables RTL auto-cleanup between tests
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
