@@ -1,0 +1,132 @@
+/* Airbnb DLS patterns — Invitee color palette */
+
+.invitee-app {
+  --invitee-shadow-hover: 0 6px 20px rgba(128, 0, 32, 0.12);
+  --invitee-transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Page content — centered max-width like Airbnb host dashboard */
+.invitee-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Card lift on hover (listing-card pattern) */
+.invitee-app .ant-card {
+  border: 1px solid var(--color-border-light, #efeeea);
+  transition: var(--invitee-transition);
+}
+
+.invitee-app .ant-card:hover {
+  box-shadow: var(--invitee-shadow-hover);
+}
+
+.invitee-app .ant-card.invitee-card-flat:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* Stat / gallery cards — stronger hover */
+.invitee-card-interactive {
+  cursor: pointer;
+  transition: var(--invitee-transition);
+}
+
+.invitee-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--invitee-shadow-hover);
+}
+
+/* Sticky top bar */
+.invitee-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 0 rgba(224, 191, 191, 0.6);
+}
+
+/* Sidebar brand */
+.invitee-brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #800020;
+  letter-spacing: -0.02em;
+}
+
+/* Auth split panel */
+.invitee-auth-hero {
+  background: linear-gradient(145deg, #570013 0%, #800020 55%, #af2b3e 100%);
+  color: #fff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.invitee-auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: #fbf9f5;
+}
+
+.invitee-auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #efeeea;
+  box-shadow: 0 6px 16px rgba(128, 0, 32, 0.08);
+}
+
+/* Section headings — Airbnb-style hierarchy */
+.invitee-page-title {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: #1b1c1a;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.invitee-page-subtitle {
+  color: #584141;
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+/* Primary CTA pill variant (Airbnb search button feel) */
+.invitee-app .ant-btn-primary.ant-btn-lg {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Form labels — slightly bolder like DLS */
+.invitee-app .ant-form-item-label > label {
+  font-weight: 600;
+}
+
+/* Table rows — cleaner separation */
+.invitee-app .ant-table-wrapper .ant-table-cell {
+  padding: 14px 16px;
+}
+
+/* Setup progress — elevated strip */
+.invitee-setup-strip {
+  background: #fff;
+  border: 1px solid #efeeea;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 2px rgba(27, 28, 26, 0.06);
+}
+
+@media (max-width: 768px) {
+  .invitee-auth-hero {
+    display: none;
+  }
+}

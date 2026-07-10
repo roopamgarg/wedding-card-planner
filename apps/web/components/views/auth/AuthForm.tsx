@@ -37,20 +37,20 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <div style={{ maxWidth: 400, width: "100%" }}>
-      <Typography.Title level={2} style={{ fontFamily: '"Playfair Display", serif', marginBottom: 8 }}>
+    <div style={{ width: "100%" }}>
+      <Typography.Title level={2} className="invitee-page-title" style={{ fontSize: "1.75rem" }}>
         {isSignup ? "Create your account" : "Welcome back"}
       </Typography.Title>
-      <Typography.Paragraph type="secondary" style={{ marginBottom: 32 }}>
+      <Typography.Paragraph type="secondary" style={{ marginBottom: 28 }}>
         {isSignup
           ? "Start planning your wedding invitations in one place."
           : "Sign in to manage your wedding invitations."}
       </Typography.Paragraph>
 
-      <Form form={form} layout="vertical" onFinish={onFinish} requiredMark={false}>
+      <Form form={form} layout="vertical" onFinish={onFinish} requiredMark={false} size="large">
         {isSignup && (
           <Form.Item name="name" label="Your name" rules={[{ required: true, message: "Name is required" }]}>
-            <Input size="large" placeholder="Priya Sharma" />
+            <Input placeholder="Priya Sharma" />
           </Form.Item>
         )}
         <Form.Item
@@ -61,7 +61,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             { type: "email", message: "Enter a valid email" },
           ]}
         >
-          <Input size="large" placeholder="you@example.com" autoComplete="email" />
+          <Input placeholder="you@example.com" autoComplete="email" />
         </Form.Item>
         <Form.Item
           name="password"
@@ -71,9 +71,9 @@ export function AuthForm({ mode }: AuthFormProps) {
             { min: 8, message: "At least 8 characters" },
           ]}
         >
-          <Input.Password size="large" autoComplete={isSignup ? "new-password" : "current-password"} />
+          <Input.Password autoComplete={isSignup ? "new-password" : "current-password"} />
         </Form.Item>
-        <Form.Item style={{ marginBottom: 16 }}>
+        <Form.Item style={{ marginBottom: 16, marginTop: 8 }}>
           <Button type="primary" htmlType="submit" size="large" block loading={submitting}>
             {isSignup ? "Get started" : "Log in"}
           </Button>
@@ -82,7 +82,9 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       <Typography.Text type="secondary">
         {isSignup ? "Already have an account?" : "New to Invitee?"}{" "}
-        <Link href={isSignup ? "/login" : "/signup"}>{isSignup ? "Log in" : "Sign up"}</Link>
+        <Link href={isSignup ? "/login" : "/signup"} style={{ fontWeight: 600 }}>
+          {isSignup ? "Log in" : "Sign up"}
+        </Link>
       </Typography.Text>
     </div>
   );

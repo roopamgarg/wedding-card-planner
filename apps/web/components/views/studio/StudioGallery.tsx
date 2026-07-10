@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Card, Col, Empty, Row, Typography } from "antd";
+import { Card, Col, Empty, Row } from "antd";
 import { InviteCard } from "./InviteCard";
+import { PageContainer } from "@/components/app/PageContainer";
 
 type StudioGalleryProps = {
   slug: string;
@@ -11,16 +12,11 @@ type StudioGalleryProps = {
 
 export function StudioGallery({ slug, templates }: StudioGalleryProps) {
   return (
-    <div>
-      <Typography.Title level={3} style={{ fontFamily: '"Playfair Display", serif', marginBottom: 24 }}>
-        Invitation studio
-      </Typography.Title>
+    <PageContainer title="Invitation studio" subtitle="Choose a design, personalize it, and share with your guests.">
       {templates.length === 0 ? (
-        <Card>
+        <Card className="invitee-card-flat">
           <Empty description="Templates loading from seed data…">
-            <Link href={`/w/${slug}/studio/heritage`}>
-              <Typography.Link>Start with Heritage & Modernity</Typography.Link>
-            </Link>
+            <Link href={`/w/${slug}/studio/heritage`}>Start with Heritage & Modernity</Link>
           </Empty>
         </Card>
       ) : (
@@ -28,7 +24,7 @@ export function StudioGallery({ slug, templates }: StudioGalleryProps) {
           {templates.map((t) => (
             <Col xs={24} sm={12} md={8} lg={6} key={t.id}>
               <Link href={`/w/${slug}/studio/${t.id}`}>
-                <Card hoverable cover={<InviteCard title={t.name} body="Preview" compact />}>
+                <Card hoverable className="invitee-card-interactive" cover={<InviteCard title={t.name} body="Preview" compact />}>
                   <Card.Meta title={t.name} description={t.category} />
                 </Card>
               </Link>
@@ -36,6 +32,6 @@ export function StudioGallery({ slug, templates }: StudioGalleryProps) {
           ))}
         </Row>
       )}
-    </div>
+    </PageContainer>
   );
 }

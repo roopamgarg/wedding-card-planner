@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button, Card, DatePicker, Empty, Form, Input, List, Modal, Space, Tag, Typography } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { createEventAction } from "@/lib/actions/events";
+import { PageContainer } from "@/components/app/PageContainer";
 
 type EventRow = {
   id: string;
@@ -53,16 +54,15 @@ export function EventsView({ weddingId, slug, events: initial }: EventsViewProps
   }
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <Typography.Title level={3} style={{ margin: 0, fontFamily: '"Playfair Display", serif' }}>
-          Events
-        </Typography.Title>
+    <PageContainer
+      title="Events"
+      subtitle="Define your wedding celebrations — ceremony, sangeet, reception, and more."
+      extra={
         <Button type="primary" icon={<PlusOutlined />} onClick={() => setOpen(true)}>
           Add event
         </Button>
-      </div>
-
+      }
+    >
       {events.length === 0 ? (
         <Card>
           <Empty description="No events yet — add your wedding, sangeet, reception, and more.">
@@ -109,6 +109,6 @@ export function EventsView({ weddingId, slug, events: initial }: EventsViewProps
           </Space>
         </Form>
       </Modal>
-    </div>
+    </PageContainer>
   );
 }

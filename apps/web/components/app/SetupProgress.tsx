@@ -1,8 +1,9 @@
 "use client";
 
 import { CheckCircleOutlined } from "@ant-design/icons";
-import { Card, Steps, Typography } from "antd";
+import { Steps, Typography } from "antd";
 import Link from "next/link";
+import { colors } from "@/lib/theme/tokens";
 
 type SetupProgressProps = {
   slug: string;
@@ -29,7 +30,7 @@ export function SetupProgress({ slug, steps }: SetupProgressProps) {
   const current = STEP_DEFS.findIndex((s) => !steps[s.key]);
   const items = STEP_DEFS.map((step, i) => ({
     title: (
-      <Link href={step.href(slug)} style={{ color: steps[step.key] ? "#800020" : undefined }}>
+      <Link href={step.href(slug)} style={{ color: steps[step.key] ? colors.primary : undefined, fontWeight: 500 }}>
         {step.title}
       </Link>
     ),
@@ -38,11 +39,11 @@ export function SetupProgress({ slug, steps }: SetupProgressProps) {
   }));
 
   return (
-    <Card size="small" style={{ marginBottom: 24, borderColor: "#e0bfbf" }}>
-      <Typography.Text type="secondary" style={{ display: "block", marginBottom: 12 }}>
+    <div className="invitee-setup-strip">
+      <Typography.Text type="secondary" style={{ display: "block", marginBottom: 12, fontWeight: 500 }}>
         Get ready to send — complete these steps
       </Typography.Text>
       <Steps size="small" current={current === -1 ? STEP_DEFS.length : current} items={items} />
-    </Card>
+    </div>
   );
 }

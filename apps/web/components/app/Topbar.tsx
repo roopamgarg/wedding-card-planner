@@ -1,11 +1,12 @@
 "use client";
 
 import { LogoutOutlined, SettingOutlined, UserOutlined } from "@ant-design/icons";
-import { Avatar, Dropdown, Layout, Space, Typography } from "antd";
+import { Avatar, Dropdown, Layout, Space } from "antd";
 import type { MenuProps } from "antd";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signOutAction } from "@/lib/actions/auth";
+import { colors } from "@/lib/theme/tokens";
 
 const { Header } = Layout;
 
@@ -37,26 +38,18 @@ export function Topbar({ weddingName, slug, userName = "You" }: TopbarProps) {
   ];
 
   return (
-    <Header
-      style={{
-        background: "#fff",
-        borderBottom: "1px solid #e0bfbf",
-        padding: "0 24px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        height: 64,
-      }}
-    >
-      <Typography.Title level={4} style={{ margin: 0, fontFamily: '"Playfair Display", serif' }}>
-        {weddingName}
-      </Typography.Title>
-      <Dropdown menu={{ items: menuItems }} placement="bottomRight">
-        <Space style={{ cursor: "pointer" }}>
-          <Avatar icon={<UserOutlined />} style={{ backgroundColor: "#800020" }} />
-          <span>{userName}</span>
-        </Space>
-      </Dropdown>
+    <Header className="invitee-topbar" style={{ lineHeight: "normal" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "100%" }}>
+        <h1 className="invitee-page-title" style={{ fontSize: "1.125rem", margin: 0 }}>
+          {weddingName}
+        </h1>
+        <Dropdown menu={{ items: menuItems }} placement="bottomRight" trigger={["click"]}>
+          <Space style={{ cursor: "pointer", padding: "6px 8px", borderRadius: 8 }} className="invitee-card-interactive">
+            <Avatar icon={<UserOutlined />} style={{ backgroundColor: colors.primary }} />
+            <span style={{ fontWeight: 500 }}>{userName}</span>
+          </Space>
+        </Dropdown>
+      </div>
     </Header>
   );
 }

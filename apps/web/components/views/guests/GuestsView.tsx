@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button, Card, Input, Table, Tabs, Tag, Typography, message } from "antd";
 import { pasteGuestsAction } from "@/lib/actions/guests";
+import { PageContainer } from "@/components/app/PageContainer";
 
 type GuestsViewProps = {
   weddingId: string;
@@ -107,10 +108,7 @@ export function GuestsView({ weddingId, slug, data }: GuestsViewProps) {
   );
 
   return (
-    <div>
-      <Typography.Title level={3} style={{ fontFamily: '"Playfair Display", serif', marginBottom: 24 }}>
-        Guests
-      </Typography.Title>
+    <PageContainer title="Guests" subtitle="Organize circles, import your list, and control who is invited to what.">
       <Tabs
         items={[
           { key: "list", label: "Guest list", children: listTab },
@@ -119,6 +117,6 @@ export function GuestsView({ weddingId, slug, data }: GuestsViewProps) {
           { key: "matrix", label: "Access matrix", children: matrixTab },
         ]}
       />
-    </div>
+    </PageContainer>
   );
 }

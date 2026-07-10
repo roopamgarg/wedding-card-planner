@@ -17,6 +17,33 @@ export const invitationController = {
     return invitationRepository.listForWedding(weddingId);
   },
 
+  async getOrCreateFromTemplate(weddingId: string, templateId: string) {
+    const existing = await invitationRepository.findByWeddingAndTemplate(weddingId, templateId);
+    if (existing) return existing;
+
+    const template = await invitationRepository.findTemplateById(templateId);
+    if (!template) throw new DomainError("NOT_FOUND", "Template not found");
+
+    const config = template.configJson as Record<string, unknown>;
+    const invitation = await invitationRepository.create(weddingId, {
+      name: template.name,
+      templateId,
+      contentJson: {
+        title: "You're Invited",
+        body: "We joyfully invite you to celebrate with us.",
+        accentColor: (config.primaryColor as string) ?? "#800020",
+      },
+    });
+    await activityRepository.create(
+      weddingId,
+      "invitation.created",
+      `Invitation "${invitation.name}" created from template`,
+    );
+    const full = await invitationRepository.findById(invitation.id);
+    if (!full) throw new DomainError("INTERNAL", "Failed to load invitation");
+    return full;
+  },
+
   async create(weddingId: string, input: CreateInvitationInput) {
     const data = createInvitationSchema.parse(input);
     const template = await invitationRepository.findTemplateById(data.templateId);

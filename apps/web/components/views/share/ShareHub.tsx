@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Card, Empty, Typography } from "antd";
+import { Button, Card, Empty } from "antd";
 import { SendOutlined } from "@ant-design/icons";
 import { DeliveryBoard } from "./DeliveryBoard";
 import { SendInviteModal } from "./SendInviteModal";
+import { PageContainer } from "@/components/app/PageContainer";
 
 type ShareHubProps = {
   weddingId: string;
   slug: string;
   data: {
     audiences: { id: string; name: string; guestCount: number }[];
-    invitations: { id: string; name: string }[];
+    invitations: { id: string; name: string; isTemplate: boolean }[];
+    templates: { id: string; name: string; isTemplate: boolean }[];
     deliveries: { id: string; guestName: string; channel: string; status: string; updatedAt: string }[];
     hasSent: boolean;
   };
@@ -21,16 +23,15 @@ export function ShareHub({ weddingId, slug, data }: ShareHubProps) {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <Typography.Title level={3} style={{ margin: 0, fontFamily: '"Playfair Display", serif' }}>
-          Share invitations
-        </Typography.Title>
+    <PageContainer
+      title="Share invitations"
+      subtitle="Pick your audience, personalize the message, and track delivery."
+      extra={
         <Button type="primary" icon={<SendOutlined />} onClick={() => setModalOpen(true)}>
           Send invites
         </Button>
-      </div>
-
+      }
+    >
       {!data.hasSent && data.deliveries.length === 0 && (
         <Card style={{ marginBottom: 24 }}>
           <Empty description="Ready when you are — design an invite, pick guests, and send.">
@@ -51,8 +52,9 @@ export function ShareHub({ weddingId, slug, data }: ShareHubProps) {
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         invitations={data.invitations}
+        templates={data.templates}
         audiences={data.audiences}
       />
-    </div>
+    </PageContainer>
   );
 }

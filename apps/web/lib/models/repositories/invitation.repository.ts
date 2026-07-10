@@ -37,6 +37,13 @@ export const invitationRepository = {
     });
   },
 
+  findByWeddingAndTemplate(weddingId: string, templateId: string) {
+    return db.invitation.findFirst({
+      where: { weddingId, templateId },
+      include: { template: true },
+    });
+  },
+
   listForWedding(weddingId: string) {
     return db.invitation.findMany({
       where: { weddingId },

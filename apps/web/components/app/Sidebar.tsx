@@ -12,6 +12,7 @@ import {
   SettingOutlined,
 } from "@ant-design/icons";
 import { Layout, Menu } from "antd";
+import { colors, layout } from "@/lib/theme/tokens";
 
 const { Sider } = Layout;
 
@@ -42,12 +43,12 @@ export function Sidebar({ slug, collapsed, onCollapse }: SidebarProps) {
       collapsible
       collapsed={collapsed}
       onCollapse={onCollapse}
-      width={240}
+      width={layout.siderWidth}
       theme="light"
-      style={{ borderRight: "1px solid #e0bfbf" }}
+      style={{ borderRight: `1px solid ${colors.borderLight}` }}
     >
-      <div style={{ padding: "20px 16px", borderBottom: "1px solid #efeeea" }}>
-        <Link href={base} style={{ fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 20, color: "#800020" }}>
+      <div style={{ padding: "20px 16px", borderBottom: `1px solid ${colors.borderLight}` }}>
+        <Link href={base} className="invitee-brand">
           Invitee
         </Link>
       </div>
@@ -59,7 +60,7 @@ export function Sidebar({ slug, collapsed, onCollapse }: SidebarProps) {
           icon: <item.icon />,
           label: <Link href={`${base}/${item.segment}`}>{item.label}</Link>,
         }))}
-        style={{ border: "none", padding: "8px 0" }}
+        style={{ border: "none", padding: "12px 0" }}
       />
     </Sider>
   );

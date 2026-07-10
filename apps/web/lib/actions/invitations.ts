@@ -13,6 +13,11 @@ export async function listInvitationsAction(weddingId: string) {
   return invitationController.list(weddingId);
 }
 
+export async function getOrCreateFromTemplateAction(weddingId: string, templateId: string) {
+  await requireWeddingAccess(weddingId);
+  return invitationController.getOrCreateFromTemplate(weddingId, templateId);
+}
+
 export async function createInvitationAction(weddingId: string, input: CreateInvitationInput) {
   await requireWeddingAccess(weddingId);
   return invitationController.create(weddingId, input);

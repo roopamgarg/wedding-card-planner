@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Layout } from "antd";
 import { Sidebar } from "@/components/app/Sidebar";
 import { Topbar } from "@/components/app/Topbar";
+import { colors, space } from "@/lib/theme/tokens";
 
 const { Content } = Layout;
 
@@ -18,11 +19,11 @@ export function WeddingShell({ slug, weddingName, userName, children }: WeddingS
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <Layout style={{ minHeight: "100vh" }}>
+    <Layout style={{ minHeight: "100vh", background: colors.cream }}>
       <Sidebar slug={slug} collapsed={collapsed} onCollapse={setCollapsed} />
       <Layout>
         <Topbar weddingName={weddingName} slug={slug} userName={userName} />
-        <Content style={{ padding: 24, background: "#fbf9f5" }}>{children}</Content>
+        <Content style={{ padding: space.lg, background: colors.cream }}>{children}</Content>
       </Layout>
     </Layout>
   );

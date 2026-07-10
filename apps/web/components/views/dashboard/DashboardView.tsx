@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Card, Col, List, Progress, Row, Statistic, Tag, Typography } from "antd";
 import { SetupProgress } from "@/components/app/SetupProgress";
+import { PageContainer } from "@/components/app/PageContainer";
 
 type DashboardViewProps = {
   slug: string;
@@ -20,7 +21,7 @@ export function DashboardView({ slug, data }: DashboardViewProps) {
   const invitePct = stats.totalGuests ? Math.round((stats.invited / stats.totalGuests) * 100) : 0;
 
   return (
-    <div>
+    <PageContainer>
       <SetupProgress slug={slug} steps={wedding.setupSteps} />
 
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
@@ -96,6 +97,6 @@ export function DashboardView({ slug, data }: DashboardViewProps) {
           )}
         </Col>
       </Row>
-    </div>
+    </PageContainer>
   );
 }

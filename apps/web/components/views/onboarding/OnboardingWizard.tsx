@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button, Card, DatePicker, Form, Input, Steps, Typography, message } from "antd";
 import { useRouter } from "next/navigation";
 import { onboardWeddingAction } from "@/lib/actions/onboarding";
+import { colors } from "@/lib/theme/tokens";
 
 const THEMES = [
   { id: "heritage", name: "Heritage & Modernity", color: "#800020" },
@@ -35,8 +36,8 @@ export function OnboardingWizard() {
   }
 
   return (
-    <Card style={{ maxWidth: 640, margin: "0 auto" }}>
-      <Typography.Title level={2} style={{ fontFamily: '"Playfair Display", serif' }}>
+    <Card style={{ maxWidth: 640, margin: "0 auto", borderRadius: 12 }} className="invitee-card-flat">
+      <Typography.Title level={2} className="invitee-page-title">
         Create your wedding
       </Typography.Title>
       <Steps
@@ -104,7 +105,7 @@ export function OnboardingWizard() {
                   onClick={() => form.setFieldValue("themeId", t.id)}
                   style={{
                     width: 160,
-                    borderColor: form.getFieldValue("themeId") === t.id ? t.color : undefined,
+                    borderColor: form.getFieldValue("themeId") === t.id ? t.color : colors.borderLight,
                   }}
                 >
                   <div style={{ height: 48, background: t.color, borderRadius: 8, marginBottom: 8 }} />
