@@ -12,6 +12,9 @@
     "start": "npm run start --workspace apps/web",
     "lint": "npm run lint --workspace apps/web",
     "test": "npm run test --workspaces --if-present",
-    "test:e2e": "npm run test:e2e --workspace apps/web"
+    "test:e2e": "npm run test:e2e --workspace apps/web",
+    "db:generate": "npm run db:generate --workspace packages/db",
+    "db:migrate": "npm run db:migrate --workspace packages/db",
+    "db:seed": "npm run db:seed --workspace packages/db"
   }
 }
