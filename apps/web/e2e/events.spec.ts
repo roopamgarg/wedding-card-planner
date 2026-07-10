@@ -32,7 +32,9 @@ test.describe("events page", () => {
     await expect(toggle).not.toBeChecked();
 
     // Reorder: move it up one slot, survives reload
+    const reorderSaved = page.waitForResponse((r) => r.request().method() === "POST");
     await page.getByRole("button", { name: "Move Cocktail Evening up" }).click();
+    await reorderSaved;
     await page.reload();
     const names = await page.locator("li p.font-semibold").allTextContents();
     expect(names.indexOf("Cocktail Evening")).toBe(3);
