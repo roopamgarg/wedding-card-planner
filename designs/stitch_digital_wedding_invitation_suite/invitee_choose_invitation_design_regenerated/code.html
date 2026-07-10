@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invitee - Choose Invitation Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#4f3d00",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#fbf9f5",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3b5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e4e2de",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-dim": "#dbdad6",
+                        "primary-fixed": "#ffdada",
+                        "primary": "#570013",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-tint": "#af2b3e",
+                        "outline": "#8c7071",
+                        "secondary-container": "#fbcccc",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "surface-container-high": "#eae8e4",
+                        "secondary-fixed": "#ffdad9",
+                        "on-secondary": "#ffffff",
+                        "background": "#fbf9f5",
+                        "inverse-surface": "#30312e",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-fixed-variant": "#5f3e3f",
+                        "on-primary-fixed-variant": "#8e0f28",
+                        "on-secondary-fixed": "#2e1415",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#584141",
+                        "surface-variant": "#e4e2de",
+                        "tertiary-container": "#cca730",
+                        "on-primary-fixed": "#40000b",
+                        "outline-variant": "#e0bfbf",
+                        "on-primary-container": "#ff828a",
+                        "surface-container": "#efeeea",
+                        "on-secondary-container": "#785454",
+                        "inverse-primary": "#ffb3b5",
+                        "primary-container": "#800020",
+                        "on-surface": "#1b1c1a",
+                        "surface-bright": "#fbf9f5",
+                        "tertiary": "#735c00",
+                        "secondary-fixed-dim": "#eabbbb",
+                        "secondary": "#795555",
+                        "on-background": "#1b1c1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "stack-xl": "64px",
+                        "stack-md": "16px",
+                        "container-max": "1280px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-shadow { box-shadow: 0 10px 30px -5px rgba(87, 0, 19, 0.04); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -5px rgba(87, 0, 19, 0.08); }
+        .floral-divider { display: flex; align-items: center; justify-content: center; margin: 32px 0; }
+        .floral-divider::before, .floral-divider::after { content: ""; flex: 1; height: 1px; background-color: #cca730; margin: 0 16px; opacity: 0.5; }
+        .glass-overlay { background: linear-gradient(to top, rgba(251, 249, 245, 0.9) 0%, rgba(251, 249, 245, 0) 100%); }
+        .template-card:hover .action-overlay { opacity: 1; pointer-events: auto; }
+        .action-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; background-color: rgba(251, 249, 245, 0.85); backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-background dark:bg-surface-container-low flex flex-col py-stack-lg border-r border-surface-container-low dark:border-surface-dim z-50">
+<div class="px-gutter mb-stack-lg flex items-center gap-4">
+<img alt="Wedding logo avatar" class="w-12 h-12 rounded-full border border-outline-variant object-cover" data-alt="A sophisticated monogram logo featuring elegant serifs, in deep burgundy and gold, reflecting a luxury wedding aesthetic, set on a cream background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdYoSRQk83jXlcZ-JssLqyOHIwyqu45ZEI9HU4Ns9svsOe81Q73kbwS9XtxjsAKmGpXiDgI4Nz_qWQk-z3UljecDeibMvia5V08piodf5EW62oIu6JLYF9XyD_EAtc67tGVNov2y69oU7Bd36O6ickY42NruAShu0Q5dGpIizUqdLZjyPGIozuhS-urjHHmWO0qblTsr_90HqRi2TYsfuXB__9umkpPzxLvR7Z_V3ejn2KTUsKX92uAA"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</h2>
+<p class="font-caption text-caption text-on-surface-variant">Heritage &amp; Modernity</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-gutter flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Guests</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Events</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary dark:border-primary-fixed-dim bg-surface-container-low dark:bg-surface-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#" style="transform: scale(0.98);">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span class="font-label-md text-label-md">Invitations</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Responses</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-margin-desktop z-40">
+<div class="flex items-center gap-4">
+</div>
+<div class="flex-1 flex justify-center max-w-md mx-auto hidden md:flex">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full focus:ring-1 focus:ring-primary text-body-md font-body-md placeholder-outline-variant" placeholder="Search templates..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-label-md text-label-md text-primary bg-primary-container/20 px-3 py-1 rounded-full border border-primary/20 hidden lg:block">24 Days to Go</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A modern portrait photograph of a couple smiling warmly, softly lit against a neutral cream background, reflecting a sophisticated and happy mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI_fCrcgsLPywlbB52KWbk7Iyr6qDCPp2YJbHpLdO1KbMNp22GQKjC4swtSDLFHwAga5_-U4Ads7UsIxS-0Qy7y_szvLApKk5t6vH7x-v3LiBO_TUEXYm7K_Ggv6zhJVIZWpwjNy3eDGCwkGZVvoorLNHzszdjpbetMV8EFLDMNIAm8Y6NR5YvcAblzI74OnmNVxz4jf_RVUtxjEesKRGF1Jgm6resYGSlrn7bwExMXxt-hwis6e1JoA"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 pb-stack-xl px-margin-desktop min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Headline Area -->
+<div class="mb-stack-xl max-w-3xl">
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-stack-sm">Choose Invitation Design</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select a template that reflects your unique style. Every design can be fully customized to perfectly match your wedding theme.</p>
+<div class="floral-divider w-64 mt-stack-md mx-0">
+<span class="material-symbols-outlined text-tertiary-container text-sm">local_florist</span>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-lg border-b border-outline-variant pb-stack-md">
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md">All Styles</button>
+<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant">Elegant</button>
+<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant">Traditional</button>
+<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant">Modern</button>
+<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant">Minimal</button>
+<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant">Floral</button>
+</div>
+<div class="relative">
+<select class="appearance-none bg-transparent border-none font-label-md text-label-md text-on-surface-variant pr-8 py-2 focus:ring-0 cursor-pointer">
+<option>Sort by: Popularity</option>
+<option>Sort by: Newest</option>
+<option>Sort by: A-Z</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Template Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Bestseller (Spans 2 columns on desktop) -->
+<div class="template-card col-span-1 md:col-span-2 lg:col-span-2 bg-surface-container-lowest rounded-2xl overflow-hidden custom-shadow hover-lift relative group">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-tertiary-container text-on-tertiary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">Bestseller</span>
+</div>
+<div class="relative h-[400px] w-full bg-surface-container">
+<img alt="Royal Rose Template" class="w-full h-full object-cover" data-alt="A highly detailed mockup of a luxurious wedding invitation card resting on a velvet surface. The design features rich deep burgundy tones with intricate gold foil floral mandala patterns. Soft, dramatic lighting highlights the metallic sheen of the gold, set against a cream envelope, evoking a traditional yet modern Indian royal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKow5VWamsyuuaz67IRo-Xy3cnSX6lUm8sxKT6dIpuOp09dzSamhEiutY08EcqTBHcbzIj52IhNgHdzuH9xLIKBjvxiqNyFEivOBBK5Rb8SvXpEsPk-f8qqy0fvtH--O4tfhF1zYH_AcwV0ZOHe7i6UD3ltt-NwYdX5nIi6csHCusqn7Wt4-Jnwo2YvQ1lAES0T1NXZxJEcf3wViKsBYK3e4mLO6TZy5Ov_KuKSOxmXYLc9WS0GEpTgA"/>
+<!-- Action Overlay -->
+<div class="action-overlay absolute inset-0 flex flex-col items-center justify-center gap-4 z-20">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-lg shadow-lg hover:bg-on-primary-fixed transition-colors">Customize Invitation</button>
+<button class="bg-transparent border border-primary text-primary font-label-md text-label-md px-8 py-3 rounded-lg hover:bg-primary/5 transition-colors">Preview Demo</button>
+</div>
+</div>
+<div class="p-6 relative z-10 bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-background">Royal Rose</h3>
+<span class="font-label-md text-label-md text-secondary border border-secondary px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">Traditional</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">A majestic blend of deep crimsons and intricate gold foil motifs, perfect for grand celebrations honoring heritage.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="template-card col-span-1 bg-surface-container-lowest rounded-2xl overflow-hidden custom-shadow hover-lift relative group">
+<div class="relative h-[300px] w-full bg-surface-container">
+<img alt="Urban Minimal Template" class="w-full h-full object-cover" data-alt="A clean, minimalist modern wedding invitation mockup standing upright on a marble table. The design uses stark white space with a single bold, modern sans-serif typography layout in dark grey and a subtle blush pink border. The lighting is bright, airy, and high-key, reflecting a sophisticated urban aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDov4qKrPaUxcMviPaxokdZaL9QiiR5ttxWMxCdy_pwIhq1TJEOjq7_eQsXDeunF6Xa7tzI46Na-l2Xoo4JnFFWhy77PTPTpx9xPl7smvA9yj2CW-hmvv6KorBVzrSDjL1MflHqGODkDXor6lK0plq6GUrMA_NFXRFgEBo-RpNa9rTeS11nnHgYLChVWoXzISskhb9snaA2fn4TErcXnwKh4zUgUJvpKVMHi3dPnGxClkkhap4lk1PxoQ"/>
+<!-- Action Overlay -->
+<div class="action-overlay absolute inset-0 flex flex-col items-center justify-center gap-4 z-20">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg shadow-lg hover:bg-on-primary-fixed transition-colors">Customize</button>
+<button class="bg-transparent border border-primary text-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:bg-primary/5 transition-colors">Preview</button>
+</div>
+</div>
+<div class="p-6 relative z-10 bg-surface-container-lowest border-t border-surface-variant">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-background text-[20px]">Urban Minimal</h3>
+<span class="font-label-md text-label-md text-outline border border-outline px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">Minimal</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Clean lines and generous whitespace for the contemporary couple.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="template-card col-span-1 bg-surface-container-lowest rounded-2xl overflow-hidden custom-shadow hover-lift relative group">
+<div class="relative h-[300px] w-full bg-surface-container">
+<img alt="Heritage Gold Template" class="w-full h-full object-cover" data-alt="An elegant vintage-inspired wedding invitation mockup resting on an antique wooden desk. The card features a pale cream background with delicate, debossed gold typography in a classic serif font, surrounded by subtle, minimalist floral corner elements. Warm, directional sunlight creates a timeless, romantic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJMkRpdnwITGqW_HVfuCIJufWQWGvZ1jt1-f2G4NTawqz2E2NfvI9rHVV5cQvHNz-RMB7Ys_h1W14pT6rW2mqT10p0FKZ9t6HMTzm5a8MJmN2PgaTH9muPl7m1KptgojK-lgIdgO1sLhEtSuX3cer9G-aVx6KmvfppACyECUZTnlQ81x_C-m7-hfGQTS121dDnZiRa7-DSuhfAZUI1oEBdYnqfR7CgBltr8WF3UCTDXxaSUQa3oA5OQA"/>
+<!-- Action Overlay -->
+<div class="action-overlay absolute inset-0 flex flex-col items-center justify-center gap-4 z-20">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg shadow-lg hover:bg-on-primary-fixed transition-colors">Customize</button>
+<button class="bg-transparent border border-primary text-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:bg-primary/5 transition-colors">Preview</button>
+</div>
+</div>
+<div class="p-6 relative z-10 bg-surface-container-lowest border-t border-surface-variant">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-background text-[20px]">Heritage Gold</h3>
+<span class="font-label-md text-label-md text-tertiary border border-tertiary px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">Elegant</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Timeless serif typography paired with understated gold accents.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="template-card col-span-1 bg-surface-container-lowest rounded-2xl overflow-hidden custom-shadow hover-lift relative group">
+<div class="relative h-[300px] w-full bg-surface-container">
+<img alt="Botanical Blush Template" class="w-full h-full object-cover" data-alt="A lush, romantic wedding invitation mockup featuring soft watercolor floral illustrations in shades of blush, burgundy, and sage green around the edges. The card is styled next to real loose flower petals on a textured linen surface. The lighting is soft and diffused, creating a dreamy, organic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrYL5Y_CXy9DxqMz_Frpjv1wPQLUYatfUgrk_9Bm0e1qWWgJ99nRH8LTQhoSfdrUwIiduRpCbIWBkYZYnp2YHPYZVvmxDAb2f2ggoL1jbHTK4pnJfsTEOBXWhNKuLa-Z-IcF6CFoN_-A6nfc3rVP3CRrVc8ztOo5Al3J99mU5KTKq1EHAk4sIEQAuDqkdg42IUEjEUH3vg5n1eHHQLrHu2eIogx9p43SSh_WwjN-R2Bq70E_BmPKEniQ"/>
+<!-- Action Overlay -->
+<div class="action-overlay absolute inset-0 flex flex-col items-center justify-center gap-4 z-20">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg shadow-lg hover:bg-on-primary-fixed transition-colors">Customize</button>
+<button class="bg-transparent border border-primary text-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:bg-primary/5 transition-colors">Preview</button>
+</div>
+</div>
+<div class="p-6 relative z-10 bg-surface-container-lowest border-t border-surface-variant">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-background text-[20px]">Botanical Blush</h3>
+<span class="font-label-md text-label-md text-[#800020] border border-[#800020] px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">Floral</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Soft watercolor florals framing elegant, airy typography.</p>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="template-card col-span-1 md:col-span-2 lg:col-span-1 bg-surface-container-lowest rounded-2xl overflow-hidden custom-shadow hover-lift relative group">
+<div class="relative h-[300px] w-full bg-surface-container">
+<img alt="Palace Arch Template" class="w-full h-full object-cover" data-alt="A sophisticated destination wedding invitation mockup featuring a minimalist line-art illustration of a historic palace archway. The design is printed in dark slate on a textured, heavy-weight cotton paper in pale ivory. The card is photographed top-down with a simple wax seal detail, lit by bright, natural daylight for a modern, refined look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNECXdMH_iLXzkTlYqQKdT3i-KZ_xAVxrjSIEdPEzvm_r9-bpiFciap1hQMdOGYEW30NDdAZX7rMgxnx1O3ojEiX3XeedqjzH85-PzRaQ5yODxEYIzUpY_BklJarbaht4EKZwVz4G_I0A1vMVViKiJsc8Ilhjw1bFcgteSoff0yHBJlGEGYr2ZR-WFRe_wJSwZAB985eIDuI_KIebAbvW26PUD9khqsOwSk9-8nKRfJgGP3FESgL3msA"/>
+<!-- Action Overlay -->
+<div class="action-overlay absolute inset-0 flex flex-col items-center justify-center gap-4 z-20">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg shadow-lg hover:bg-on-primary-fixed transition-colors">Customize</button>
+<button class="bg-transparent border border-primary text-primary font-label-md text-label-md px-6 py-2 rounded-lg hover:bg-primary/5 transition-colors">Preview</button>
+</div>
+</div>
+<div class="p-6 relative z-10 bg-surface-container-lowest border-t border-surface-variant">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-background text-[20px]">Palace Arch</h3>
+<span class="font-label-md text-label-md text-on-surface border border-outline-variant px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">Modern</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Architectural line art meets modern typographic structure.</p>
+</div>
+</div>
+</div>
+<!-- Load More (Optional/Visual) -->
+<div class="mt-stack-lg flex justify-center">
+<button class="bg-transparent border border-outline text-on-surface font-label-md text-label-md px-8 py-3 rounded-lg hover:bg-surface-container-low transition-colors">Load More Designs</button>
+</div>
+</div>
+</main>
+</body></html>

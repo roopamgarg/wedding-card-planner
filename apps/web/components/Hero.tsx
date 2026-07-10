@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { asset } from "@/lib/assets";
 import { 
@@ -82,14 +83,21 @@ export default function Hero() {
         transition={{ duration: 0.7, delay: 0.4 }}
         className="flex flex-wrap justify-center items-center gap-4 mb-16"
       >
+        <Link
+          href="/signup"
+          className="group inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-semibold text-white shadow-warm hover:bg-primary-dark transition-all duration-300 active:scale-95"
+        >
+          Get Started
+          <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
+        </Link>
+        
         <a
           href="https://calendly.com/hello-viralengine/30min"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-semibold text-white shadow-warm hover:bg-primary-dark transition-all duration-300 active:scale-95"
+          className="text-sm font-medium text-charcoal/50 hover:text-primary transition-colors"
         >
-          Get a quote
-          <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
+          Book a demo
         </a>
         
         <a
@@ -328,7 +336,7 @@ export default function Hero() {
               <span>Chachi</span>
               <span className="text-[8px] bg-amber-100 px-1.5 rounded">Note</span>
             </div>
-            "Beta add these 14 people also - Chachi"
+            &ldquo;Beta add these 14 people also - Chachi&rdquo;
           </motion.div>
 
           {/* Symmetrical Spreadsheet List card (middle left) */}

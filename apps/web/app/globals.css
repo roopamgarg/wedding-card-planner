@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #5B112B;
-  --color-primary-dark: #4A0B21;
-  --color-primary-light: #7E2041;
-  --color-ivory: #FCF9F3;
-  --color-charcoal: #232323;
-  --color-charcoal-muted: #555555;
-  --color-blush: #F7EBE8;
-  --color-blush-light: #FAF0EE;
-  --color-pale-pink: #FDF5F3;
-  --color-border-warm: #EFE3DF;
-  --color-border-active: #D3BEB8;
+  --color-primary: #800020;
+  --color-primary-dark: #570013;
+  --color-primary-light: #af2b3e;
+  --color-ivory: #fbf9f5;
+  --color-charcoal: #1b1c1a;
+  --color-charcoal-muted: #584141;
+  --color-blush: #fbcccc;
+  --color-blush-light: #f5f3ef;
+  --color-pale-pink: #efeeea;
+  --color-border-warm: #e0bfbf;
+  --color-border-active: #8c7071;
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Poppins", sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-handwritten: "Caveat", cursive;
 
-  --shadow-warm-sm: 0 2px 8px rgba(91, 17, 43, 0.02);
-  --shadow-warm: 0 8px 30px rgba(91, 17, 43, 0.04);
-  --shadow-warm-lg: 0 12px 40px rgba(91, 17, 43, 0.06);
+  --shadow-warm-sm: 0 2px 8px rgba(128, 0, 32, 0.02);
+  --shadow-warm: 0 8px 30px rgba(128, 0, 32, 0.04);
+  --shadow-warm-lg: 0 12px 40px rgba(128, 0, 32, 0.06);
 }
 
 :root {
-  --background: #FCF9F3;
-  --foreground: #232323;
+  --background: #fbf9f5;
+  --foreground: #1b1c1a;
 }
 
 body {
@@ -48,7 +48,7 @@ body {
   bottom: -4px;
   width: 104%;
   height: 8px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,7 C30,2 70,2 100,7' stroke='%235B112B' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,7 C30,2 70,2 100,7' stroke='%23800020' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>");
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
@@ -59,14 +59,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FCF9F3;
+  background: #fbf9f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #EFE3DF;
+  background: #e0bfbf;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D3BEB8;
+  background: #8c7071;
 }

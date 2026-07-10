@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  images: {
-    unoptimized: true,
-  },
+  transpilePackages: ["@wedding-card-planner/db"],
 };
 
 export default nextConfig;

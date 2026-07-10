@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Invitee - Invitation Customization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#4f3d00",
+                      "on-surface-variant": "#584141",
+                      "on-secondary-fixed-variant": "#5f3e3f",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-error-container": "#93000a",
+                      "secondary": "#795555",
+                      "primary-fixed-dim": "#ffb3b5",
+                      "inverse-surface": "#30312e",
+                      "tertiary-container": "#cca730",
+                      "secondary-container": "#fbcccc",
+                      "outline": "#8c7071",
+                      "tertiary-fixed": "#ffe088",
+                      "on-background": "#1b1c1a",
+                      "surface-variant": "#e4e2de",
+                      "surface-container-low": "#f5f3ef",
+                      "primary-container": "#800020",
+                      "on-secondary-fixed": "#2e1415",
+                      "on-secondary-container": "#785454",
+                      "on-primary-container": "#ff828a",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#dbdad6",
+                      "primary-fixed": "#ffdada",
+                      "surface-container-high": "#eae8e4",
+                      "surface-container": "#efeeea",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#f2f0ed",
+                      "inverse-primary": "#ffb3b5",
+                      "surface-tint": "#af2b3e",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "on-surface": "#1b1c1a",
+                      "secondary-fixed": "#ffdad9",
+                      "error": "#ba1a1a",
+                      "primary": "#570013",
+                      "secondary-fixed-dim": "#eabbbb",
+                      "on-secondary": "#ffffff",
+                      "background": "#fbf9f5",
+                      "on-primary-fixed-variant": "#8e0f28",
+                      "on-primary-fixed": "#40000b",
+                      "surface-container-highest": "#e4e2de",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fbf9f5",
+                      "outline-variant": "#e0bfbf",
+                      "tertiary": "#735c00",
+                      "surface": "#fbf9f5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "stack-md": "16px",
+                      "stack-xl": "64px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "64px",
+                      "container-max": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .floral-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        .floral-divider::before,
+        .floral-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #cca730;
+        }
+        .floral-divider:not(:empty)::before {
+            margin-right: .5em;
+        }
+        .floral-divider:not(:empty)::after {
+            margin-left: .5em;
+        }
+        
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline z-50 flex justify-between items-center h-16 px-margin-desktop ml-64 flat no shadows transition-opacity hover:opacity-80">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</div>
+<div class="flex items-center gap-stack-md">
+<span class="text-on-surface-variant font-label-md text-label-md">24 Days to Go</span>
+<button aria-label="notifications" class="p-2 rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small circular profile avatar showing a modern, minimalist wedding logo consisting of intertwined gold initials on a rich burgundy background, reflecting the premium Invitee brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPI9btIQALBdwr-Hy_ZFqyuPhuzFY2j-uRMijh6_it9roPSP206D1eLdJSfRKkMjB43jgow2dAjNnj07Eyd3LplXVzzk1x6zX7lgPuAp7gkp5ydQ0e5yYfP22ZXtvyg7j9Jv5JeMOmXyfnr8KvCyzuBzSpYtgR56mOd08kYPuvODbczL7jIdc18IonO_Hvl07kf77cLpVysWheLqN1WV97p570g-0cTzPtfl9XU5p4YB3XXFDHllWysw">
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col py-stack-lg z-40">
+<div class="px-gutter mb-stack-lg flex flex-col items-center">
+<img alt="Wedding logo avatar" class="w-16 h-16 rounded-full mb-stack-sm object-cover border-2 border-tertiary-container" data-alt="A circular wedding logo avatar featuring modern gold typography on an ivory background, representing the 'Heritage &amp; Modernity' theme of the couple's event." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVqyWP81SHRk5o73R4dGR5tQNvrybdkbSScGtFzJGsZDGI6ZICD83fz5z2TrYfhEA-Hnis5Kw0IBq4AE5rZ0-oyMH64mrnmJko4JIaJJaRK21XwvCXwFOxNmODXkfeKetrbuZIydvirtMVfnPJAjkztsmnH5tt2Ge7gHlDHuFe8fXe6Hp0ME_3srr5KcEIliYOMMIhe-Uiu37XKub6EWn3wmdlyXKI6C-J1KDEbcPaQd_-_eY85UwNmw">
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</h2>
+<p class="font-caption text-caption text-on-surface-variant">Heritage &amp; Modernity</p>
+</div>
+<ul class="flex flex-col gap-2 px-4 w-full">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary dark:border-primary-fixed-dim bg-surface-variant/50 transition-colors duration-200" href="#" style="transform: scale(0.98);">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+<span class="font-label-md text-label-md">Design Invite</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Guests</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Events</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-label-md text-label-md">Invitations</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Responses</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-desktop py-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Panel: Controls -->
+<div class="lg:col-span-7 flex flex-col gap-stack-lg pr-4">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-stack-sm">Customize Invitation</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Personalize the details and aesthetic of your digital invitation.</p>
+</div>
+<div class="floral-divider text-tertiary-container">
+<span class="material-symbols-outlined text-sm">local_florist</span>
+</div>
+<!-- Structured Controls -->
+<div class="bg-surface-container-lowest rounded-[24px] p-stack-lg soft-shadow flex flex-col gap-stack-lg border border-outline-variant/30">
+<!-- Couple Introduction -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-background mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">favorite</span>
+                            Couple Introduction
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Partner 1 Name</label>
+<input class="w-full bg-transparent border-0 border-b border-primary-fixed-dim focus:border-primary focus:ring-0 px-0 py-2 font-body-md text-on-background transition-colors" type="text" value="Aisha">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Partner 2 Name</label>
+<input class="w-full bg-transparent border-0 border-b border-primary-fixed-dim focus:border-primary focus:ring-0 px-0 py-2 font-body-md text-on-background transition-colors" type="text" value="Rohan">
+</div>
+</div>
+</section>
+<!-- Welcome Message -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-background mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">edit_note</span>
+                            Welcome Message
+                        </h3>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Opening Note</label>
+<textarea class="w-full bg-transparent border-0 border-b border-primary-fixed-dim focus:border-primary focus:ring-0 px-0 py-2 font-body-md text-on-background transition-colors resize-none" rows="3">Together with our families, we joyfully invite you to celebrate the beginning of our new life together.</textarea>
+</div>
+</section>
+<!-- Typography Preset -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-background mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">font_download</span>
+                            Typography Theme
+                        </h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="typography" type="radio">
+<div class="border border-outline-variant rounded-lg p-4 text-center peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all">
+<span class="block font-headline-md text-headline-md text-primary mb-1" style="font-family: 'Playfair Display', serif;">Classic</span>
+<span class="block font-caption text-caption text-on-surface-variant">Playfair &amp; Inter</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="typography" type="radio">
+<div class="border border-outline-variant rounded-lg p-4 text-center peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all opacity-70 hover:opacity-100">
+<span class="block font-headline-md text-headline-md text-primary mb-1" style="font-family: sans-serif;">Modern</span>
+<span class="block font-caption text-caption text-on-surface-variant">Geometric Sans</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="typography" type="radio">
+<div class="border border-outline-variant rounded-lg p-4 text-center peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all opacity-70 hover:opacity-100">
+<span class="block font-headline-md text-headline-md text-primary mb-1" style="font-family: serif; font-style: italic;">Romantic</span>
+<span class="block font-caption text-caption text-on-surface-variant">Script &amp; Serif</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Music Selection -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-background mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">music_note</span>
+                            Background Music
+                        </h3>
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-grow">
+<p class="font-label-md text-label-md text-on-background">Mangal Vadya - Traditional</p>
+<p class="font-caption text-caption text-on-surface-variant">0:00 / 2:34</p>
+</div>
+<button class="text-secondary hover:text-primary transition-colors font-label-md text-label-md underline">Change</button>
+</div>
+</section>
+</div>
+<!-- Primary CTA -->
+<div class="flex justify-end mt-stack-md">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-primary/90 transition-all transform hover:-translate-y-0.5 shadow-md hover:shadow-lg flex items-center gap-2">
+                        Continue to Sharing Message
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Panel: Live Preview -->
+<div class="lg:col-span-5 sticky top-24 h-[calc(100vh-8rem)] flex justify-center items-start pt-4 pb-12 overflow-hidden">
+<!-- Mobile Device Mockup Container -->
+<div class="relative w-[320px] h-[650px] bg-black rounded-[40px] p-3 shadow-2xl border-4 border-surface-container-highest shrink-0 overflow-hidden transform scale-95 origin-top xl:scale-100 transition-transform">
+<!-- Notch -->
+<div class="absolute top-0 inset-x-0 h-6 bg-black rounded-b-xl w-32 mx-auto z-50"></div>
+<!-- Screen Content -->
+<div class="w-full h-full bg-surface-container-lowest rounded-[32px] overflow-hidden relative flex flex-col font-body-md text-body-md">
+<!-- Preview Header Image -->
+<div class="h-64 w-full relative">
+<img alt="Invitation Background" class="absolute inset-0 w-full h-full object-cover" data-alt="An elegant, soft-focus background image for a digital wedding invitation featuring delicate gold floral mandalas subtly embossed on a rich, textured burgundy canvas. Warm, romantic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6wpCorl_GPnsXFD1clXO_UbO7uj356GOR_O7Hqgj8mXH294DVt4glAwoD2vZm2sABKM0kPoYsD9DTk-nBn6eg9cfgQ17N6zO6QpXqnvPOfPNc0HXE8-Dn3gdntgl1go6M3ym5toKXZwxhUHPPRCozPXmGN9Dn5WccV3WfM0avsbqLAJYkFMKw77Xnc_NUqmQgQUMXPb7K7KTxCwP4meEZXrWKXAN2nTfS0nyqNocKK-iWmHrttcAjvw">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<!-- Preview Content -->
+<div class="flex-1 px-6 -mt-12 relative z-10 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full p-1 shadow-md mb-4 border border-tertiary-container/30">
+<div class="w-full h-full rounded-full border border-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-container text-2xl">favorite</span>
+</div>
+</div>
+<p class="font-caption text-caption text-secondary uppercase tracking-[0.2em] mb-2">You are invited</p>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-1 leading-tight">Aisha<br><span class="text-tertiary-container text-xl italic font-serif">&amp;</span><br>Rohan</h2>
+<div class="w-12 h-px bg-tertiary-container my-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm px-2 mb-6">
+                                Together with our families, we joyfully invite you to celebrate the beginning of our new life together.
+                            </p>
+<!-- Date/Time Card Preview -->
+<div class="w-full bg-surface-container p-4 rounded-xl border border-outline-variant/20 mb-4">
+<p class="font-headline-md text-headline-md text-on-background text-lg">Saturday, Nov 24</p>
+<p class="font-label-md text-label-md text-secondary">6:00 PM Onwards</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label-md py-3 rounded-lg mt-auto mb-6 opacity-50 cursor-not-allowed">
+                                RSVP Now
+                             </button>
+</div>
+<!-- Preview Overlay Badge -->
+<div class="absolute top-6 right-6 bg-black/60 backdrop-blur-sm text-white px-3 py-1 rounded-full font-caption text-[10px] flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
+                            Live Preview
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

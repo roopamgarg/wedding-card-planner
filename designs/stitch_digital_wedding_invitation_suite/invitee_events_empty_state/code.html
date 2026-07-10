@@ -1,0 +1,293 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Invitee - Events (Empty State)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#e0bfbf",
+                        "on-primary-container": "#ff828a",
+                        "on-secondary-container": "#785454",
+                        "surface-container": "#efeeea",
+                        "tertiary-container": "#cca730",
+                        "on-primary-fixed": "#40000b",
+                        "secondary": "#795555",
+                        "tertiary": "#735c00",
+                        "secondary-fixed-dim": "#eabbbb",
+                        "on-background": "#1b1c1a",
+                        "primary-container": "#800020",
+                        "on-surface": "#1b1c1a",
+                        "inverse-primary": "#ffb3b5",
+                        "surface-bright": "#fbf9f5",
+                        "on-secondary-fixed": "#2e1415",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-fixed-variant": "#5f3e3f",
+                        "on-primary-fixed-variant": "#8e0f28",
+                        "surface-variant": "#e4e2de",
+                        "on-surface-variant": "#584141",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae8e4",
+                        "secondary-container": "#fbcccc",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "background": "#fbf9f5",
+                        "inverse-surface": "#30312e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdad9",
+                        "surface": "#fbf9f5",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#4f3d00",
+                        "surface-container-highest": "#e4e2de",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-tint": "#af2b3e",
+                        "outline": "#8c7071",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-dim": "#dbdad6",
+                        "primary-fixed": "#ffdada",
+                        "primary": "#570013",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb3b5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-xl": "64px",
+                        "stack-md": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "caption": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .floral-divider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 1px;
+            background-color: theme('colors.tertiary-container');
+        }
+        .floral-divider::after {
+            content: "\e57a"; /* local_florist */
+            font-family: 'Material Symbols Outlined';
+            font-size: 16px;
+            color: theme('colors.tertiary-container');
+            background-color: theme('colors.background');
+            padding: 0 8px;
+            position: absolute;
+        }
+        
+        /* Subtle lift on hover for cards */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(64, 0, 11, 0.08), 0 8px 10px -6px rgba(64, 0, 11, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col py-stack-lg bg-background border-r border-surface-container-low h-screen w-64 fixed left-0 top-0 z-50">
+<div class="px-6 mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border border-outline-variant">
+<img alt="Wedding logo avatar" class="w-full h-full object-cover" data-alt="An elegant, minimalist vector illustration of a wedding logo featuring interwoven initials in soft gold and burgundy tones, set against a pristine ivory background. The style is modern corporate mixed with high-end stationery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOE2sJex45yp2leEhqqRnBdyRuFy2YKJNoB_tNVlbk_C8VqfnZ8YydycUkrMJ-uJqSpNs9yapaLwyxgOVcQmuVf0U3iRhm6YYmmc_Q2rWa5WkR0HS-XFLEEoDTpcqvtnOwSqHyoCHImqfUNFc93ht9Hi8qTodGvZsLD-UXvekYqMvgYV2XsV0tkjMChlMLrH2-FFMVVK1VZ6gy_v6LFeHzbXESnUevRFO3cXtoF-u1HHSR7-olIi8unQ">
+</div>
+<h1 class="font-headline-md text-headline-md text-primary text-center">Invitee</h1>
+<p class="font-caption text-caption text-on-surface-variant text-center mt-1">Heritage &amp; Modernity</p>
+</div>
+<div class="flex-1 overflow-y-auto w-full">
+<ul class="space-y-1 w-full">
+<li>
+<a class="flex items-center px-6 py-3 w-full text-on-surface-variant hover:text-primary transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined mr-4 opacity-70 group-hover:opacity-100">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 w-full text-on-surface-variant hover:text-primary transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined mr-4 opacity-70 group-hover:opacity-100">group</span>
+<span class="font-label-md text-label-md">Guests</span>
+</a>
+</li>
+<li>
+<!-- Active State for Events -->
+<a class="flex items-center px-6 py-3 w-full text-primary font-bold border-r-2 border-primary bg-primary/5 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined mr-4 font-variation-settings-'FILL'-1">calendar_today</span>
+<span class="font-label-md text-label-md">Events</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 w-full text-on-surface-variant hover:text-primary transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined mr-4 opacity-70 group-hover:opacity-100">mail</span>
+<span class="font-label-md text-label-md">Invitations</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 w-full text-on-surface-variant hover:text-primary transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined mr-4 opacity-70 group-hover:opacity-100">analytics</span>
+<span class="font-label-md text-label-md">Responses</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto w-full">
+<a class="flex items-center px-6 py-3 w-full text-on-surface-variant hover:text-primary transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined mr-4 opacity-70 group-hover:opacity-100">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex justify-between items-center h-16 px-margin-desktop bg-background/80 backdrop-blur-md sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<!-- Spacer for alignment since search is right -->
+</div>
+<div class="flex items-center gap-6">
+<!-- Search Bar -->
+<div class="relative group">
+<input class="w-64 bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:ring-1 focus:ring-primary/30 focus:bg-white transition-all" placeholder="Search events..." type="text">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/70 group-focus-within:text-primary transition-colors pointer-events-none">search</span>
+</div>
+<span class="font-label-md text-label-md text-primary tracking-wide">24 Days to Go</span>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity p-2 rounded-full hover:bg-surface-container-low active:opacity-70">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A small, circular avatar portrait of a modern wedding planner. Minimalist styling, bright white background, high key lighting, soft natural tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpPkXTROS8_w9Y1S67AFOwqkj_srOkSnwgXZ4toeY9KfRMSe-EYXgtM0-kwDOnTCIIix7EY9fXV9RlXaPWQzsj_B5vloVp-GUgwPuZty5NopADx_YGH-rGWpXSQ9plRfsd7-0ArFz9nniaGOajwGwvUXrGg81MWa4XVfpR9JxFi1g07EsKkxAkbYtOdThV1xyGr4VR-TacPEEqRagXrZ1YSFcu3jyDDtk_qPmQxGwpyn1h2L2aphT7lg">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 px-4 md:px-margin-desktop py-stack-lg max-w-[1280px] w-full mx-auto pb-32 md:pb-stack-xl flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
+<div class="max-w-[720px] w-full text-center space-y-6 mb-16 animate-fade-in-up">
+<div class="w-20 h-20 mx-auto bg-surface-container-low rounded-full flex items-center justify-center mb-6 border border-outline-variant/30 text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 300;">celebration</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-background">Add your wedding celebrations</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[600px] mx-auto leading-relaxed">
+                    Add the events your guests may be invited to. You can decide which guest circles see each event later.
+                </p>
+<div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center items-center">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-8 rounded-lg shadow-sm hover:shadow-md hover:bg-primary/90 transition-all active:scale-[0.98] flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add Event
+                    </button>
+<button class="bg-surface text-tertiary font-label-md text-label-md py-3 px-8 rounded-lg border border-tertiary-container hover:bg-surface-container-low transition-all active:scale-[0.98]">
+                        Add common events
+                    </button>
+</div>
+</div>
+<div class="w-full mb-12">
+<div class="floral-divider"></div>
+</div>
+<div class="w-full max-w-5xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-8 text-center md:text-left">Suggested Events</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- Suggested Event Cards -->
+<button class="bg-on-primary rounded-xl p-4 flex flex-col items-center justify-center gap-3 border border-outline-variant/40 hover-lift hover:border-primary/30 group shadow-[0_4px_20px_-4px_rgba(64,0,11,0.03)] aspect-square text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Haldi</span>
+</button>
+<button class="bg-on-primary rounded-xl p-4 flex flex-col items-center justify-center gap-3 border border-outline-variant/40 hover-lift hover:border-primary/30 group shadow-[0_4px_20px_-4px_rgba(64,0,11,0.03)] aspect-square text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">brush</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Mehendi</span>
+</button>
+<button class="bg-on-primary rounded-xl p-4 flex flex-col items-center justify-center gap-3 border border-outline-variant/40 hover-lift hover:border-primary/30 group shadow-[0_4px_20px_-4px_rgba(64,0,11,0.03)] aspect-square text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Sangeet</span>
+</button>
+<button class="bg-on-primary rounded-xl p-4 flex flex-col items-center justify-center gap-3 border border-outline-variant/40 hover-lift hover:border-primary/30 group shadow-[0_4px_20px_-4px_rgba(64,0,11,0.03)] aspect-square text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">wine_bar</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Cocktail</span>
+</button>
+<button class="bg-on-primary rounded-xl p-4 flex flex-col items-center justify-center gap-3 border border-outline-variant/40 hover-lift hover:border-primary/30 group shadow-[0_4px_20px_-4px_rgba(64,0,11,0.03)] aspect-square text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Wedding</span>
+</button>
+<button class="bg-on-primary rounded-xl p-4 flex flex-col items-center justify-center gap-3 border border-outline-variant/40 hover-lift hover:border-primary/30 group shadow-[0_4px_20px_-4px_rgba(64,0,11,0.03)] aspect-square text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Reception</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation (Hidden on Web) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant/20 flex justify-around items-center h-16 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+</a>
+<!-- Active Tab Mobile -->
+<a class="flex flex-col items-center p-2 text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">mail</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</a>
+</div>
+</body></html>

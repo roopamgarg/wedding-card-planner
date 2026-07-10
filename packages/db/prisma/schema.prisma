@@ -1,0 +1,330 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DeliveryStatus {
+  queued
+  sent
+  delivered
+  opened
+  link_ready
+  user_confirmed_sent
+  failed
+}
+
+enum ChannelType {
+  WHATSAPP
+  SMS
+  EMAIL
+}
+
+enum WeddingMemberRole {
+  OWNER
+  PLANNER
+}
+
+enum RsvpStatus {
+  pending
+  accepted
+  declined
+  maybe
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions       Session[]
+  accounts       Account[]
+  ownedWeddings  Wedding[]       @relation("WeddingOwner")
+  memberships    WeddingMember[]
+  linkedChannels LinkedChannel[]
+  otpChallenges  OtpChallenge[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Wedding {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  partner1  String
+  partner2  String
+  date      DateTime?
+  themeId   String?
+  ownerId   String
+  owner     User      @relation("WeddingOwner", fields: [ownerId], references: [id])
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  members        WeddingMember[]
+  events         Event[]
+  guestCircles   GuestCircle[]
+  guests         Guest[]
+  invitations    Invitation[]
+  linkedChannels LinkedChannel[]
+  deliveries     Delivery[]
+  rsvps          Rsvp[]
+  todos          Todo[]
+  activities     Activity[]
+
+  @@index([slug])
+  @@index([ownerId])
+}
+
+model WeddingMember {
+  id        String            @id @default(cuid())
+  weddingId String
+  wedding   Wedding           @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      WeddingMemberRole @default(PLANNER)
+  createdAt DateTime          @default(now())
+
+  @@unique([weddingId, userId])
+  @@index([userId])
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  weddingId   String
+  wedding     Wedding   @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  date        DateTime?
+  venue       String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  guestAccess GuestEventAccess[]
+
+  @@index([weddingId])
+}
+
+model GuestCircle {
+  id        String   @id @default(cuid())
+  weddingId String
+  wedding   Wedding  @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  name      String
+  color     String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  guests Guest[]
+
+  @@index([weddingId])
+}
+
+model Guest {
+  id          String       @id @default(cuid())
+  weddingId   String
+  wedding     Wedding      @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  circleId    String?
+  circle      GuestCircle? @relation(fields: [circleId], references: [id], onDelete: SetNull)
+  name        String
+  email       String?
+  phone       String?
+  notes       String?
+  inviteToken String       @unique @default(cuid())
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  eventAccess GuestEventAccess[]
+  deliveries  Delivery[]
+  rsvps       Rsvp[]
+
+  @@index([weddingId])
+  @@index([circleId])
+}
+
+model GuestEventAccess {
+  id        String  @id @default(cuid())
+  guestId   String
+  guest     Guest   @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  eventId   String
+  event     Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  hasAccess Boolean @default(true)
+
+  @@unique([guestId, eventId])
+  @@index([eventId])
+}
+
+model InvitationTemplate {
+  id         String   @id @default(cuid())
+  name       String
+  slug       String   @unique
+  previewUrl String
+  configJson Json
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  invitations Invitation[]
+}
+
+model Invitation {
+  id          String             @id @default(cuid())
+  weddingId   String
+  wedding     Wedding            @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  templateId  String
+  template    InvitationTemplate @relation(fields: [templateId], references: [id])
+  name        String
+  contentJson Json
+  isPublished Boolean            @default(false)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  deliveries Delivery[]
+
+  @@index([weddingId])
+}
+
+model LinkedChannel {
+  id          String      @id @default(cuid())
+  weddingId   String
+  wedding     Wedding     @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channelType ChannelType
+  value       String
+  verified    Boolean     @default(false)
+  verifiedAt  DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  deliveries Delivery[]
+
+  @@unique([weddingId, channelType, value])
+  @@index([weddingId])
+}
+
+model OtpChallenge {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channelType ChannelType
+  channelId   String?
+  hashedCode  String
+  expiresAt   DateTime
+  attempts    Int         @default(0)
+  createdAt   DateTime    @default(now())
+
+  @@index([userId])
+}
+
+model Delivery {
+  id              String         @id @default(cuid())
+  weddingId       String
+  wedding         Wedding        @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  invitationId    String
+  invitation      Invitation     @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  guestId         String
+  guest           Guest          @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  token           String         @unique @default(cuid())
+  channel         ChannelType
+  senderChannelId String?
+  senderChannel   LinkedChannel? @relation(fields: [senderChannelId], references: [id], onDelete: SetNull)
+  status          DeliveryStatus @default(queued)
+  message         String?
+  sentAt          DateTime?
+  openedAt        DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([weddingId])
+  @@index([guestId])
+  @@index([status])
+}
+
+model Rsvp {
+  id           String     @id @default(cuid())
+  weddingId    String
+  wedding      Wedding    @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  guestId      String
+  guest        Guest      @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  eventId      String?
+  status       RsvpStatus @default(pending)
+  plusOne      Int        @default(0)
+  dietaryNotes String?
+  message      String?
+  respondedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([guestId, eventId])
+  @@index([weddingId])
+}
+
+model Todo {
+  id        String    @id @default(cuid())
+  weddingId String
+  wedding   Wedding   @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  title     String
+  completed Boolean   @default(false)
+  dueDate   DateTime?
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([weddingId])
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  weddingId String
+  wedding   Wedding  @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  type      String
+  message   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([weddingId])
+  @@index([createdAt])
+}
