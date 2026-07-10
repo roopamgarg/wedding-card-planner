@@ -45,12 +45,16 @@ export default function Navbar() {
           {/* Right Action Buttons */}
           <div className="hidden sm:flex items-center gap-4">
             <a
-              href="https://calendly.com/hello-viralengine/30min"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/login"
+              className="text-sm font-medium text-charcoal/70 transition-colors hover:text-primary"
+            >
+              Log in
+            </a>
+            <a
+              href="/signup"
               className="group inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-warm hover:bg-primary-dark transition-all duration-300 active:scale-95"
             >
-              Get a quote
+              Get Started
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
@@ -58,12 +62,10 @@ export default function Navbar() {
           {/* Mobile menu button & Compact CTA */}
           <div className="flex lg:hidden items-center gap-3">
             <a
-              href="https://calendly.com/hello-viralengine/30min"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/signup"
               className="sm:hidden inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white shadow-warm hover:bg-primary-dark transition-all duration-300"
             >
-              Get a quote
+              Get Started
             </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -97,14 +99,28 @@ export default function Navbar() {
           
           <div className="pt-4 border-t border-border-warm flex flex-col gap-3">
             <a
+              href="/signup"
+              onClick={() => setIsOpen(false)}
+              className="text-center font-semibold bg-primary text-white py-3 px-4 rounded-full hover:bg-primary-dark shadow-warm transition-all flex items-center justify-center gap-2"
+            >
+              Get Started
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="/login"
+              onClick={() => setIsOpen(false)}
+              className="text-center font-medium text-charcoal/70 py-2 hover:text-primary transition-colors"
+            >
+              Log in
+            </a>
+            <a
               href="https://calendly.com/hello-viralengine/30min"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="text-center font-semibold bg-primary text-white py-3 px-4 rounded-full hover:bg-primary-dark shadow-warm transition-all flex items-center justify-center gap-2"
+              className="text-center text-sm text-charcoal/50 py-1 hover:text-primary transition-colors"
             >
               Get a quote
-              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>

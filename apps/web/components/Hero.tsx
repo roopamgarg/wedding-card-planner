@@ -83,12 +83,10 @@ export default function Hero() {
         className="flex flex-wrap justify-center items-center gap-4 mb-16"
       >
         <a
-          href="https://calendly.com/hello-viralengine/30min"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/signup"
           className="group inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-semibold text-white shadow-warm hover:bg-primary-dark transition-all duration-300 active:scale-95"
         >
-          Get a quote
+          Get Started
           <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
         </a>
         
