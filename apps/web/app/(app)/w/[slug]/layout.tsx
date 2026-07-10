@@ -1,6 +1,12 @@
-// Placeholder — real app shell (Sidebar, Topbar) lands in INV-017.
-export default function WeddingLayout({
+import AppShell from "@/components/app/AppShell";
+
+export default async function WeddingLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return <>{children}</>;
+  params,
+}: Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ slug: string }>;
+}>) {
+  const { slug } = await params;
+  return <AppShell slug={slug}>{children}</AppShell>;
 }
