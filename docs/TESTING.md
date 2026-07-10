@@ -25,4 +25,4 @@ One-time setup: `npx --workspace apps/web playwright install chromium`.
 - Every acceptance criterion maps to ≥1 test.
 - Controllers/services are unit-tested with mocked repositories/SDKs; repositories run against the test database; views are tested with RTL and mocked server actions.
 - External SDKs are stubbed at the service layer via env flags (e.g. `EMAIL_PROVIDER=fake`) for e2e runs — services read the flag, controllers never know.
-- Test database: disposable Postgres (Docker) — wiring arrives with INV-005/006 and is documented here when it lands.
+- Test database: `docker compose up -d` starts two Postgres 17 containers — `invitee-db` (dev, port 5432, persistent volume) and `invitee-db-test` (port 5433, tmpfs — disposable). Repository/schema tests default to `postgresql://invitee:invitee@localhost:5433/invitee_test` (override with `TEST_DATABASE_URL`). Apply migrations to the test DB with `DATABASE_URL=postgresql://invitee:invitee@localhost:5433/invitee_test npx prisma migrate deploy` from `packages/db` (required again whenever the test container restarts, since tmpfs wipes it).

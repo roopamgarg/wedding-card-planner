@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: invitee-db
+    environment:
+      POSTGRES_USER: invitee
+      POSTGRES_PASSWORD: invitee
+      POSTGRES_DB: invitee_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - invitee_pgdata:/var/lib/postgresql/data
+
+  # Disposable test database — no volume, data lives in tmpfs and vanishes
+  # on container removal. Used by repository integration tests.
+  db-test:
+    image: postgres:17-alpine
+    container_name: invitee-db-test
+    environment:
+      POSTGRES_USER: invitee
+      POSTGRES_PASSWORD: invitee
+      POSTGRES_DB: invitee_test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  invitee_pgdata:

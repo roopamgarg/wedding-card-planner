@@ -16,10 +16,10 @@ todos:
     status: completed
   - id: inv-005
     content: "INV-005: Create packages/db workspace with Prisma client export"
-    status: pending
+    status: completed
   - id: inv-006
     content: "INV-006: Define Prisma schema (all domain models) + initial migration"
-    status: pending
+    status: completed
   - id: inv-007
     content: "INV-007: Remove static export; add Vercel config and retire GitHub Pages workflow"
     status: pending
