@@ -282,6 +282,8 @@ model Delivery {
   token           String         @unique
   channel         ChannelType
   senderChannelId String
+  /// Vendor message id (e.g. Resend email id) for webhook correlation.
+  providerMessageId String?      @unique
   status          DeliveryStatus @default(queued)
   sentAt          DateTime?
   deliveredAt     DateTime?

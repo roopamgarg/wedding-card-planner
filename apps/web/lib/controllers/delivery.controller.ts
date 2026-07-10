@@ -1,0 +1,191 @@
+import { randomBytes } from "crypto";
+import type { DeliveryStatus } from "@wedding-card-planner/db";
+import { DomainError } from "@/lib/errors/domain-error";
+import { requireWeddingAccess } from "@/lib/auth/require-wedding-access";
+import { DeliveryRepository, type DeliveryDTO } from "@/lib/models/repositories/delivery.repository";
+import { GuestRepository } from "@/lib/models/repositories/guest.repository";
+import { InvitationRepository } from "@/lib/models/repositories/invitation.repository";
+import { ChannelRepository } from "@/lib/models/repositories/channel.repository";
+import { ActivityRepository } from "@/lib/models/repositories/activity.repository";
+import { emailService } from "@/lib/services/email.service";
+import { whatsappService } from "@/lib/services/whatsapp.service";
+import { smsService } from "@/lib/services/sms.service";
+
+// Per-channel FSM (INV-051):
+//   EMAIL:  queued → sent → delivered → opened
+//   WA/SMS: link_ready → user_confirmed_sent → opened
+const TRANSITIONS: Record<DeliveryStatus, DeliveryStatus[]> = {
+  queued: ["sent", "failed"],
+  sent: ["delivered", "opened", "failed"],
+  delivered: ["opened"],
+  opened: [],
+  link_ready: ["user_confirmed_sent", "failed"],
+  user_confirmed_sent: ["opened"],
+  failed: [],
+};
+
+export function canTransition(from: DeliveryStatus, to: DeliveryStatus): boolean {
+  return TRANSITIONS[from].includes(to);
+}
+
+export type SendResult = {
+  sent: number;
+  skipped: { guestId: string; guestName: string; reason: string }[];
+  links: { deliveryId: string; guestId: string; guestName: string; link: string }[];
+};
+
+function buildMessage(template: string, coupleNames: string, inviteUrl: string) {
+  return template
+    .replaceAll("{couple}", coupleNames)
+    .replaceAll("{url}", inviteUrl);
+}
+
+export const DeliveryController = {
+  async list(userId: string, slug: string): Promise<DeliveryDTO[]> {
+    const { weddingId } = await requireWeddingAccess(slug, userId);
+    return DeliveryRepository.listByWedding(weddingId);
+  },
+
+  async sendInvites(
+    userId: string,
+    slug: string,
+    input: {
+      invitationId: string;
+      guestIds: string[];
+      channelId: string;
+      message: string;
+    }
+  ): Promise<SendResult> {
+    const { weddingId } = await requireWeddingAccess(slug, userId);
+
+    const channel = await ChannelRepository.findForUser(userId, input.channelId);
+    if (!channel) throw new DomainError("NOT_FOUND", "Channel not found.");
+    if (!channel.verified) {
+      throw new DomainError("VALIDATION", "Verify this channel before sending.");
+    }
+
+    const invitation = await InvitationRepository.findById(weddingId, input.invitationId);
+    if (!invitation) throw new DomainError("NOT_FOUND", "Invitation not found.");
+
+    const allGuests = await GuestRepository.listByWedding(weddingId);
+    const selected = allGuests.filter((g) => input.guestIds.includes(g.id));
+    if (selected.length === 0) {
+      throw new DomainError("VALIDATION", "Select at least one guest.");
+    }
+
+    const needsEmail = channel.type === "EMAIL";
+    const eligible = selected.filter((g) => (needsEmail ? g.email : g.phone));
+    const skipped = selected
+      .filter((g) => !(needsEmail ? g.email : g.phone))
+      .map((g) => ({
+        guestId: g.id,
+        guestName: g.name,
+        reason: needsEmail ? "no email" : "no phone number",
+      }));
+
+    const coupleNames = `${invitation.content.partner1} & ${invitation.content.partner2}`;
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const links: SendResult["links"] = [];
+    let sent = 0;
+
+    for (const guest of eligible) {
+      const token = randomBytes(16).toString("base64url");
+      const inviteUrl = `${baseUrl}/i/${token}`;
+      const message = buildMessage(input.message, coupleNames, inviteUrl);
+
+      const delivery = await DeliveryRepository.create({
+        weddingId,
+        invitationId: invitation.id,
+        guestId: guest.id,
+        token,
+        channel: channel.type,
+        senderChannelId: channel.id,
+        status: needsEmail ? "queued" : "link_ready",
+      });
+
+      if (needsEmail) {
+        try {
+          const result = await emailService.sendInvite({
+            to: guest.email!,
+            replyTo: channel.value,
+            inviteUrl,
+            coupleNames,
+            message: input.message.includes("{url}") ? undefined : input.message,
+          });
+          await DeliveryRepository.setStatus(delivery.id, "sent", {
+            sentAt: new Date(),
+            providerMessageId: result.id,
+          });
+          sent++;
+        } catch {
+          await DeliveryRepository.setStatus(delivery.id, "failed");
+        }
+      } else {
+        const link =
+          channel.type === "WHATSAPP"
+            ? whatsappService.buildInviteLink({ phone: guest.phone!, message })
+            : smsService.buildSmsLink({ phone: guest.phone!, body: message });
+        links.push({
+          deliveryId: delivery.id,
+          guestId: guest.id,
+          guestName: guest.name,
+          link,
+        });
+        sent++;
+      }
+    }
+
+    await ActivityRepository.create({
+      weddingId,
+      type: "invites.sent",
+      message: `${sent} invitation${sent === 1 ? "" : "s"} sent via ${channel.type.toLowerCase()}${
+        skipped.length ? ` (${skipped.length} skipped)` : ""
+      }`,
+    });
+
+    return { sent, skipped, links };
+  },
+
+  /** INV-054: user confirms they completed the wa.me / sms: handoff. */
+  async markUserConfirmedSent(
+    userId: string,
+    slug: string,
+    deliveryId: string
+  ): Promise<void> {
+    const { weddingId } = await requireWeddingAccess(slug, userId);
+    const delivery = await DeliveryRepository.findForWedding(weddingId, deliveryId);
+    if (!delivery) throw new DomainError("NOT_FOUND", "Delivery not found.");
+    if (delivery.status === "user_confirmed_sent") return; // idempotent
+    if (!canTransition(delivery.status, "user_confirmed_sent")) {
+      throw new DomainError(
+        "VALIDATION",
+        `Cannot mark a ${delivery.status} delivery as sent.`
+      );
+    }
+    await DeliveryRepository.setStatus(deliveryId, "user_confirmed_sent", {
+      sentAt: new Date(),
+    });
+  },
+
+  /**
+   * INV-051: applies a Resend webhook event idempotently.
+   * Returns false when the message is unknown (caller dead-letters it).
+   */
+  async handleEmailEvent(
+    providerMessageId: string,
+    event: "delivered" | "opened"
+  ): Promise<boolean> {
+    const delivery = await DeliveryRepository.findByProviderMessageId(providerMessageId);
+    if (!delivery) return false;
+
+    if (delivery.status === event) return true; // duplicate event — no-op
+    if (!canTransition(delivery.status, event)) return true; // stale/out-of-order — ignore
+
+    await DeliveryRepository.setStatus(
+      delivery.id,
+      event,
+      event === "delivered" ? { deliveredAt: new Date() } : { openedAt: new Date() }
+    );
+    return true;
+  },
+};

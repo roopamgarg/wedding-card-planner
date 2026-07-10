@@ -31,15 +31,12 @@ async function issueChallenge(
 
   if (type === "EMAIL") {
     await emailService.sendVerification({ to: value, code });
-    return undefined;
+  } else if (process.env.NODE_ENV === "production") {
+    // ponytail: no Twilio in MVP — production SMS/WhatsApp OTP needs INV-038.
+    console.warn(`OTP for ${type} channels has no delivery provider in production yet`);
   }
-  // ponytail: no Twilio in MVP — SMS/WhatsApp codes are echoed outside
-  // production so the flow is testable; production requires Twilio (INV-038).
-  if (process.env.NODE_ENV !== "production") {
-    return code;
-  }
-  console.warn(`OTP for ${type} channels has no delivery provider in production yet`);
-  return undefined;
+  // Outside production every code is echoed so flows stay e2e-drivable.
+  return process.env.NODE_ENV !== "production" ? code : undefined;
 }
 
 export const ChannelController = {

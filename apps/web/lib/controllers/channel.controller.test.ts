@@ -68,7 +68,7 @@ describe("ChannelController", () => {
 
   it("link for email sends the code via EmailService and stores only the hash", async () => {
     const { devCode } = await ChannelController.link("u1", "EMAIL", "me@example.com");
-    expect(devCode).toBeUndefined();
+    expect(devCode).toMatch(/^\d{6}$/); // echoed outside production for e2e
     expect(email.sendVerification).toHaveBeenCalled();
 
     const sentCode = email.sendVerification.mock.calls[0][0].code;
