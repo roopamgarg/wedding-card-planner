@@ -27,15 +27,15 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-017 | App shell (Sidebar, Topbar, w/[slug] layout) | W2 | 016, 018 | completed |
 | INV-018 | Route groups | W2 | 007 | completed |
 | INV-055 | Landing→app brand continuity | W2 | 015, 016 | completed |
-| INV-019 | Navbar CTAs | W3 | 018 | pending |
-| INV-020 | Hero CTAs + landing in (marketing) | W3 | 019 | pending |
-| INV-021 | Login page | W3 | 012, 016, 018 | pending |
-| INV-022 | Signup page (AuthForm mode) | W3 | 021 | pending |
-| INV-023 | Wedding repository + validators | W3 | 006 | pending |
-| INV-024 | WeddingController.create | W3 | 023, 013, 014 | pending |
-| INV-025 | Onboarding wizard views | W3 | 016, 018 | pending |
-| INV-026 | Onboarding actions + redirect | W3 | 024, 025 | pending |
-| INV-052 | AsyncBoundary (global async states) | W3 | 016 | pending |
+| INV-019 | Navbar CTAs | W3 | 018 | completed |
+| INV-020 | Hero CTAs + landing in (marketing) | W3 | 019 | completed |
+| INV-021 | Login page | W3 | 012, 016, 018 | completed |
+| INV-022 | Signup page (AuthForm mode) | W3 | 021 | completed |
+| INV-023 | Wedding repository + validators | W3 | 006 | completed |
+| INV-024 | WeddingController.create | W3 | 023, 013, 014 | completed |
+| INV-025 | Onboarding wizard views | W3 | 016, 018 | completed |
+| INV-026 | Onboarding actions + redirect | W3 | 024, 025 | completed |
+| INV-052 | AsyncBoundary (global async states) | W3 | 016 | completed |
 | INV-027 | Event backend | W4 | 024 | pending |
 | INV-028 | Events page UI | W4 | 027, 017 | pending |
 | INV-029 | Guest circles backend + UI | W4 | 024 | pending |

@@ -58,28 +58,28 @@ todos:
     status: completed
   - id: inv-019
     content: "INV-019: Update Navbar CTAs (Get Started, Log in)"
-    status: pending
+    status: completed
   - id: inv-020
     content: "INV-020: Update Hero CTAs and move landing to (marketing) group"
-    status: pending
+    status: completed
   - id: inv-021
     content: "INV-021: Build login page (view + AuthService via server action)"
-    status: pending
+    status: completed
   - id: inv-022
     content: "INV-022: Extend AuthForm for signup mode (same layout as login)"
-    status: pending
+    status: completed
   - id: inv-023
     content: "INV-023: Wedding repository, DTOs, and Zod validators"
-    status: pending
+    status: completed
   - id: inv-024
     content: "INV-024: WeddingController.create with default events and guest circles"
-    status: pending
+    status: completed
   - id: inv-025
     content: "INV-025: Onboarding 3-step wizard views (couple, events, theme)"
-    status: pending
+    status: completed
   - id: inv-026
     content: "INV-026: Onboarding server actions and post-create redirect"
-    status: pending
+    status: completed
   - id: inv-027
     content: "INV-027: Event repository, controller, validators, and server actions"
     status: pending
@@ -157,7 +157,7 @@ todos:
     status: pending
   - id: inv-052
     content: "INV-052: Global async UI states (loading skeletons, errors, retry) for all data screens"
-    status: pending
+    status: completed
   - id: inv-053
     content: "INV-053: Channel linking UX wireframes + settings UI (no design yet)"
     status: pending
