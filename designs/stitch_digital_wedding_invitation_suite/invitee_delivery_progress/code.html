@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Invitee - Delivery Progress</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#735c00",
+                    "surface-bright": "#fbf9f5",
+                    "on-secondary-fixed": "#2e1415",
+                    "on-primary-fixed-variant": "#8e0f28",
+                    "primary-fixed": "#ffdada",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1a",
+                    "error-container": "#ffdad6",
+                    "surface": "#fbf9f5",
+                    "inverse-primary": "#ffb3b5",
+                    "surface-tint": "#af2b3e",
+                    "secondary-fixed": "#ffdad9",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e4e2de",
+                    "surface-container-high": "#eae8e4",
+                    "surface-container": "#efeeea",
+                    "secondary-fixed-dim": "#eabbbb",
+                    "inverse-surface": "#30312e",
+                    "on-secondary-container": "#785454",
+                    "outline-variant": "#e0bfbf",
+                    "on-primary": "#ffffff",
+                    "outline": "#8c7071",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#fbcccc",
+                    "on-surface-variant": "#584141",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "primary": "#570013",
+                    "surface-container-low": "#f5f3ef",
+                    "tertiary-container": "#cca730",
+                    "primary-fixed-dim": "#ffb3b5",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-dim": "#dbdad6",
+                    "secondary": "#795555",
+                    "on-primary-fixed": "#40000b",
+                    "background": "#fbf9f5",
+                    "primary-container": "#800020",
+                    "on-surface": "#1b1c1a",
+                    "inverse-on-surface": "#f2f0ed",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#5f3e3f",
+                    "on-primary-container": "#ff828a",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2de",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-tertiary-container": "#4f3d00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "stack-xl": "64px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom shadow for premium cards based on style guidance */
+        .premium-shadow {
+            box-shadow: 0 10px 25px -5px rgba(87, 0, 19, 0.04), 0 8px 10px -6px rgba(87, 0, 19, 0.02);
+        }
+        /* Custom progress bar animation */
+        @keyframes progress-shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-progress {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+            animation: progress-shimmer 2s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-background dark:bg-surface-container-low h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-dim flat no shadows flex flex-col py-stack-lg z-20">
+<!-- Header Info -->
+<div class="px-6 mb-stack-lg flex flex-col gap-1 items-center text-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest overflow-hidden mb-2">
+<img class="w-full h-full object-cover" data-alt="A minimalist, elegant monogram logo featuring intertwined serif letters in deep burgundy and gold, set against a pristine white background. High-end editorial photography style, soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdnkZ7eq6byJavF0EEHV0V8A6O_i4D9c2c-zI-PnFo5EjrrAMKPMesRhPOnBcZBN6EheEGDIAEjtvdIF05D9M88Ksn5JDz6ysFG7CpkOlaz3qwZNWbos8w_HCq884NuTfvYgHE5b9kfVLq5rLD9vY6_fXrzOWAVeBmsU9M5htXc6XGvTc2klU5KZrGClXWKegvAk44m5bfmKU5HsRmBgzGYj9mdtrGPRzqgjOCq-RrAf-L8mby9JzYIA">
+</div>
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</h2>
+<p class="font-caption text-caption text-on-surface-variant">Heritage &amp; Modernity</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2">
+<!-- Home -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<!-- Guests -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Guests</span>
+</a>
+<!-- Events -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Events</span>
+</a>
+<!-- Invitations (Active) -->
+<a class="flex items-center gap-3 px-6 py-3 text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary dark:border-primary-fixed-dim bg-surface-container-low/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span>Invitations</span>
+</a>
+<!-- Responses -->
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Responses</span>
+</a>
+</div>
+<!-- Bottom Actions -->
+<div class="px-6 mt-auto">
+<a class="flex items-center gap-3 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col h-full relative">
+<!-- TopAppBar -->
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim fixed top-0 right-0 w-[calc(100%-16rem)] border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center h-16 px-margin-desktop z-10">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">Invitee</h1>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">search</span>
+</button>
+<!-- Primary Action -->
+<span class="font-label-md text-label-md text-primary-container bg-surface-container px-4 py-1.5 rounded-full border border-outline-variant/30">
+                    24 Days to Go
+                </span>
+<!-- Icon Actions -->
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<!-- Profile -->
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A close-up, soft-focus portrait of a person smiling, lit by warm golden hour sunlight, meant for a user profile avatar. Clean, professional, and elegant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDayEOv9akpWTu18Cik0QNwiztjGkao4J1kApRM-tz10MgXRAZI16_np062w5XSHv-QTrWT06JWSDA7DYuseqdV-bw0kq4SFTMt_sm3ROfwiLIdj9xkZsVipmxPh7jFQQmy60-lZQitqNqLsV1MtOcw-rJ9uP31iXH0sg4roQF7NutZOGt7vc-gBDtxZBt78Hu1gJld01HmFCvcBMVTuFBeJIetZ8f3pAGw9flSXYONZF4zZqdH9ORd9Q">
+</div>
+</div>
+</header>
+<!-- Canvas / Main Content -->
+<main class="flex-1 pt-24 px-margin-desktop pb-margin-desktop overflow-y-auto">
+<div class="max-w-container-max mx-auto w-full">
+<!-- Page Header & Summary -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-4">Sending Invitations</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Your physical and digital suite is being distributed. 
+                        Campaign summary: <span class="font-semibold text-primary">126 guests, 3 circles, 5 event combinations</span>.
+                    </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-stack-lg">
+<!-- Main Progress Card (Spans 8 cols) -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-[24px] premium-shadow p-8 flex flex-col justify-center">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Overall Progress</h3>
+<div class="font-headline-lg text-headline-lg text-primary">
+                                    102 <span class="text-on-surface-variant text-body-lg">/ 126 sent</span>
+</div>
+</div>
+<div class="font-label-md text-label-md text-primary bg-primary-fixed/50 px-3 py-1 rounded-full border border-primary/20">
+                                In Progress...
+                            </div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-1000 ease-out" style="width: 80%;">
+<div class="w-full h-full animate-progress"></div>
+</div>
+</div>
+</div>
+<!-- Small Stats Column (Spans 4 cols, contains 4 mini cards in grid) -->
+<div class="col-span-1 md:col-span-4 grid grid-cols-2 gap-4">
+<!-- Sent -->
+<div class="bg-surface-container-lowest rounded-xl premium-shadow p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-outline text-3xl mb-2">send</span>
+<span class="font-headline-md text-headline-md text-on-background">102</span>
+<span class="font-caption text-caption text-on-surface-variant">Sent</span>
+</div>
+<!-- Delivered -->
+<div class="bg-surface-container-lowest rounded-xl premium-shadow p-4 flex flex-col items-center justify-center text-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">mark_email_read</span>
+<span class="font-headline-md text-headline-md text-on-background">84</span>
+<span class="font-caption text-caption text-on-surface-variant">Delivered</span>
+</div>
+<!-- Pending -->
+<div class="bg-surface-container-lowest rounded-xl premium-shadow p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-tertiary-container text-3xl mb-2 animate-pulse">hourglass_empty</span>
+<span class="font-headline-md text-headline-md text-on-background">21</span>
+<span class="font-caption text-caption text-on-surface-variant">Pending</span>
+</div>
+<!-- Failed (Actionable) -->
+<div class="bg-error-container/30 border border-error-container rounded-xl premium-shadow p-4 flex flex-col items-center justify-center text-center relative overflow-hidden group hover:bg-error-container/50 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-error text-3xl mb-1">error</span>
+<span class="font-headline-md text-headline-md text-error">3</span>
+<span class="font-caption text-caption text-error font-semibold">Failed</span>
+<!-- Action overlay on hover -->
+<div class="absolute inset-0 bg-error-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-on-error-container underline">Fix Details</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floral Divider -->
+<div class="flex items-center justify-center w-full my-stack-xl opacity-60">
+<div class="flex-1 h-px bg-outline-variant"></div>
+<span class="material-symbols-outlined text-outline mx-4" style="font-variation-settings: 'FILL' 0, 'wght' 200;">local_florist</span>
+<div class="flex-1 h-px bg-outline-variant"></div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

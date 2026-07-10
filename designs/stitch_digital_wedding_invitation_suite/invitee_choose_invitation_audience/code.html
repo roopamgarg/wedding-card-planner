@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Create Invitation - Invitee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#4f3d00",
+                    "on-surface-variant": "#584141",
+                    "on-secondary-fixed-variant": "#5f3e3f",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-error-container": "#93000a",
+                    "secondary": "#795555",
+                    "primary-fixed-dim": "#ffb3b5",
+                    "inverse-surface": "#30312e",
+                    "tertiary-container": "#cca730",
+                    "secondary-container": "#fbcccc",
+                    "outline": "#8c7071",
+                    "tertiary-fixed": "#ffe088",
+                    "on-background": "#1b1c1a",
+                    "surface-variant": "#e4e2de",
+                    "surface-container-low": "#f5f3ef",
+                    "primary-container": "#800020",
+                    "on-secondary-fixed": "#2e1415",
+                    "on-secondary-container": "#785454",
+                    "on-primary-container": "#ff828a",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dbdad6",
+                    "primary-fixed": "#ffdada",
+                    "surface-container-high": "#eae8e4",
+                    "surface-container": "#efeeea",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f2f0ed",
+                    "inverse-primary": "#ffb3b5",
+                    "surface-tint": "#af2b3e",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-surface": "#1b1c1a",
+                    "secondary-fixed": "#ffdad9",
+                    "error": "#ba1a1a",
+                    "primary": "#570013",
+                    "secondary-fixed-dim": "#eabbbb",
+                    "on-secondary": "#ffffff",
+                    "background": "#fbf9f5",
+                    "on-primary-fixed-variant": "#8e0f28",
+                    "on-primary-fixed": "#40000b",
+                    "surface-container-highest": "#e4e2de",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fbf9f5",
+                    "outline-variant": "#e0bfbf",
+                    "tertiary": "#735c00",
+                    "surface": "#fbf9f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "stack-md": "16px",
+                    "stack-xl": "64px",
+                    "stack-sm": "8px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "caption": ["Inter"],
+                    "headline-xl": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-1 {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .ambient-shadow {
+            box-shadow: 0px 4px 20px 0px rgba(87, 0, 19, 0.04);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 24px 0px rgba(87, 0, 19, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom Checkbox Styling */
+        .circle-checkbox:checked + div {
+            border-color: theme('colors.tertiary-container');
+            background-color: theme('colors.surface-container-low');
+        }
+        .circle-checkbox:checked + div .check-icon {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Top Navigation (Mobile Only for this transactional flow) -->
+<header class="md:hidden flex items-center justify-between p-margin-mobile border-b border-surface-variant bg-surface/80 backdrop-blur-md sticky top-0 z-50">
+<button class="text-on-surface-variant p-2 -ml-2 rounded-full hover:bg-surface-variant transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<span class="font-headline-md text-headline-md text-primary">Invitee</span>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col items-center justify-start pt-stack-xl pb-stack-xl px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto relative">
+<!-- Progress Indicator -->
+<div class="w-full max-w-[720px] mb-stack-lg flex items-center justify-center gap-2">
+<div class="w-16 h-1 bg-primary rounded-full"></div>
+<div class="w-16 h-1 bg-surface-variant rounded-full"></div>
+<div class="w-16 h-1 bg-surface-variant rounded-full"></div>
+</div>
+<div class="w-full max-w-[720px] bg-surface-container-lowest rounded-[24px] ambient-shadow p-stack-lg md:p-stack-xl">
+<header class="mb-stack-lg text-center">
+<p class="font-label-md text-label-md text-secondary mb-stack-sm uppercase tracking-widest">Step 1 of 3</p>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-stack-md">Who is this invitation for?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select the guest circles you want to invite. We'll automatically build an itinerary based on their privileges.</p>
+</header>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-tertiary-container to-transparent opacity-30 mb-stack-lg"></div>
+<form class="space-y-stack-xl">
+<!-- Guest Circles Selection -->
+<section>
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-md">Select Recipient Circles</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Circle Option 1 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only circle-checkbox" name="circles" type="checkbox" value="close_friends">
+<div class="p-stack-md rounded-lg border border-surface-variant bg-surface-container-lowest transition-all duration-200 hover:border-outline peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">group</span>
+                                            Close Friends
+                                        </h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">45 Guests</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-container opacity-0 transition-opacity duration-200 check-icon">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Circle Option 2 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only circle-checkbox" name="circles" type="checkbox" value="extended_family">
+<div class="p-stack-md rounded-lg border border-surface-variant bg-surface-container-lowest transition-all duration-200 hover:border-outline peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">family_restroom</span>
+                                            Extended Family
+                                        </h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">120 Guests</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-container opacity-0 transition-opacity duration-200 check-icon">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Circle Option 3 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only circle-checkbox" name="circles" type="checkbox" value="colleagues">
+<div class="p-stack-md rounded-lg border border-surface-variant bg-surface-container-lowest transition-all duration-200 hover:border-outline peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">work</span>
+                                            Colleagues
+                                        </h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">30 Guests</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-container opacity-0 transition-opacity duration-200 check-icon">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Circle Option 4 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only circle-checkbox" name="circles" type="checkbox" value="vip">
+<div class="p-stack-md rounded-lg border border-surface-variant bg-surface-container-lowest transition-all duration-200 hover:border-outline peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">star</span>
+                                            VIPs
+                                        </h3>
+<p class="font-caption text-caption text-on-surface-variant mt-1">15 Guests</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-container opacity-0 transition-opacity duration-200 check-icon">check_circle</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Dynamic Included Events -->
+<section class="bg-surface p-stack-md rounded-xl border border-surface-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2 mb-stack-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                        Events included automatically
+                    </h3>
+<div class="flex flex-col gap-stack-sm mt-stack-md">
+<!-- Default empty state or dynamically populated -->
+<p class="font-body-md text-body-md text-outline-variant italic" id="events-empty-state">Select circles above to preview the itinerary.</p>
+<!-- Example items that would show when selected -->
+<div class="hidden flex items-center justify-between py-2 border-b border-surface-variant last:border-0" id="event-wedding">
+<span class="font-body-md text-body-md text-on-background">Main Wedding Ceremony</span>
+<span class="font-caption text-caption bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full">All Circles</span>
+</div>
+<div class="hidden flex items-center justify-between py-2 border-b border-surface-variant last:border-0" id="event-sangeet">
+<span class="font-body-md text-body-md text-on-background">Sangeet Night</span>
+<span class="font-caption text-caption bg-primary-container text-on-primary-container px-2 py-1 rounded-full">Close Friends &amp; Family</span>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="pt-stack-md flex justify-between items-center border-t border-surface-variant">
+<button class="font-label-md text-label-md text-secondary hover:text-primary transition-colors hidden md:block" onclick="history.back()" type="button">
+                        Cancel
+                    </button>
+<button class="w-full md:w-auto bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-2" type="submit">
+                        Choose Design
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<script>
+        // Simple vanilla JS to toggle visibility of mock events based on checkbox interaction
+        const checkboxes = document.querySelectorAll('.circle-checkbox');
+        const emptyState = document.getElementById('events-empty-state');
+        const eventWedding = document.getElementById('event-wedding');
+        const eventSangeet = document.getElementById('event-sangeet');
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const anyChecked = Array.from(checkboxes).some(c => c.checked);
+                const hasCloseFriendsOrFamily = Array.from(checkboxes).some(c => c.checked && (c.value === 'close_friends' || c.value === 'extended_family'));
+
+                if (anyChecked) {
+                    emptyState.classList.add('hidden');
+                    eventWedding.classList.remove('hidden');
+                    eventWedding.classList.add('flex');
+                    
+                    if (hasCloseFriendsOrFamily) {
+                        eventSangeet.classList.remove('hidden');
+                        eventSangeet.classList.add('flex');
+                    } else {
+                        eventSangeet.classList.add('hidden');
+                        eventSangeet.classList.remove('flex');
+                    }
+                } else {
+                    emptyState.classList.remove('hidden');
+                    eventWedding.classList.add('hidden');
+                    eventWedding.classList.remove('flex');
+                    eventSangeet.classList.add('hidden');
+                    eventSangeet.classList.remove('flex');
+                }
+            });
+        });
+    </script>
+</body></html>

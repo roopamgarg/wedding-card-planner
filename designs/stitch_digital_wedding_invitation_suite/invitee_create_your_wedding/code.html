@@ -1,0 +1,368 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Invitee - Create Your Wedding</title>
+<!-- Google Fonts: Inter & Playfair Display -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fbf9f5",
+                        "inverse-surface": "#30312e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdad9",
+                        "surface-container-high": "#eae8e4",
+                        "secondary-container": "#fbcccc",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "surface-container-highest": "#e4e2de",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-tint": "#af2b3e",
+                        "outline": "#8c7071",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-dim": "#dbdad6",
+                        "primary-fixed": "#ffdada",
+                        "primary": "#570013",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb3b5",
+                        "surface": "#fbf9f5",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#4f3d00",
+                        "secondary": "#795555",
+                        "tertiary": "#735c00",
+                        "secondary-fixed-dim": "#eabbbb",
+                        "on-background": "#1b1c1a",
+                        "primary-container": "#800020",
+                        "on-surface": "#1b1c1a",
+                        "inverse-primary": "#ffb3b5",
+                        "surface-bright": "#fbf9f5",
+                        "outline-variant": "#e0bfbf",
+                        "on-primary-container": "#ff828a",
+                        "on-secondary-container": "#785454",
+                        "surface-container": "#efeeea",
+                        "tertiary-container": "#cca730",
+                        "on-primary-fixed": "#40000b",
+                        "surface-variant": "#e4e2de",
+                        "on-surface-variant": "#584141",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#2e1415",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-fixed-variant": "#5f3e3f",
+                        "on-primary-fixed-variant": "#8e0f28"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-xl": "64px",
+                        "stack-md": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "caption": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Styles for Form Inputs to match minimalist design */
+        .minimal-input-group {
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .minimal-input-group::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: theme('colors.outline-variant');
+            transition: background-color 0.3s ease, height 0.3s ease;
+        }
+        .minimal-input-group:focus-within::after {
+            background-color: theme('colors.primary');
+            height: 2px;
+        }
+        
+        .minimal-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 4px 0;
+            box-shadow: none !important;
+        }
+        
+        /* Subtle ambient shadow for high-end feel */
+        .ambient-shadow {
+            box-shadow: 0 20px 40px -15px rgba(87, 0, 19, 0.06), 0 0 20px rgba(87, 0, 19, 0.02);
+        }
+        
+        /* Decorative Floral Divider */
+        .floral-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 24px 0;
+        }
+        .floral-divider::before,
+        .floral-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: theme('colors.tertiary-fixed-dim');
+        }
+        .floral-divider-icon {
+            margin: 0 16px;
+            color: theme('colors.tertiary-fixed-dim');
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen selection:bg-primary/20 selection:text-primary-container">
+<!-- Minimal Header (Onboarding Flow) -->
+<header class="w-full h-24 flex items-center justify-between px-margin-mobile md:px-margin-desktop">
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl group-hover:opacity-80 transition-opacity">favorite</span>
+<span class="font-headline-md text-headline-md text-primary">Invitee</span>
+</a>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">close</span>
+            Cancel
+        </button>
+</header>
+<!-- Main Workspace Area -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-stack-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-stack-xl mt-stack-md lg:mt-stack-lg">
+<!-- Form Canvas (Left Side) -->
+<div class="col-span-1 lg:col-span-5 flex flex-col justify-center">
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg-mobile lg:font-headline-xl text-headline-lg-mobile lg:text-headline-xl text-primary mb-stack-sm">
+                        Create Your Wedding
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Let's set the foundation for your celebration. Enter your details to initialize your workspace.
+                    </p>
+</div>
+<form class="space-y-stack-lg" id="wedding-setup-form">
+<!-- Partner Names -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="minimal-input-group">
+<label class="font-label-md text-label-md text-secondary block mb-1" for="partner1">Partner 1 Name</label>
+<input class="minimal-input font-body-md text-body-md text-on-surface placeholder-outline-variant" id="partner1" placeholder="e.g. Aarav" required="" type="text">
+</div>
+<div class="minimal-input-group">
+<label class="font-label-md text-label-md text-secondary block mb-1" for="partner2">Partner 2 Name</label>
+<input class="minimal-input font-body-md text-body-md text-on-surface placeholder-outline-variant" id="partner2" placeholder="e.g. Aditi" required="" type="text">
+</div>
+</div>
+<!-- Date & Location -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="minimal-input-group">
+<label class="font-label-md text-label-md text-secondary block mb-1" for="wedding-date">Wedding Date</label>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-outline-variant mr-2">calendar_today</span>
+<input class="minimal-input font-body-md text-body-md text-on-surface w-full bg-transparent focus:outline-none" id="wedding-date" required="" type="date">
+</div>
+</div>
+<div class="minimal-input-group">
+<label class="font-label-md text-label-md text-secondary block mb-1" for="wedding-city">Wedding City</label>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-outline-variant mr-2">location_on</span>
+<input class="minimal-input font-body-md text-body-md text-on-surface placeholder-outline-variant w-full" id="wedding-city" placeholder="e.g. Jaipur" required="" type="text">
+</div>
+</div>
+</div>
+<!-- Optional Cover Image -->
+<div>
+<label class="font-label-md text-label-md text-secondary block mb-2">Workspace Cover Image <span class="text-outline-variant font-normal">(Optional)</span></label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-stack-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex flex-col items-center justify-center text-center group">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center mb-3 group-hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors">add_photo_alternate</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-1">Click to upload or drag and drop</p>
+<p class="font-caption text-caption text-on-surface-variant">SVG, PNG, JPG or GIF (max. 800x400px)</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="pt-stack-md">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-4 px-6 rounded-lg shadow-sm hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span>Create Wedding</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Live Preview Canvas (Right Side) -->
+<div class="col-span-1 lg:col-span-7 hidden md:flex flex-col items-center justify-center lg:pl-gutter relative">
+<!-- Sticky wrapper for the preview card -->
+<div class="sticky top-stack-xl w-full flex justify-center items-center h-[calc(100vh-200px)] max-h-[800px]">
+<!-- Decorative Background Blob behind the card -->
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-fixed/20 to-tertiary-fixed/20 rounded-full blur-[100px] -z-10 w-3/4 h-3/4 m-auto"></div>
+<!-- The Preview Card (Mimicking Physical Stationery) -->
+<div class="w-full max-w-[440px] aspect-[3/4] bg-surface-container-lowest rounded-[24px] ambient-shadow p-6 relative overflow-hidden group">
+<!-- Inner Gold Border -->
+<div class="absolute inset-4 border border-tertiary-fixed-dim/40 rounded-[16px] pointer-events-none z-10"></div>
+<!-- Background Image for the Card -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-multiply z-0" data-alt="A subtle, high-key elegant floral watercolor pattern in pale blush and ivory tones. Minimalist and soft, resembling premium textured stationery paper. Warm, diffused lighting, creating a romantic and sophisticated mood suitable for luxury wedding invitations." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAz8DF1bAeB2LMQujieU1RPs7kH13fCQN6fvjkwAHS4j6J0kpwWCsIThdVugVqSUhY2wzI9mBRpqRK35uj3FqYuFgAOlhqWVowE1qbCYpdUBHGrzB9NkO1Ezs1f_w8-1tTaW_v6DePoYwP6kADi-M4j8KSG98yCfqWqYAg4KTe6vDy3p9KNSIajhhnrvXQk-PbcfGHnUZRdIuXIep6xmAw6O4gPWcATgsPEzl3HqksKTwtS1TTd9KKc9w')"></div>
+<!-- Card Content Container -->
+<div class="relative z-20 h-full flex flex-col items-center justify-center text-center p-stack-lg bg-white/60 backdrop-blur-[2px] rounded-[16px]">
+<p class="font-label-md text-label-md text-secondary tracking-widest uppercase mb-6 opacity-80">
+                                You are invited to the wedding of
+                            </p>
+<!-- Live Text Area -->
+<div class="w-full relative py-4">
+<h2 class="font-headline-xl text-headline-xl text-primary leading-tight px-4" id="preview-names">
+                                    Aarav <br><span class="text-2xl italic font-normal text-tertiary-container">&amp;</span><br> Aditi
+                                </h2>
+</div>
+<div class="floral-divider w-2/3 mx-auto my-6">
+<span class="material-symbols-outlined floral-divider-icon" style="font-variation-settings: 'FILL' 1;">local_florist</span>
+</div>
+<div class="transition-opacity duration-300 opacity-50" id="preview-details">
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-1" id="preview-date-text">
+                                    Date to be determined
+                                </p>
+<p class="font-body-md text-body-md text-outline" id="preview-city-text">
+                                    Location pending
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const p1Input = document.getElementById('partner1');
+            const p2Input = document.getElementById('partner2');
+            const dateInput = document.getElementById('wedding-date');
+            const cityInput = document.getElementById('wedding-city');
+            
+            const previewNames = document.getElementById('preview-names');
+            const previewDate = document.getElementById('preview-date-text');
+            const previewCity = document.getElementById('preview-city-text');
+            const previewDetailsContainer = document.getElementById('preview-details');
+
+            const defaultP1 = "Aarav";
+            const defaultP2 = "Aditi";
+
+            // Update Names Logic
+            const updateNames = () => {
+                const p1 = p1Input.value.trim() || defaultP1;
+                const p2 = p2Input.value.trim() || defaultP2;
+                
+                // Add a subtle fade effect when updating
+                previewNames.style.opacity = '0.5';
+                setTimeout(() => {
+                    previewNames.innerHTML = `${p1} <br><span class="text-2xl italic font-normal text-tertiary-container">&amp;</span><br> ${p2}`;
+                    previewNames.style.opacity = '1';
+                }, 150);
+            };
+
+            // Update Details Logic
+            const updateDetails = () => {
+                const dateVal = dateInput.value;
+                const cityVal = cityInput.value.trim();
+
+                let hasDetails = false;
+
+                if (dateVal) {
+                    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                    const formattedDate = new Date(dateVal).toLocaleDateString('en-US', options);
+                    previewDate.textContent = formattedDate;
+                    hasDetails = true;
+                } else {
+                    previewDate.textContent = "Date to be determined";
+                }
+
+                if (cityVal) {
+                    previewCity.textContent = cityVal;
+                    hasDetails = true;
+                } else {
+                    previewCity.textContent = "Location pending";
+                }
+
+                // Fade in details if they exist
+                if (hasDetails) {
+                    previewDetailsContainer.classList.remove('opacity-50');
+                    previewDetailsContainer.classList.add('opacity-100');
+                } else {
+                    previewDetailsContainer.classList.add('opacity-50');
+                    previewDetailsContainer.classList.remove('opacity-100');
+                }
+            };
+
+            // Event Listeners
+            p1Input.addEventListener('input', updateNames);
+            p2Input.addEventListener('input', updateNames);
+            dateInput.addEventListener('input', updateDetails);
+            cityInput.addEventListener('input', updateDetails);
+
+            // Prevent form submission for demo purposes
+            document.getElementById('wedding-setup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, this would trigger loading state and API call
+                const btn = e.submitter;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-sm">progress_activity</span><span>Creating...</span>`;
+                btn.disabled = true;
+                btn.classList.add('opacity-80', 'cursor-not-allowed');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                    // Typically redirect here
+                }, 1500);
+            });
+            
+            // Add slight transition to preview text
+            previewNames.style.transition = "opacity 0.15s ease-in-out";
+        });
+    </script>
+</body></html>

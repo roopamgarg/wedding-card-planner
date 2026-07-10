@@ -1,0 +1,443 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Invitee - Organize Guests</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#e0bfbf",
+                    "on-primary-container": "#ff828a",
+                    "on-secondary-container": "#785454",
+                    "surface-container": "#efeeea",
+                    "tertiary-container": "#cca730",
+                    "on-primary-fixed": "#40000b",
+                    "secondary": "#795555",
+                    "tertiary": "#735c00",
+                    "secondary-fixed-dim": "#eabbbb",
+                    "on-background": "#1b1c1a",
+                    "primary-container": "#800020",
+                    "on-surface": "#1b1c1a",
+                    "inverse-primary": "#ffb3b5",
+                    "surface-bright": "#fbf9f5",
+                    "on-secondary-fixed": "#2e1415",
+                    "inverse-on-surface": "#f2f0ed",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary-fixed-variant": "#5f3e3f",
+                    "on-primary-fixed-variant": "#8e0f28",
+                    "surface-variant": "#e4e2de",
+                    "on-surface-variant": "#584141",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#eae8e4",
+                    "secondary-container": "#fbcccc",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f5f3ef",
+                    "background": "#fbf9f5",
+                    "inverse-surface": "#30312e",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdad9",
+                    "surface": "#fbf9f5",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#4f3d00",
+                    "surface-container-highest": "#e4e2de",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "surface-tint": "#af2b3e",
+                    "outline": "#8c7071",
+                    "tertiary-fixed": "#ffe088",
+                    "surface-dim": "#dbdad6",
+                    "primary-fixed": "#ffdada",
+                    "primary": "#570013",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#ffb3b5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "stack-xl": "64px",
+                    "stack-md": "16px",
+                    "container-max": "1280px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Playfair Display"
+                    ],
+                    "caption": [
+                            "Inter"
+                    ],
+                    "headline-xl": [
+                            "Playfair Display"
+                    ],
+                    "headline-lg-mobile": [
+                            "Playfair Display"
+                    ],
+                    "headline-md": [
+                            "Playfair Display"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="bg-background dark:bg-surface-container-low text-primary dark:text-primary-fixed-dim font-body-md text-body-md h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-dim flat no shadows flex flex-col py-stack-lg z-40">
+<div class="px-gutter mb-stack-lg flex items-center gap-4">
+<img alt="Wedding logo avatar" class="w-12 h-12 rounded-full border border-tertiary-container object-cover" data-alt="A minimalist and elegant monogram logo for a luxury wedding, featuring interlocking delicate typography in deep burgundy on an ivory background. The design is clean, sophisticated, and evokes high-end cultural heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_g_o7cUzBuX_9fbjmUgUBpp14CSopaGdReEWGb2malCokYQrogXfvIDu6S7H_t0Z69rk16KUhX6c8S7gRu1WshKpgKY3x3mWJTJVGHjPwkgI020AkdHkyY7GKdlhDj1Y6zx7ijLGvI2aD_rwKwMN7-vivzVaeumbbrmWRyO7x3Hn9aegGoPdh4_uotVbbeazH461hvwUCD5NfQnC5WUP8Whf2dxdm368mNXpUcPZTe_9lMMBQNl4UYQ">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</h1>
+<p class="font-caption text-caption text-on-surface-variant">Heritage &amp; Modernity</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 hover:scale-98" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary dark:border-primary-fixed-dim hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 hover:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+                Guests
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 hover:scale-98" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Events
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 hover:scale-98" href="#">
+<span class="material-symbols-outlined">mail</span>
+                Invitations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 hover:scale-98" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Responses
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 hover:scale-98" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- TopAppBar -->
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md fixed top-0 right-0 w-[calc(100%-16rem)] border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center h-16 px-margin-desktop ml-64 z-30">
+<div class="flex-1 flex items-center gap-4">
+<!-- Search placeholder if needed, specified as on_right but typically integrated near profile -->
+</div>
+<div class="flex items-center gap-6">
+<span class="font-body-md text-body-md text-primary bg-secondary-container px-4 py-1 rounded-full">24 Days to Go</span>
+<div class="relative">
+<input class="bg-surface-container border-b border-outline-variant focus:border-primary bg-transparent py-1 px-2 text-sm text-on-surface focus:outline-none focus:ring-0 w-48 transition-colors hidden md:block" placeholder="Search..." type="text">
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant cursor-pointer text-sm hidden md:block">search</span>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A polished, professional portrait of a couple in contemporary Indian wedding attire, softly lit with warm, inviting tones. The image is cropped to a small circle, suitable for a user profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQBPWW_SVM2kxNe3FojyrkBeMXqB4YslqsQREOlxH5IEsnTFDTz_kci4D6HVQMUyL2qiK4zN1D3Z2ciCu2ORlNby1Oghy3sUqu3AV4wM9Zt_mPTsu-6VOdje9D8KpC8MXjza42Q5pkgxo-T_bg3Pfwk5k_-lrPwuWngMKjjcZFG4dRk2_qbcZkoea7pBToT6HLYQxve5J0PVJRyHGDBTqVVtPmE_XggVvuvFMGQUkWFIpi7kAebl0lnw">
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-margin-desktop pb-stack-xl min-h-screen">
+<div class="mb-stack-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-primary mb-2">Organize Guests</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Assign your guests to circles to streamline invitations and seating.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg shadow-[0_4px_20px_rgba(87,0,19,0.1)] hover:-translate-y-0.5 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Guest
+            </button>
+</div>
+<!-- Floral Divider -->
+<div class="flex items-center justify-center my-stack-lg opacity-60">
+<div class="h-px bg-tertiary-container flex-1"></div>
+<span class="material-symbols-outlined mx-4 text-tertiary-container" style="font-variation-settings: 'FILL' 1;">local_florist</span>
+<div class="h-px bg-tertiary-container flex-1"></div>
+</div>
+<div class="flex flex-col xl:flex-row gap-gutter">
+<!-- Left Area: Guest Table -->
+<div class="flex-1 bg-surface-container-lowest rounded-[24px] p-stack-md shadow-[0_20px_40px_-15px_rgba(87,0,19,0.04)] border border-outline-variant/30 flex flex-col relative overflow-hidden">
+<!-- Table Controls -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-stack-md pb-stack-sm border-b border-outline-variant/50">
+<div class="relative flex-1 min-w-[250px] max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors text-on-surface font-body-md placeholder:text-on-surface-variant/70" placeholder="Search guests..." type="text">
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 text-sm font-label-md text-secondary hover:text-primary transition-colors px-3 py-1.5 rounded-md hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter Unassigned
+                        </button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="flex-1 overflow-auto max-h-[600px] -mx-stack-md px-stack-md">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-lowest z-10">
+<tr>
+<th class="py-3 px-4 w-12 border-b border-outline-variant/50">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" id="selectAll" type="checkbox">
+</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant/50">Guest Name</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant/50">RSVP Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant/50">Circle</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant/50 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer border-b border-outline-variant/20 last:border-0">
+<td class="py-3 px-4">
+<input class="guest-checkbox rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center font-headline-md text-[14px]">AK</div>
+<div>
+<p class="font-medium text-on-surface">Arjun Kapoor</p>
+<p class="text-[12px] text-on-surface-variant">arjun.k@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-medium bg-surface-variant text-on-surface-variant">Pending</span>
+</td>
+<td class="py-3 px-4">
+<span class="text-on-surface-variant italic">Unassigned</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer border-b border-outline-variant/20 last:border-0 bg-primary-fixed/20">
+<td class="py-3 px-4">
+<input checked="" class="guest-checkbox rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center font-headline-md text-[14px]">NS</div>
+<div>
+<p class="font-medium text-on-surface">Neha Sharma</p>
+<p class="text-[12px] text-on-surface-variant">+91 98765 43210</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-medium bg-secondary-container text-primary">Confirmed</span>
+</td>
+<td class="py-3 px-4">
+<span class="text-on-surface-variant italic">Unassigned</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group cursor-pointer border-b border-outline-variant/20 last:border-0">
+<td class="py-3 px-4">
+<input class="guest-checkbox rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox">
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<img alt="Guest profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A clear, professional headshot of an elegant older woman wearing traditional Indian jewelry, softly lit, used as a small profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkKaYCE581cZTZghTyuHtfiwmCXaYkkHniZ5xhYPFfayJC0hMhtdBcpLwhK6GqmrgmrSkZ4YHEl4U69uZlvrPgbDFtWB3oCQR8VTxrhHgQbLXfqh7m_ece5cISPlDD3ysRSkdCQh9Al66e-F5iEhDWi6FNnhtGLMOaRYltwfv5vQM_vZC2GhrsRUVWaNC2MD-u4VCzd29cQL5cpyKiKW8gV3OrsebgVN9F-7SmdEr4veUhoLJWyFETUA">
+<div>
+<p class="font-medium text-on-surface">Priya Patel</p>
+<p class="text-[12px] text-on-surface-variant">priya.p@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-medium bg-secondary-container text-primary">Confirmed</span>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 text-[13px] text-secondary">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                                        Bride's Family
+                                    </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Sticky Action Bar (Simulated Active State) -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-lg flex items-center gap-6 animate-fade-in-up">
+<span class="font-label-md text-sm whitespace-nowrap">2 selected</span>
+<div class="w-px h-4 bg-outline-variant/30"></div>
+<div class="flex gap-2">
+<button class="text-inverse-primary hover:text-white text-sm font-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">group_add</span>
+                            Add to Circle
+                        </button>
+<button class="text-outline-variant hover:text-error text-sm font-label-md transition-colors ml-2">
+                            Remove
+                        </button>
+</div>
+</div>
+</div>
+<!-- Right Area: Circle Assignment Panel -->
+<div class="w-full xl:w-80 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0_20px_40px_-15px_rgba(87,0,19,0.04)] border border-outline-variant/30 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed/20 rounded-bl-[100px] -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+<h3 class="font-headline-md text-[20px] text-primary mb-1">Circles</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6">Drag guests or use the selection tool to categorize.</p>
+<div class="space-y-3">
+<!-- Circle Card 1 -->
+<div class="bg-surface-container border border-outline-variant/50 p-3 rounded-xl hover:border-primary transition-colors cursor-pointer group/card flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/20 flex items-center justify-center">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Bride's Family</p>
+<p class="text-[12px] text-on-surface-variant">42 Guests</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/card:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Circle Card 2 -->
+<div class="bg-surface-container border border-outline-variant/50 p-3 rounded-xl hover:border-primary transition-colors cursor-pointer group/card flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Groom's Family</p>
+<p class="text-[12px] text-on-surface-variant">38 Guests</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/card:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Circle Card 3 -->
+<div class="bg-surface-container border border-outline-variant/50 p-3 rounded-xl hover:border-primary transition-colors cursor-pointer group/card flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Friends</p>
+<p class="text-[12px] text-on-surface-variant">15 Guests</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/card:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Add New Circle -->
+<button class="w-full mt-4 py-3 border border-dashed border-outline-variant rounded-xl text-secondary font-label-md text-sm hover:bg-surface-container-low hover:border-secondary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            Create New Circle
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 10px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+    </style>
+</body></html>
