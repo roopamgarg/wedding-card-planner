@@ -199,25 +199,25 @@ todos:
     status: completed
   - id: inv-066
     content: "INV-066: Google OAuth backend — Better Auth social provider + env plumbing"
-    status: pending
+    status: completed
   - id: inv-067
     content: "INV-067: Continue-with-Google button on AuthForm (login + signup)"
-    status: pending
+    status: completed
   - id: inv-068
     content: "INV-068: WhatsApp Cloud API service (Graph send, fake provider, errors)"
-    status: pending
+    status: completed
   - id: inv-069
     content: "INV-069: WhatsApp Embedded Signup channel linking (WABA + token storage)"
-    status: pending
+    status: completed
   - id: inv-070
     content: "INV-070: Invite message template definition + registration runbook"
-    status: pending
+    status: completed
   - id: inv-071
     content: "INV-071: Automated WhatsApp send path + status webhooks (FSM wiring)"
-    status: pending
+    status: completed
   - id: inv-072
     content: "INV-072: My Weddings home — post-login wedding cards + routing"
-    status: pending
+    status: completed
 isProject: false
 ---
 
