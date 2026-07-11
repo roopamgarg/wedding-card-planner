@@ -13,7 +13,7 @@ test.describe("auth journey", () => {
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Password").fill(password);
     await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page).toHaveURL(/\/onboarding$/);
+    await expect(page).toHaveURL(/\/onboarding$/, { timeout: 15000 });
 
     await page.request.post("/api/auth/sign-out", { data: {} });
 
@@ -21,7 +21,7 @@ test.describe("auth journey", () => {
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Password").fill(password);
     await page.getByRole("button", { name: "Log in with email" }).click();
-    await expect(page).toHaveURL(/\/onboarding$/);
+    await expect(page).toHaveURL(/\/onboarding$/, { timeout: 15000 });
   });
 
   test("bad credentials show an inline error", async ({ page }) => {

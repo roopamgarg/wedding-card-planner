@@ -6,9 +6,23 @@ import { nextCookies, toNextJsHandler } from "better-auth/next-js";
 // Upgrade path: none needed unless auth tables gain domain logic.
 import { prisma } from "@wedding-card-planner/db";
 
+// Google OAuth (INV-066) is registered only when credentials exist, so
+// local dev without a Google Cloud app keeps working.
+export function isGoogleAuthEnabled(): boolean {
+  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
+
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   emailAndPassword: { enabled: true },
+  socialProviders: isGoogleAuthEnabled()
+    ? {
+        google: {
+          clientId: process.env.GOOGLE_CLIENT_ID!,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        },
+      }
+    : undefined,
   plugins: [nextCookies()],
 });
 
