@@ -10,6 +10,8 @@ import { ActivityRepository } from "@/lib/models/repositories/activity.repositor
 import { emailService } from "@/lib/services/email.service";
 import { whatsappService } from "@/lib/services/whatsapp.service";
 import { smsService } from "@/lib/services/sms.service";
+import { decryptToken } from "@/lib/services/token-crypto";
+import { WhatsAppDeliveryError } from "@/lib/services/errors";
 
 // Per-channel FSM (INV-051):
 //   EMAIL:  queued → sent → delivered → opened
@@ -76,6 +78,10 @@ export const DeliveryController = {
     }
 
     const needsEmail = channel.type === "EMAIL";
+    const automatedWhatsApp =
+      channel.type === "WHATSAPP" && channel.businessConnected
+        ? await ChannelRepository.findWhatsAppConnection(userId, channel.id)
+        : null;
     const eligible = selected.filter((g) => (needsEmail ? g.email : g.phone));
     const skipped = selected
       .filter((g) => !(needsEmail ? g.email : g.phone))
@@ -102,10 +108,35 @@ export const DeliveryController = {
         token,
         channel: channel.type,
         senderChannelId: channel.id,
-        status: needsEmail ? "queued" : "link_ready",
+        status: needsEmail || automatedWhatsApp ? "queued" : "link_ready",
       });
 
-      if (needsEmail) {
+      if (automatedWhatsApp) {
+        // INV-071: business-initiated template send — no manual handoff.
+        try {
+          const result = await whatsappService.sendTemplateMessage({
+            phoneNumberId: automatedWhatsApp.phoneNumberId,
+            accessToken: decryptToken(automatedWhatsApp.encryptedToken),
+            to: guest.phone!,
+            coupleNames,
+            inviteUrl,
+          });
+          await DeliveryRepository.setStatus(delivery.id, "sent", {
+            sentAt: new Date(),
+            providerMessageId: result.wamid,
+          });
+          sent++;
+        } catch (error) {
+          await DeliveryRepository.setStatus(delivery.id, "failed");
+          if (
+            error instanceof WhatsAppDeliveryError &&
+            error.code === "token_expired"
+          ) {
+            // The connection is dead — force a re-connect before more sends.
+            await ChannelRepository.markUnverified(channel.id);
+          }
+        }
+      } else if (needsEmail) {
         try {
           const result = await emailService.sendInvite({
             to: guest.email!,
@@ -211,12 +242,12 @@ export const DeliveryController = {
   },
 
   /**
-   * INV-051: applies a Resend webhook event idempotently.
-   * Returns false when the message is unknown (caller dead-letters it).
+   * INV-051/071: applies a provider status event (Resend or WhatsApp Cloud)
+   * idempotently. Returns false when the message is unknown (dead-letter).
    */
-  async handleEmailEvent(
+  async handleProviderEvent(
     providerMessageId: string,
-    event: "delivered" | "opened"
+    event: "sent" | "delivered" | "opened" | "failed"
   ): Promise<boolean> {
     const delivery = await DeliveryRepository.findByProviderMessageId(providerMessageId);
     if (!delivery) return false;
@@ -224,11 +255,13 @@ export const DeliveryController = {
     if (delivery.status === event) return true; // duplicate event — no-op
     if (!canTransition(delivery.status, event)) return true; // stale/out-of-order — ignore
 
-    await DeliveryRepository.setStatus(
-      delivery.id,
-      event,
-      event === "delivered" ? { deliveredAt: new Date() } : { openedAt: new Date() }
-    );
+    const stamps: Record<string, Partial<{ sentAt: Date; deliveredAt: Date; openedAt: Date }>> = {
+      sent: { sentAt: new Date() },
+      delivered: { deliveredAt: new Date() },
+      opened: { openedAt: new Date() },
+      failed: {},
+    };
+    await DeliveryRepository.setStatus(delivery.id, event, stamps[event]);
     return true;
   },
 };

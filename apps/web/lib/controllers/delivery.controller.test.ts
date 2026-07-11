@@ -207,7 +207,7 @@ describe("DeliveryController.markUserConfirmedSent", () => {
   });
 });
 
-describe("DeliveryController.handleEmailEvent", () => {
+describe("DeliveryController.handleProviderEvent", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("applies delivered then opened, idempotently", async () => {
@@ -216,7 +216,7 @@ describe("DeliveryController.handleEmailEvent", () => {
       status: "sent",
       channel: "EMAIL",
     });
-    expect(await DeliveryController.handleEmailEvent("m1", "delivered")).toBe(true);
+    expect(await DeliveryController.handleProviderEvent("m1", "delivered")).toBe(true);
     expect(deliveries.setStatus).toHaveBeenCalledWith(
       "d1",
       "delivered",
@@ -230,12 +230,12 @@ describe("DeliveryController.handleEmailEvent", () => {
       status: "delivered",
       channel: "EMAIL",
     });
-    expect(await DeliveryController.handleEmailEvent("m1", "delivered")).toBe(true);
+    expect(await DeliveryController.handleProviderEvent("m1", "delivered")).toBe(true);
     expect(deliveries.setStatus).not.toHaveBeenCalled();
   });
 
   it("returns false for unknown message ids (dead-letter)", async () => {
     deliveries.findByProviderMessageId.mockResolvedValue(null);
-    expect(await DeliveryController.handleEmailEvent("ghost", "opened")).toBe(false);
+    expect(await DeliveryController.handleProviderEvent("ghost", "opened")).toBe(false);
   });
 });

@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ignored: true }); // unrelated event type
   }
 
-  const handled = await DeliveryController.handleEmailEvent(emailId, event);
+  const handled = await DeliveryController.handleProviderEvent(emailId, event);
   if (!handled) {
     // Dead-letter: unknown message id — log for investigation, ack to stop retries.
     console.error(`[resend-webhook] dead-letter: unknown email_id ${emailId} (${body.type})`);

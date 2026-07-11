@@ -5,6 +5,7 @@ import { App, Alert, Badge, Button, Input, Popconfirm } from "antd";
 import type { ChannelType } from "@wedding-card-planner/db";
 import type { ChannelDTO } from "@/lib/models/repositories/channel.repository";
 import {
+  connectWhatsAppBusiness,
   linkChannel,
   resendChannelCode,
   unlinkChannel,
@@ -93,6 +94,15 @@ export default function ChannelCard({
     });
 
   const verified = channel?.verified ?? false;
+  const businessConnected = channel?.businessConnected ?? false;
+
+  const connectBusiness = () =>
+    run(async () => {
+      // Real flow: Meta Embedded Signup popup returns a code (see
+      // docs/whatsapp-setup.md). Dev/fake mode exchanges a stub code.
+      await connectWhatsAppBusiness(slug, `dev-${Date.now()}`);
+      message.success("WhatsApp Business connected — sends are now automated");
+    });
 
   return (
     <div
@@ -112,7 +122,14 @@ export default function ChannelCard({
 
       {verified && channel ? (
         <>
-          <p className="font-medium">{channel.value}</p>
+          <p className="font-medium">
+            {channel.value}
+            {businessConnected && (
+              <span className="ml-2 text-xs text-primary font-semibold">
+                Business · automated
+              </span>
+            )}
+          </p>
           <Popconfirm title={`Disconnect ${meta.title}?`} onConfirm={disconnect} okText="Disconnect">
             <Button danger loading={busy}>
               Disconnect
@@ -155,6 +172,22 @@ export default function ChannelCard({
           <Button type="primary" onClick={link} loading={busy} disabled={!value.trim()}>
             Link
           </Button>
+          {type === "WHATSAPP" && (
+            <>
+              <div className="flex items-center gap-2 my-1" aria-hidden>
+                <span className="h-px flex-1 bg-border-warm" />
+                <span className="text-[10px] uppercase tracking-wider text-charcoal-muted">or</span>
+                <span className="h-px flex-1 bg-border-warm" />
+              </div>
+              <Button onClick={connectBusiness} loading={busy} data-testid="connect-wa-business">
+                Connect WhatsApp Business
+              </Button>
+              <p className="text-xs text-charcoal-muted">
+                Automates sending — the number becomes a WhatsApp Business
+                number and stops working in the WhatsApp app.
+              </p>
+            </>
+          )}
         </>
       )}
     </div>

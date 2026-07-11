@@ -8,6 +8,7 @@ import type { GuestDTO } from "@/lib/models/repositories/guest.repository";
 import type { ChannelDTO } from "@/lib/models/repositories/channel.repository";
 import type { InvitationDTO } from "@/lib/models/repositories/invitation.repository";
 import { sendInvites } from "@/lib/actions/delivery";
+import { inviteTemplatePreview } from "@/lib/services/whatsapp-templates";
 import type { SendResult } from "@/lib/controllers/delivery.controller";
 import MarkSentButton from "./MarkSentButton";
 
@@ -41,6 +42,8 @@ export default function SendInviteModal({
 
   const channel = channels.find((c) => c.id === channelId);
   const needsEmail = channel?.type === "EMAIL";
+  const isBusinessWa = channel?.type === "WHATSAPP" && channel.businessConnected;
+  const invitation = invitations.find((i) => i.id === invitationId);
   const skippedPreview = useMemo(
     () =>
       guests.filter(
@@ -197,15 +200,31 @@ export default function SendInviteModal({
 
       {step === 2 && (
         <div className="flex flex-col gap-3">
-          <Input.TextArea
-            rows={3}
-            aria-label="Invite message"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-          <p className="text-xs text-charcoal-muted">
-            {"{couple}"} and {"{url}"} are replaced per guest.
-          </p>
+          {isBusinessWa ? (
+            <Alert
+              type="info"
+              showIcon
+              data-testid="template-note"
+              message="Sent with your approved WhatsApp template"
+              description={inviteTemplatePreview(
+                invitation
+                  ? `${invitation.content.partner1} & ${invitation.content.partner2}`
+                  : "the couple"
+              )}
+            />
+          ) : (
+            <>
+              <Input.TextArea
+                rows={3}
+                aria-label="Invite message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+              <p className="text-xs text-charcoal-muted">
+                {"{couple}"} and {"{url}"} are replaced per guest.
+              </p>
+            </>
+          )}
           {skippedPreview.length > 0 && (
             <Alert
               type="warning"

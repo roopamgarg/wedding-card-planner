@@ -15,3 +15,19 @@ export class EmailDeliveryError extends ServiceError {
     this.name = "EmailDeliveryError";
   }
 }
+
+export type WhatsAppErrorCode =
+  | "token_expired"
+  | "rate_limited"
+  | "unregistered_recipient"
+  | "unknown";
+
+export class WhatsAppDeliveryError extends ServiceError {
+  constructor(
+    message: string,
+    public readonly code: WhatsAppErrorCode = "unknown"
+  ) {
+    super("whatsapp", message);
+    this.name = "WhatsAppDeliveryError";
+  }
+}

@@ -1,6 +1,23 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
 /**
+ * Verifies Meta's X-Hub-Signature-256 header:
+ * `sha256=<hex HMAC of the raw payload with the app secret>`.
+ */
+export function verifyMetaSignature(params: {
+  secret: string;
+  payload: string;
+  signatureHeader: string;
+}): boolean {
+  const expected =
+    "sha256=" +
+    createHmac("sha256", params.secret).update(params.payload).digest("hex");
+  const a = Buffer.from(params.signatureHeader);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/**
  * Verifies a Svix-style webhook signature (Resend uses Svix signing):
  * HMAC-SHA256 over `${id}.${timestamp}.${payload}` with the whsec_ secret,
  * compared against any of the space-separated `v1,<sig>` entries.

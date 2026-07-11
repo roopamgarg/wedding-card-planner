@@ -29,3 +29,13 @@ export async function unlinkChannel(slug: string, channelId: string) {
   await ChannelController.unlink(session.userId, channelId);
   revalidatePath(`/w/${slug}/settings/channels`);
 }
+
+export async function connectWhatsAppBusiness(slug: string, code: string) {
+  const session = await requireSession();
+  const channel = await ChannelController.connectWhatsAppBusiness(
+    session.userId,
+    code
+  );
+  revalidatePath(`/w/${slug}/settings/channels`);
+  return channel;
+}

@@ -6,6 +6,8 @@ import {
   type ChannelDTO,
 } from "@/lib/models/repositories/channel.repository";
 import { emailService } from "@/lib/services/email.service";
+import { whatsappService } from "@/lib/services/whatsapp.service";
+import { encryptToken } from "@/lib/services/token-crypto";
 import { normalizePhone } from "@/lib/services/phone";
 import { ServiceError } from "@/lib/services/errors";
 
@@ -113,6 +115,20 @@ export const ChannelController = {
     await ChannelRepository.deleteChallenge(challenge.id);
     await ChannelRepository.markVerified(userId, channelId);
     return { ...channel, verified: true };
+  },
+
+  /** INV-069: Embedded Signup completion — code exchange + encrypted storage. */
+  async connectWhatsAppBusiness(
+    userId: string,
+    code: string
+  ): Promise<ChannelDTO> {
+    const connection = await whatsappService.exchangeSignupCode(code);
+    return ChannelRepository.connectWhatsAppBusiness(userId, {
+      displayPhone: connection.displayPhone,
+      wabaId: connection.wabaId,
+      phoneNumberId: connection.phoneNumberId,
+      encryptedToken: encryptToken(connection.accessToken),
+    });
   },
 
   async unlink(userId: string, channelId: string): Promise<void> {

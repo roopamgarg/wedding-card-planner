@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createHmac } from "crypto";
-import { verifyWebhookSignature } from "./webhook-signature";
+import { verifyMetaSignature, verifyWebhookSignature } from "./webhook-signature";
 
 const secretRaw = Buffer.from("test-secret-bytes").toString("base64");
 const secret = `whsec_${secretRaw}`;
@@ -57,6 +57,28 @@ describe("verifyWebhookSignature", () => {
         payload,
         signatureHeader: sign(id, timestamp, payload),
       })
+    ).toBe(false);
+  });
+});
+
+describe("verifyMetaSignature (INV-071)", () => {
+  const secret = "meta-app-secret";
+  const payload = '{"entry":[]}';
+  const header =
+    "sha256=" + createHmac("sha256", secret).update(payload).digest("hex");
+
+  it("accepts a valid X-Hub-Signature-256", () => {
+    expect(
+      verifyMetaSignature({ secret, payload, signatureHeader: header })
+    ).toBe(true);
+  });
+
+  it("rejects tampered payloads and wrong secrets", () => {
+    expect(
+      verifyMetaSignature({ secret, payload: "{}", signatureHeader: header })
+    ).toBe(false);
+    expect(
+      verifyMetaSignature({ secret: "other", payload, signatureHeader: header })
     ).toBe(false);
   });
 });
