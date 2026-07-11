@@ -203,6 +203,18 @@ todos:
   - id: inv-067
     content: "INV-067: Continue-with-Google button on AuthForm (login + signup)"
     status: pending
+  - id: inv-068
+    content: "INV-068: WhatsApp Cloud API service (Graph send, fake provider, errors)"
+    status: pending
+  - id: inv-069
+    content: "INV-069: WhatsApp Embedded Signup channel linking (WABA + token storage)"
+    status: pending
+  - id: inv-070
+    content: "INV-070: Invite message template definition + registration runbook"
+    status: pending
+  - id: inv-071
+    content: "INV-071: Automated WhatsApp send path + status webhooks (FSM wiring)"
+    status: pending
 isProject: false
 ---
 
@@ -229,6 +241,7 @@ isProject: false
 | 11 — Public Pages & RSVP | [invitee/epic-11-public-rsvp.md](invitee/epic-11-public-rsvp.md) | INV-046–048 |
 | 12 — Command Center | [invitee/epic-12-command-center.md](invitee/epic-12-command-center.md) | INV-049–050 |
 | 13 — Review Revisions | [invitee/epic-13-review-revisions.md](invitee/epic-13-review-revisions.md) | INV-051–063 |
+| 15 — WhatsApp Cloud API (W11) | [invitee/epic-15-whatsapp-cloud-api.md](invitee/epic-15-whatsapp-cloud-api.md) | INV-068–071 |
 
 **Rules for agents (summary — full protocol in the overview):**
 

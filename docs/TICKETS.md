@@ -73,7 +73,13 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-063 | Onboarding edge cases | W9 | 025, 026 | completed |
 | INV-066 | Google OAuth backend (Better Auth social provider) | W10 | 011 | pending |
 | INV-067 | Continue-with-Google button on AuthForm | W10 | 066 | pending |
+| INV-068 | WhatsApp Cloud API service (Graph send, fake provider) | W11 | 039 | pending |
+| INV-069 | WhatsApp Embedded Signup linking (WABA, encrypted token) | W11 | 068 | pending |
+| INV-070 | Invite message template + registration runbook | W11 | 068 | pending |
+| INV-071 | Automated WA send path + status webhooks | W11 | 069, 070 | pending |
 
 **W10 (post-MVP de-deferred):** Google OAuth — the login design already shows "Continue with Google"; detail in `.cursor/plans/invitee/epic-03-landing-auth-ui.md`. Note: full Google consent flow can't run in CI — e2e covers button + redirect initiation; the round-trip is a documented manual check.
+
+**W11 — Automated WhatsApp (Cloud API):** replaces the manual wa.me handoff with backend sends via Meta's official WhatsApp Business Cloud API (decision 2026-07-11: unofficial device-linking rejected — ToS/ban risk). Caveat surfaced in UX: the sender number becomes a Business Platform number. Detail: `.cursor/plans/invitee/epic-15-whatsapp-cloud-api.md`.
 
 **Cancelled reasons:** INV-009 no empty scaffolds (folders created with first file) · INV-010 service types live in service files · INV-038 MVP uses `sms:`/`wa.me` deep links, Twilio post-MVP.

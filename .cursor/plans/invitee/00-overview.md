@@ -23,6 +23,7 @@ Transform the static Invitee marketing site into a full-stack wedding management
 | 11 — Public Pages & RSVP | [epic-11-public-rsvp.md](epic-11-public-rsvp.md) | INV-046–048 | W8 |
 | 12 — Command Center | [epic-12-command-center.md](epic-12-command-center.md) | INV-049–050 | W9 |
 | 13 — Review Revisions (UX/arch) | [epic-13-review-revisions.md](epic-13-review-revisions.md) | INV-051–063 | W3–W9 |
+| 15 — WhatsApp Cloud API | [epic-15-whatsapp-cloud-api.md](epic-15-whatsapp-cloud-api.md) | INV-068–071 | W11 |
 
 ## Current State
 
