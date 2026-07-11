@@ -71,5 +71,9 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-050 | Dashboard command center | W9 | 049, 045, 048, 017 | completed |
 | INV-059 | First-run wayfinding | W9 | 017, 042 | completed |
 | INV-063 | Onboarding edge cases | W9 | 025, 026 | completed |
+| INV-066 | Google OAuth backend (Better Auth social provider) | W10 | 011 | pending |
+| INV-067 | Continue-with-Google button on AuthForm | W10 | 066 | pending |
+
+**W10 (post-MVP de-deferred):** Google OAuth — the login design already shows "Continue with Google"; detail in `.cursor/plans/invitee/epic-03-landing-auth-ui.md`. Note: full Google consent flow can't run in CI — e2e covers button + redirect initiation; the round-trip is a documented manual check.
 
 **Cancelled reasons:** INV-009 no empty scaffolds (folders created with first file) · INV-010 service types live in service files · INV-038 MVP uses `sms:`/`wa.me` deep links, Twilio post-MVP.

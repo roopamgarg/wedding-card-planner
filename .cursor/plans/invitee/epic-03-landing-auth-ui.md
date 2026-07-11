@@ -64,3 +64,41 @@ One `AuthForm` component with `mode: login | signup` (ponytail — half the UI c
 - Redirects to `/onboarding` on success
 
 **Tests:** unit — signup Zod schema accept/reject; e2e — signup happy path lands on onboarding (journey spec).
+
+---
+
+## INV-066: Google OAuth backend — *W10 (post-MVP de-deferred)*
+**Blocked by:** INV-011 (completed)
+**Files:** `lib/services/auth.service.ts`, `.env.example`, `README.md`
+
+Enable Better Auth's Google social provider. The existing `Account` table (Better Auth core, INV-006) already stores OAuth accounts — no migration needed. The catch-all `/api/auth/[...all]` route already serves the OAuth callback.
+
+- Configure `socialProviders.google` with `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (read only inside the service, per service-layer rules); provider registered conditionally so local dev without credentials keeps working
+- Add a client-safe helper (e.g. `lib/services/auth.client.ts`) exporting `signInWithGoogle(callbackURL)` via Better Auth's client — keeps the better-auth import quarantined in `lib/services/`
+- Document env vars in `.env.example` + README (Google Cloud Console setup: authorized origin + `/api/auth/callback/google` redirect URI)
+
+**Acceptance criteria:**
+- With env vars set, `GET /api/auth/sign-in/social` for google issues a redirect to `accounts.google.com`
+- Without env vars, email/password auth is unaffected and the app boots cleanly
+- New users created via Google land with a valid session and redirect like email signups (onboarding / redirect target)
+- No better-auth import outside `lib/services/`
+
+**Tests:** unit — service exposes google config when env present, absent otherwise; client helper delegates with the right callbackURL. e2e — see INV-067 (full Google round-trip is manual: real credentials can't run in CI; document the manual check in the ticket).
+
+---
+
+## INV-067: "Continue with Google" button on AuthForm — *W10*
+**Blocked by:** INV-066
+**Files:** `components/views/auth/AuthForm.tsx`
+**Design reference:** `invitee_login_editorial_split_variant/` — the design already shows "Continue with Google" above the email form
+
+- Button on both login and signup modes, styled per the design (outlined, google mark, above the email fields with an "or" divider)
+- Click calls `signInWithGoogle` with the safe redirect target (same open-redirect guard as email: default `/onboarding`)
+- Hidden (or disabled with tooltip) when the server reports Google is not configured — pages pass a `googleEnabled` flag from the service
+
+**Acceptance criteria:**
+- Button renders on `/login` and `/signup` when Google is configured; absent when not
+- Clicking initiates the OAuth redirect (e2e asserts navigation toward `/api/auth/…` → `accounts.google.com` without completing it)
+- Keyboard/a11y: real button, focus ring, axe scan stays clean
+
+**Tests:** component — renders per `googleEnabled`, click fires the client helper with the callback URL; e2e — button visibility + redirect initiation with dummy env credentials (full consent flow manual).

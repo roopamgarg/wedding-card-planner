@@ -197,6 +197,12 @@ todos:
   - id: inv-065
     content: "INV-065: Test infrastructure — Vitest unit + Playwright e2e + per-ticket test gate"
     status: completed
+  - id: inv-066
+    content: "INV-066: Google OAuth backend — Better Auth social provider + env plumbing"
+    status: pending
+  - id: inv-067
+    content: "INV-067: Continue-with-Google button on AuthForm (login + signup)"
+    status: pending
 isProject: false
 ---
 
