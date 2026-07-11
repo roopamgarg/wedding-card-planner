@@ -102,3 +102,25 @@ Enable Better Auth's Google social provider. The existing `Account` table (Bette
 - Keyboard/a11y: real button, focus ring, axe scan stays clean
 
 **Tests:** component — renders per `googleEnabled`, click fires the client helper with the callback URL; e2e — button visibility + redirect initiation with dummy env credentials (full consent flow manual).
+
+---
+
+## INV-072: "My Weddings" home — post-login wedding cards + routing — *W10*
+**Blocked by:** INV-021, INV-023 (both completed)
+**Files:** `app/(app)/weddings/page.tsx`, `components/views/weddings/WeddingCards.tsx`, `lib/actions/auth.ts` (default redirect), `middleware.ts` (matcher), `components/app/Sidebar.tsx` (wordmark link)
+**Design reference:** No dedicated design — follow `heritage_modernity/DESIGN.md` card language; reuse the `InvitePreviewCard` aesthetic (couple names in Playfair on cream, date beneath) at card scale.
+
+Closes the original INV-021 acceptance gap ("redirects to /onboarding **or last wedding dashboard**"): today every login lands on `/onboarding` even for users with existing weddings.
+
+- New `/weddings` page: grid of the user's weddings via `WeddingController.listForUser` (already returns owner + member weddings) — each card shows couple names, date (or "Date TBD"), and slug; clicking navigates to `/w/{slug}/dashboard`
+- A trailing "＋ Plan another wedding" card links to `/onboarding`
+- **Routing:** post-auth default target becomes `/weddings` (open-redirect guard unchanged); `/weddings` itself redirects to `/onboarding` when the user has zero weddings, so first-time flow is identical
+- Middleware matcher gains `/weddings`; sidebar "Invitee" wordmark links to `/weddings` instead of `/` for a way back to the picker
+- Role visible when relevant: co-planner weddings badged (OWNER weddings unbadged — the common case stays clean)
+
+**Acceptance criteria:**
+- Login with ≥1 wedding lands on `/weddings`; zero weddings still lands on `/onboarding`
+- Clicking a card opens that wedding's dashboard; member (co-planner) weddings appear too
+- `/weddings` is auth-protected; page stays a thin RSC (< ~30 lines)
+
+**Tests:** unit — redirect-target logic (0 vs ≥1 weddings); component — cards render couple/date, plan-another card present, co-planner badge; e2e — signup → onboarding (unchanged zero-wedding path), then sign out/in → lands on `/weddings` → card click → dashboard; second wedding appears as a second card.

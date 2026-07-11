@@ -77,6 +77,7 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-069 | WhatsApp Embedded Signup linking (WABA, encrypted token) | W11 | 068 | pending |
 | INV-070 | Invite message template + registration runbook | W11 | 068 | pending |
 | INV-071 | Automated WA send path + status webhooks | W11 | 069, 070 | pending |
+| INV-072 | My Weddings home (post-login cards + routing) | W10 | 021, 023 | pending |
 
 **W10 (post-MVP de-deferred):** Google OAuth — the login design already shows "Continue with Google"; detail in `.cursor/plans/invitee/epic-03-landing-auth-ui.md`. Note: full Google consent flow can't run in CI — e2e covers button + redirect initiation; the round-trip is a documented manual check.
 

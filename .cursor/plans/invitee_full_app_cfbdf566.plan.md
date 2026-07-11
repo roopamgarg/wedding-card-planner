@@ -215,6 +215,9 @@ todos:
   - id: inv-071
     content: "INV-071: Automated WhatsApp send path + status webhooks (FSM wiring)"
     status: pending
+  - id: inv-072
+    content: "INV-072: My Weddings home — post-login wedding cards + routing"
+    status: pending
 isProject: false
 ---
 
