@@ -8,6 +8,7 @@ export type WeddingDTO = {
   partner2: string;
   date: Date | null;
   themeId: string | null;
+  ownerId: string;
 };
 
 const weddingSelect = {
@@ -17,6 +18,7 @@ const weddingSelect = {
   partner2: true,
   date: true,
   themeId: true,
+  ownerId: true,
 } as const;
 
 function slugify(partner1: string, partner2: string): string {

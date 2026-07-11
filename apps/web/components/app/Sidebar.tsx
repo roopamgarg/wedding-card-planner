@@ -37,7 +37,7 @@ export default function Sidebar({ slug }: { slug: string }) {
       style={{ background: "#fbf9f5", borderRight: "1px solid #efe3df" }}
     >
       <div className="px-5 py-5">
-        <Link href="/" className="font-serif text-2xl font-bold text-primary">
+        <Link href="/weddings" className="font-serif text-2xl font-bold text-primary">
           Invitee
         </Link>
       </div>

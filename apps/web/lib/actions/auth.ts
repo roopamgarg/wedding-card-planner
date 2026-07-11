@@ -8,7 +8,7 @@ export type AuthFormState = { error: string | null };
 
 function safeRedirectTarget(raw: FormDataEntryValue | null): string {
   const target = typeof raw === "string" ? raw : "";
-  return target.startsWith("/") && !target.startsWith("//") ? target : "/onboarding";
+  return target.startsWith("/") && !target.startsWith("//") ? target : "/weddings";
 }
 
 export async function signInAction(
