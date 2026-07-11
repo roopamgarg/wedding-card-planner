@@ -1,13 +1,14 @@
-// Placeholder — command center lands in INV-050.
+import { requireSession } from "@/lib/auth/require-session";
+import { DashboardController } from "@/lib/controllers/dashboard.controller";
+import DashboardView from "@/components/views/dashboard/DashboardView";
+
 export default async function DashboardPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="font-serif text-3xl text-primary">Dashboard — {slug}</h1>
-    </main>
-  );
+  const session = await requireSession();
+  const overview = await DashboardController.overview(session.userId, slug);
+  return <DashboardView slug={slug} overview={overview} />;
 }

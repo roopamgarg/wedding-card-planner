@@ -64,9 +64,16 @@ describe("WeddingController.create", () => {
     expect(repo.create).not.toHaveBeenCalled();
   });
 
-  it("rejects an empty events list", async () => {
+  it("accepts an empty events list (deferred events, INV-063)", async () => {
+    await WeddingController.create("user-1", { ...validInput, events: [] });
+    expect(repo.create).toHaveBeenCalledWith(
+      expect.objectContaining({ eventNames: [] })
+    );
+  });
+
+  it("still rejects structurally bad input", async () => {
     await expect(
-      WeddingController.create("user-1", { ...validInput, events: [] })
+      WeddingController.create("user-1", { partner1: "P" })
     ).rejects.toThrow(DomainError);
   });
 });

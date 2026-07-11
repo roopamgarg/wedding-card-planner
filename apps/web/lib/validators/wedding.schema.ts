@@ -13,9 +13,8 @@ export const createWeddingSchema = z.object({
   partner1: z.string().trim().min(1, "Partner name is required"),
   partner2: z.string().trim().min(1, "Partner name is required"),
   date: z.coerce.date().optional(),
-  events: z
-    .array(z.string().trim().min(1))
-    .min(1, "Keep at least one celebration"),
+  // INV-063: the events step is skippable — celebrations can be added later.
+  events: z.array(z.string().trim().min(1)).default([]),
   themeId: z.string().optional(),
 });
 

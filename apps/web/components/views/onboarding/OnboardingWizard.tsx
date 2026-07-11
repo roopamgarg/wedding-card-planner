@@ -97,10 +97,25 @@ export default function OnboardingWizard() {
                 />
               </label>
             ))}
+            <p className="text-sm text-charcoal-muted">
+              Not sure yet?{" "}
+              <button
+                type="button"
+                className="text-primary underline-offset-2 hover:underline"
+                onClick={() => {
+                  setEvents([]);
+                  setStep(2);
+                }}
+              >
+                Skip for now
+              </button>{" "}
+              — you can add celebrations any time.
+            </p>
           </div>
         )}
 
         {step === 2 && (
+          <div>
           <div className="flex flex-col gap-3" role="radiogroup" aria-label="Theme">
             {THEMES.map((theme) => (
               <button
@@ -123,6 +138,14 @@ export default function OnboardingWizard() {
                 <span className="font-medium">{theme.name}</span>
               </button>
             ))}
+          </div>
+          {/* INV-063: schema-ready stub — WeddingMember supports co-planners. */}
+          <p className="text-sm text-charcoal-muted mt-4">
+            Planning together?{" "}
+            <span className="text-charcoal/50" title="Coming soon">
+              Invite a co-planner (coming soon)
+            </span>
+          </p>
           </div>
         )}
 
