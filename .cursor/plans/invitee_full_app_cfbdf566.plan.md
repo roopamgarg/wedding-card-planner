@@ -148,10 +148,10 @@ todos:
     status: completed
   - id: inv-049
     content: "INV-049: Todo repository, controller, and dashboard CRUD widgets"
-    status: pending
+    status: completed
   - id: inv-050
     content: "INV-050: Dashboard command center (countdown, stats, activity feed)"
-    status: pending
+    status: completed
   - id: inv-051
     content: "INV-051: DeliveryJob FSM + Resend webhook + WA/SMS user-confirmed-sent states"
     status: completed
@@ -178,7 +178,7 @@ todos:
     status: completed
   - id: inv-059
     content: "INV-059: First-run wayfinding (progressive nav until first send)"
-    status: pending
+    status: completed
   - id: inv-060
     content: "INV-060: Paste-from-clipboard guest entry (CSV import substitute)"
     status: completed
@@ -190,7 +190,7 @@ todos:
     status: completed
   - id: inv-063
     content: "INV-063: Onboarding edge cases (validation, duplicate name, defer events, co-planner CTA)"
-    status: pending
+    status: completed
   - id: inv-064
     content: "INV-064: Migrate Vite SPA to Next.js 15 apps/web monorepo layout"
     status: completed

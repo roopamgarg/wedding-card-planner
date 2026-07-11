@@ -67,9 +67,9 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-058 | A11y baseline | W8 | 016 | completed |
 | INV-061 | Post-send recovery | W8 | 044, 051 | completed |
 | INV-062 | Usability validation (P0 blocks W9) | W8 | 056, 053 | completed |
-| INV-049 | Todo backend + widgets | W9 | 024, 014 | pending |
-| INV-050 | Dashboard command center | W9 | 049, 045, 048, 017 | pending |
-| INV-059 | First-run wayfinding | W9 | 017, 042 | pending |
-| INV-063 | Onboarding edge cases | W9 | 025, 026 | pending |
+| INV-049 | Todo backend + widgets | W9 | 024, 014 | completed |
+| INV-050 | Dashboard command center | W9 | 049, 045, 048, 017 | completed |
+| INV-059 | First-run wayfinding | W9 | 017, 042 | completed |
+| INV-063 | Onboarding edge cases | W9 | 025, 026 | completed |
 
 **Cancelled reasons:** INV-009 no empty scaffolds (folders created with first file) · INV-010 service types live in service files · INV-038 MVP uses `sms:`/`wa.me` deep links, Twilio post-MVP.
