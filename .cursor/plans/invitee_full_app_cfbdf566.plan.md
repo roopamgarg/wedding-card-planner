@@ -139,13 +139,13 @@ todos:
     status: completed
   - id: inv-046
     content: "INV-046: Public invite page /i/[token] with open tracking"
-    status: pending
+    status: completed
   - id: inv-047
     content: "INV-047: Public RSVP page /rsvp/[token]"
-    status: pending
+    status: completed
   - id: inv-048
     content: "INV-048: RSVP repository, controller, and admin RSVP dashboard"
-    status: pending
+    status: completed
   - id: inv-049
     content: "INV-049: Todo repository, controller, and dashboard CRUD widgets"
     status: pending
@@ -175,7 +175,7 @@ todos:
     status: completed
   - id: inv-058
     content: "INV-058: A11y baseline (contrast, focus, OTP labels, matrix keyboard nav)"
-    status: pending
+    status: completed
   - id: inv-059
     content: "INV-059: First-run wayfinding (progressive nav until first send)"
     status: pending
@@ -184,10 +184,10 @@ todos:
     status: completed
   - id: inv-061
     content: "INV-061: Post-send recovery (resend one, edit message, cancel pending delivery)"
-    status: pending
+    status: completed
   - id: inv-062
     content: "INV-062: Usability validation plan (3 couples + 3 guests; P0 blocks W9)"
-    status: pending
+    status: completed
   - id: inv-063
     content: "INV-063: Onboarding edge cases (validation, duplicate name, defer events, co-planner CTA)"
     status: pending

@@ -61,12 +61,12 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-044 | SendInviteModal + channel picker | W7 | 042, 043 | completed |
 | INV-051 | Delivery FSM + Resend webhook | W7 | 043 | completed |
 | INV-045 | Delivery status board | W7 | 043, 044, 051 | completed |
-| INV-046 | Public invite page /i/[token] | W8 | 035, 043, 056 | pending |
-| INV-047 | Public RSVP page /rsvp/[token] | W8 | 046, 056 | pending |
-| INV-048 | RSVP admin dashboard | W8 | 047 | pending |
-| INV-058 | A11y baseline | W8 | 016 | pending |
-| INV-061 | Post-send recovery | W8 | 044, 051 | pending |
-| INV-062 | Usability validation (P0 blocks W9) | W8 | 056, 053 | pending |
+| INV-046 | Public invite page /i/[token] | W8 | 035, 043, 056 | completed |
+| INV-047 | Public RSVP page /rsvp/[token] | W8 | 046, 056 | completed |
+| INV-048 | RSVP admin dashboard | W8 | 047 | completed |
+| INV-058 | A11y baseline | W8 | 016 | completed |
+| INV-061 | Post-send recovery | W8 | 044, 051 | completed |
+| INV-062 | Usability validation (P0 blocks W9) | W8 | 056, 053 | completed |
 | INV-049 | Todo backend + widgets | W9 | 024, 014 | pending |
 | INV-050 | Dashboard command center | W9 | 049, 045, 048, 017 | pending |
 | INV-059 | First-run wayfinding | W9 | 017, 042 | pending |
