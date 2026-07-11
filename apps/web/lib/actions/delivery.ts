@@ -19,3 +19,25 @@ export async function markDeliverySent(slug: string, deliveryId: string) {
   await DeliveryController.markUserConfirmedSent(session.userId, slug, deliveryId);
   revalidatePath(`/w/${slug}/share`);
 }
+
+export async function cancelDelivery(slug: string, deliveryId: string) {
+  const session = await requireSession();
+  await DeliveryController.cancelPending(session.userId, slug, deliveryId);
+  revalidatePath(`/w/${slug}/share`);
+}
+
+export async function resendDelivery(
+  slug: string,
+  deliveryId: string,
+  message: string
+): Promise<SendResult> {
+  const session = await requireSession();
+  const result = await DeliveryController.resendOne(
+    session.userId,
+    slug,
+    deliveryId,
+    message
+  );
+  revalidatePath(`/w/${slug}/share`);
+  return result;
+}

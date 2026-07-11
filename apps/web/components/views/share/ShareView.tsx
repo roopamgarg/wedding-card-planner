@@ -60,7 +60,7 @@ export default function ShareView({
         invitations={invitations}
       />
 
-      <DeliveryBoard deliveries={deliveries} />
+      <DeliveryBoard slug={slug} deliveries={deliveries} />
     </div>
   );
 }

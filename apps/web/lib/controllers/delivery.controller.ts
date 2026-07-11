@@ -19,7 +19,9 @@ const TRANSITIONS: Record<DeliveryStatus, DeliveryStatus[]> = {
   sent: ["delivered", "opened", "failed"],
   delivered: ["opened"],
   opened: [],
-  link_ready: ["user_confirmed_sent", "failed"],
+  // link_ready → opened: the guest opening the link proves it was sent,
+  // even if the couple forgot to tap "I sent it".
+  link_ready: ["user_confirmed_sent", "opened", "failed"],
   user_confirmed_sent: ["opened"],
   failed: [],
 };
@@ -144,6 +146,47 @@ export const DeliveryController = {
     });
 
     return { sent, skipped, links };
+  },
+
+  /** INV-061: cancel a delivery that hasn't gone out yet. */
+  async cancelPending(userId: string, slug: string, deliveryId: string): Promise<void> {
+    const { weddingId } = await requireWeddingAccess(slug, userId);
+    const delivery = await DeliveryRepository.findForWedding(weddingId, deliveryId);
+    if (!delivery) throw new DomainError("NOT_FOUND", "Delivery not found.");
+    if (delivery.status !== "queued" && delivery.status !== "link_ready") {
+      throw new DomainError(
+        "VALIDATION",
+        "Only pending deliveries can be cancelled."
+      );
+    }
+    await DeliveryRepository.setStatus(deliveryId, "failed");
+  },
+
+  /**
+   * INV-061: resend to one guest with an optionally edited message.
+   * Issues a fresh token (the old link keeps working only if it was
+   * already out); a still-pending original is cancelled first.
+   */
+  async resendOne(
+    userId: string,
+    slug: string,
+    deliveryId: string,
+    message: string
+  ): Promise<SendResult> {
+    const { weddingId } = await requireWeddingAccess(slug, userId);
+    const original = await DeliveryRepository.findForWedding(weddingId, deliveryId);
+    if (!original) throw new DomainError("NOT_FOUND", "Delivery not found.");
+
+    if (original.status === "queued" || original.status === "link_ready") {
+      await DeliveryRepository.setStatus(deliveryId, "failed");
+    }
+
+    return this.sendInvites(userId, slug, {
+      invitationId: original.invitationId,
+      guestIds: [original.guestId],
+      channelId: original.senderChannelId,
+      message,
+    });
   },
 
   /** INV-054: user confirms they completed the wa.me / sms: handoff. */

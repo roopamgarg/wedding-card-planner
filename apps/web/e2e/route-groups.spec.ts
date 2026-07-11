@@ -24,10 +24,12 @@ test.describe("route groups", () => {
     await page.goto("/signup");
     await expect(page.getByRole("heading", { name: /Welcome to Invitee/ })).toBeVisible();
 
-    await page.goto("/i/some-token");
-    await expect(page.getByRole("heading", { name: /You’re invited/ })).toBeVisible();
+    // Public token routes are live now — unknown tokens 404 (covered in
+    // depth by public.spec.ts).
+    const invite = await page.goto("/i/some-token");
+    expect(invite?.status()).toBe(404);
 
-    await page.goto("/rsvp/some-token");
-    await expect(page.getByRole("heading", { name: /^RSVP$/ })).toBeVisible();
+    const rsvp = await page.goto("/rsvp/some-token");
+    expect(rsvp?.status()).toBe(404);
   });
 });

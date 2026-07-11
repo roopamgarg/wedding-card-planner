@@ -77,7 +77,46 @@ export const DeliveryRepository = {
   async findForWedding(weddingId: string, deliveryId: string) {
     return prisma.delivery.findFirst({
       where: { id: deliveryId, weddingId },
-      select: { id: true, status: true, channel: true },
+      select: {
+        id: true,
+        status: true,
+        channel: true,
+        guestId: true,
+        invitationId: true,
+        senderChannelId: true,
+      },
+    });
+  },
+
+  /** Public token lookup with everything the guest-facing pages need. */
+  async findByTokenWithContext(token: string) {
+    return prisma.delivery.findUnique({
+      where: { token },
+      select: {
+        id: true,
+        status: true,
+        weddingId: true,
+        guest: {
+          select: {
+            id: true,
+            name: true,
+            eventAccess: {
+              select: {
+                event: { select: { id: true, name: true, date: true, active: true } },
+              },
+            },
+            rsvps: {
+              select: { eventId: true, status: true, headcount: true, dietary: true },
+            },
+          },
+        },
+        invitation: {
+          select: {
+            contentJson: true,
+            template: { select: { configJson: true } },
+          },
+        },
+      },
     });
   },
 

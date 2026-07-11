@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Select, Table, Tag } from "antd";
 import type { DeliveryDTO } from "@/lib/models/repositories/delivery.repository";
 import AsyncBoundary from "@/components/views/shared/AsyncBoundary";
+import RecoveryActions from "./RecoveryActions";
 
 const STATUS_COLOR: Record<string, string> = {
   queued: "default",
@@ -25,7 +26,13 @@ const STATUS_LABEL: Record<string, string> = {
   failed: "Failed",
 };
 
-export default function DeliveryBoard({ deliveries }: { deliveries: DeliveryDTO[] }) {
+export default function DeliveryBoard({
+  slug,
+  deliveries,
+}: {
+  slug: string;
+  deliveries: DeliveryDTO[];
+}) {
   const [channelFilter, setChannelFilter] = useState<string | undefined>();
   const [statusFilter, setStatusFilter] = useState<string | undefined>();
 
@@ -100,6 +107,13 @@ export default function DeliveryBoard({ deliveries }: { deliveries: DeliveryDTO[
                 const when = d.openedAt ?? d.deliveredAt ?? d.sentAt;
                 return when ? new Date(when).toLocaleString() : "—";
               },
+            },
+            {
+              title: "",
+              key: "recovery",
+              render: (_, d: DeliveryDTO) => (
+                <RecoveryActions slug={slug} delivery={d} />
+              ),
             },
           ]}
         />
