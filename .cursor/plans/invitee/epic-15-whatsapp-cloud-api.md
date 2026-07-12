@@ -93,3 +93,28 @@ Business-initiated invites must be pre-approved templates.
 - Existing SMS + deep-link WhatsApp flows unchanged (regression-guarded by current e2e)
 
 **Tests:** unit — send path status writes, webhook signature (valid/tampered), status mapping incl. out-of-order events; e2e — fake-provider send with simulated signed webhook POSTs flipping the board; golden-path spec stays green.
+
+---
+
+## INV-073: Replace dev-fake WhatsApp Business connect with real Embedded Signup — *W12*
+**Blocked by:** INV-069 (completed)
+**Files:** `components/views/channels/ChannelCard.tsx`, `components/views/channels/EmbeddedSignupButton.tsx` (new), `lib/services/auth.client.ts`-style client helper or inline SDK loader, `.env.example`, `docs/whatsapp-setup.md`
+
+**The mock being removed:** the ChannelCard "Connect WhatsApp Business" button currently exchanges a hardcoded `dev-${Date.now()}` stub code. It only works because dev runs `WHATSAPP_PROVIDER=fake` — in production the stub would be sent to the real Graph token-exchange and fail. The server-side exchange path (`ChannelController.connectWhatsAppBusiness` → `whatsappService.exchangeSignupCode`) is already real; what's missing is the genuine client-side popup that produces a real code.
+
+- Load the Facebook JS SDK (lazily, only on the channels settings page) and launch **Embedded Signup** via `FB.login` with the signup configuration: needs `NEXT_PUBLIC_META_APP_ID` and `NEXT_PUBLIC_WA_SIGNUP_CONFIG_ID` (public by nature — popup config, not secrets)
+- On popup success, pass the returned `code` to the existing `connectWhatsAppBusiness` action (no server changes expected)
+- Gating matrix:
+  - `WHATSAPP_PROVIDER=fake` → keep the current one-click dev connect (labeled "Connect (dev)"), so local dev and every existing e2e stay drivable
+  - real provider + env configured → real popup
+  - real provider + env missing → button disabled with a tooltip pointing at `docs/whatsapp-setup.md` (never the stub)
+- Handle popup outcomes: user closed (no-op), Meta error (inline error on the card), success toast unchanged
+- Update the runbook's Embedded Signup section with the config-id creation step and the two `NEXT_PUBLIC_*` vars
+
+**Acceptance criteria:**
+- No code path can send a `dev-*` stub code to the real Graph API
+- Production build with Meta env launches the real popup; without it the button is disabled with guidance
+- Dev/e2e behavior unchanged under `WHATSAPP_PROVIDER=fake`
+- FB SDK is not loaded on any page other than channel settings
+
+**Tests:** component — gating matrix (fake → dev button, configured → popup launcher invoked (SDK mocked), unconfigured → disabled + tooltip), popup-closed and Meta-error paths; e2e — existing fake-provider journey unchanged; real popup remains on the manual checklist (requires a verified Meta app).

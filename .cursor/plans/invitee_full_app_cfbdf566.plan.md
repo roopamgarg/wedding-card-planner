@@ -218,6 +218,9 @@ todos:
   - id: inv-072
     content: "INV-072: My Weddings home — post-login wedding cards + routing"
     status: completed
+  - id: inv-073
+    content: "INV-073: Replace dev-fake WhatsApp Business connect with real Embedded Signup popup"
+    status: pending
 isProject: false
 ---
 
