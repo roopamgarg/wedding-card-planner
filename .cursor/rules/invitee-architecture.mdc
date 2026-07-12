@@ -1,0 +1,55 @@
+---
+description: Invitee MVC architecture — dependency flow, folder map, forbidden imports.
+alwaysApply: true
+---
+
+# Invitee Architecture
+
+Before writing code, climb [ponytail.mdc](ponytail.mdc): reuse `designs/` + existing code before adding new files.
+
+## Dependency direction (never reverse)
+
+```
+View → Server Action → Controller → Repository / Service → Prisma / SDK
+```
+
+| Layer | Location | Responsibility |
+|-------|----------|----------------|
+| View | `app/`, `components/views/` | UI only — no Prisma, no business logic |
+| Actions | `lib/actions/` | Auth + delegate to controller |
+| Controllers | `lib/controllers/` | Business logic, validation, orchestration |
+| Models | `lib/models/repositories/` | Data access only |
+| Services | `lib/services/` | All 3rd-party SDK access |
+
+## Folder map
+
+```
+apps/web/
+  app/                    # Routes — thin entry points
+  components/views/       # Feature UI (antd)
+  components/app/         # Shell (Sidebar, Topbar)
+  components/providers/   # AntdProvider
+  lib/controllers/
+  lib/models/repositories/
+  lib/services/
+  lib/validators/
+  lib/actions/
+packages/db/              # Prisma schema + client
+```
+
+## Forbidden
+
+- `import` from `@wedding-card-planner/db` outside `lib/models/repositories/`
+- `import` resend / twilio / better-auth outside `lib/services/`
+- Business logic in `components/` or `page.tsx`
+- Prisma or SDK calls in server actions
+- React imports in controllers or repositories
+
+## Adding a feature
+
+1. Repository (if new aggregate)
+2. Controller method
+3. Server action (thin delegate)
+4. View component + page
+
+Mark intentional shortcuts with `// ponytail:` comments naming ceiling + upgrade path.

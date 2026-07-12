@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invitee - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fbcccc",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#785454",
+                        "on-surface-variant": "#584141",
+                        "surface-container-highest": "#e4e2de",
+                        "tertiary": "#735c00",
+                        "surface-dim": "#dbdad6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#800020",
+                        "on-secondary-fixed": "#2e1415",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e4e2de",
+                        "tertiary-container": "#cca730",
+                        "inverse-primary": "#ffb3b5",
+                        "secondary-fixed-dim": "#eabbbb",
+                        "inverse-on-surface": "#f2f0ed",
+                        "surface": "#fbf9f5",
+                        "surface-container": "#efeeea",
+                        "on-tertiary-container": "#4f3d00",
+                        "inverse-surface": "#30312e",
+                        "surface-bright": "#fbf9f5",
+                        "outline": "#8c7071",
+                        "on-primary-container": "#ff828a",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-background": "#1b1c1a",
+                        "secondary-fixed": "#ffdad9",
+                        "primary-fixed": "#ffdada",
+                        "tertiary-fixed": "#ffe088",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "secondary": "#795555",
+                        "primary": "#570013",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#40000b",
+                        "on-secondary-fixed-variant": "#5f3e3f",
+                        "primary-fixed-dim": "#ffb3b5",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-tint": "#af2b3e",
+                        "on-surface": "#1b1c1a",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#8e0f28",
+                        "background": "#fbf9f5",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#e0bfbf",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "surface-container-high": "#eae8e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "stack-xl": "64px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "64px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "caption": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col md:flex-row">
+<!-- Left Side: Editorial Image -->
+<div class="hidden md:block md:w-1/2 lg:w-[55%] relative border-r border-outline-variant">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-90" data-alt="A beautifully set wedding reception table in a bright, modern light-mode setting. Soft white lighting creates a calm, premium atmosphere. The table features minimalist white plates, delicate floral arrangements in warm neutral tones, and subtle deep red accents reflecting the brand's primary color. The overall mood is elegant, serene, and sophisticated." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPGbGLKKcI80D0aGwuAN3dpV5QGYcD4YXQnWy1COD2NHS680b22KjZQEBWis1wW5DlKIut6vxk7RH1qonTwo1VlbfDokjyPSvC_0KtxAB-3M7eIDmC2KN8TWIsdqNZp9UVIk4mT3wub4gKJqi0fZJElA6x8WzIEwRNdH4nTEc-RFGB9qjhYCQJYLd905bDQKJSziPtADMwxQ2r2wH6vDLFSclqdTDBLgnW--gfeRc2Dt5ldOsArFscAw')"></div>
+</div>
+<!-- Right Side: Auth Pane -->
+<div class="flex flex-1 flex-col items-center justify-center px-6 py-12 md:px-16 md:w-1/2 lg:w-[45%] bg-surface-container-lowest shadow-[0_0_40px_rgba(0,0,0,0.02)] z-10">
+<div class="w-full max-w-[440px] flex flex-col">
+<!-- Logo / Brand Header -->
+<div class="flex flex-col items-center mb-10">
+<span class="material-symbols-outlined text-primary text-[56px] mb-4" data-icon="favorite">favorite</span>
+<h1 class="font-headline-xl text-primary text-center">Invitee</h1>
+</div>
+<div class="flex w-full flex-col">
+<!-- Value Prop -->
+<div class="flex flex-col gap-3 mb-10 text-center">
+<p class="text-on-surface font-headline-lg-mobile md:font-headline-lg">Welcome to Invitee</p>
+<p class="text-on-surface-variant font-body-md px-4">Create, personalize and manage every wedding invitation from one place.</p>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-center w-full">
+<div class="flex flex-1 gap-4 flex-col items-stretch w-full">
+<button class="flex items-center justify-center overflow-hidden rounded-full h-12 px-5 bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors font-label-md w-full gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="login">login</span>
+<span class="truncate">Continue with Google</span>
+</button>
+<button class="flex items-center justify-center overflow-hidden rounded-full h-12 px-5 bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors font-label-md w-full gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="smartphone">smartphone</span>
+<span class="truncate">Continue with Phone</span>
+</button>
+</div>
+</div>
+<!-- Divider -->
+<div class="flex items-center gap-4 my-8">
+<div class="h-px bg-surface-variant flex-1"></div>
+<span class="text-on-surface-variant font-caption text-sm uppercase tracking-wider">or</span>
+<div class="h-px bg-surface-variant flex-1"></div>
+</div>
+<!-- Email Link -->
+<div class="flex justify-center">
+<button class="flex items-center justify-center overflow-hidden rounded-full h-10 px-4 flex-1 bg-transparent text-primary hover:bg-surface-container-low transition-colors font-label-md">
+<span class="truncate">Log in with email</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

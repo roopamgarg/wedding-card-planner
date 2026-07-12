@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Invitee - Personalize Message</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#735c00",
+                    "surface-bright": "#fbf9f5",
+                    "on-secondary-fixed": "#2e1415",
+                    "on-primary-fixed-variant": "#8e0f28",
+                    "primary-fixed": "#ffdada",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1a",
+                    "error-container": "#ffdad6",
+                    "surface": "#fbf9f5",
+                    "inverse-primary": "#ffb3b5",
+                    "surface-tint": "#af2b3e",
+                    "secondary-fixed": "#ffdad9",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e4e2de",
+                    "surface-container-high": "#eae8e4",
+                    "surface-container": "#efeeea",
+                    "secondary-fixed-dim": "#eabbbb",
+                    "inverse-surface": "#30312e",
+                    "on-secondary-container": "#785454",
+                    "outline-variant": "#e0bfbf",
+                    "on-primary": "#ffffff",
+                    "outline": "#8c7071",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#fbcccc",
+                    "on-surface-variant": "#584141",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "primary": "#570013",
+                    "surface-container-low": "#f5f3ef",
+                    "tertiary-container": "#cca730",
+                    "primary-fixed-dim": "#ffb3b5",
+                    "tertiary-fixed": "#ffe088",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-dim": "#dbdad6",
+                    "secondary": "#795555",
+                    "on-primary-fixed": "#40000b",
+                    "background": "#fbf9f5",
+                    "primary-container": "#800020",
+                    "on-surface": "#1b1c1a",
+                    "inverse-on-surface": "#f2f0ed",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#5f3e3f",
+                    "on-primary-container": "#ff828a",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e4e2de",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-tertiary-container": "#4f3d00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "stack-xl": "64px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .ambient-shadow {
+            box-shadow: 0 10px 20px -5px rgba(87, 0, 19, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<aside class="bg-background dark:bg-surface-container-low font-body-md text-body-md h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-dim flex flex-col py-stack-lg z-50">
+<div class="px-8 mb-8">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</h1>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Heritage &amp; Modernity</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-highest transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-highest transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">group</span>
+                Guests
+            </a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-highest transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Events
+            </a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary dark:border-primary-fixed-dim flex items-center gap-4 px-4 py-3 bg-surface-container-high rounded-lg transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+                Invitations
+            </a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-highest transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Responses
+            </a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 flex items-center gap-4 px-4 py-3 rounded-lg hover:bg-surface-container-highest transition-transform hover:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-8 mt-auto flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-headline-md text-headline-md">
+                I
+            </div>
+<span class="font-label-md text-label-md text-on-surface">Invitee</span>
+</div>
+</aside>
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-md font-headline-md text-headline-md fixed top-0 right-0 w-[calc(100%-16rem)] border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-margin-desktop ml-64 z-40">
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed-dim">
+<!-- Left empty for balance, search could go here based on JSON "search_bar": "on_right" but sticking to literal interpretation -->
+</div>
+<div class="flex items-center gap-8">
+<button class="text-on-surface-variant dark:text-outline-variant hover:opacity-80 transition-opacity flex items-center">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="text-primary dark:text-primary-fixed-dim font-label-md text-label-md uppercase tracking-wider">
+                24 Days to Go
+            </div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-outline-variant hover:opacity-80 transition-opacity relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="ml-64 pt-16 min-h-screen bg-background pb-32">
+<div class="max-w-[container-max] mx-auto px-margin-desktop py-stack-xl">
+<header class="mb-stack-lg max-w-[720px]">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Personalize Sharing Message</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Configure the message that accompanies your invitation link when shared via WhatsApp, SMS, or email.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<div class="lg:col-span-7 flex flex-col gap-stack-lg">
+<section>
+<div class="flex justify-between items-end mb-stack-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Default Message</h3>
+</div>
+<div class="bg-surface-container-lowest rounded-[24px] ambient-shadow p-8 border border-surface-container-highest transition-all hover:-translate-y-1 hover:shadow-lg duration-300">
+<div class="relative group">
+<textarea class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 focus:ring-0 outline-none font-body-lg text-body-lg text-on-surface resize-none min-h-[160px] pb-4 transition-colors" placeholder="Write your message here...">Dear {{guest_name}},
+
+We are thrilled to invite you to celebrate the beginning of our new chapter. Please join us for the wedding of {{couple_names}}.
+
+Tap the link below to view the details and RSVP.
+We look forward to celebrating with you!
+
+Warm regards,
+The Family</textarea>
+<div class="absolute bottom-4 right-0 text-outline-variant opacity-0 group-focus-within:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">edit</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-variant">
+<p class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-widest text-[10px]">Insert Variables</p>
+<div class="flex flex-wrap gap-3">
+<button class="bg-surface-container hover:bg-secondary-container text-on-surface hover:text-on-secondary-container font-label-md text-label-md rounded-full px-4 py-2 border border-outline-variant/30 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                                        {{guest_name}}
+                                    </button>
+<button class="bg-surface-container hover:bg-secondary-container text-on-surface hover:text-on-secondary-container font-label-md text-label-md rounded-full px-4 py-2 border border-outline-variant/30 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                                        {{couple_names}}
+                                    </button>
+<button class="bg-surface-container hover:bg-secondary-container text-on-surface hover:text-on-secondary-container font-label-md text-label-md rounded-full px-4 py-2 border border-outline-variant/30 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">event</span>
+                                        {{event_date}}
+                                    </button>
+</div>
+</div>
+</div>
+</section>
+<div class="flex items-center gap-4 py-stack-md opacity-60">
+<div class="h-px bg-tertiary flex-1"></div>
+<span class="material-symbols-outlined text-tertiary text-[20px]">local_florist</span>
+<div class="h-px bg-tertiary flex-1"></div>
+</div>
+<section>
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                                    Circle Variations
+                                    <span class="bg-primary/10 text-primary font-caption text-caption px-2 py-0.5 rounded-sm">Advanced</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Send a different message to specific groups of guests.</p>
+</div>
+<button class="text-tertiary hover:text-on-tertiary-container font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                Add Variation
+                            </button>
+</div>
+<div class="bg-surface-container-lowest rounded-[24px] ambient-shadow border border-tertiary/20 overflow-hidden">
+<div class="p-6 border-b border-surface-variant flex justify-between items-center bg-surface-bright cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Close Family</h4>
+<p class="font-caption text-caption text-on-surface-variant">42 Guests</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">expand_more</span>
+</div>
+<div class="p-6 bg-surface-container-lowest hidden">
+<!-- Expanded content would go here -->
+</div>
+</div>
+</section>
+</div>
+<aside class="lg:col-span-5 sticky top-32">
+<div class="bg-surface-container-lowest rounded-[24px] ambient-shadow p-8 border border-surface-container-highest">
+<div class="flex justify-between items-center mb-stack-md border-b border-surface-variant pb-4">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-widest text-[12px] text-outline">Live Preview</h3>
+<div class="relative inline-block text-left">
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md hover:bg-surface-container px-3 py-1.5 rounded-lg transition-colors">
+                                    Rahul Sharma
+                                    <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 min-h-[400px] flex flex-col justify-end gap-4 relative overflow-hidden">
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#8c7071 1px, transparent 1px); background-size: 16px 16px;"></div>
+<div class="bg-surface-container-highest rounded-2xl rounded-tl-sm p-4 max-w-[85%] self-start shadow-sm relative z-10">
+<p class="font-body-md text-body-md text-on-surface whitespace-pre-line leading-relaxed">Dear Rahul Sharma,
+
+We are thrilled to invite you to celebrate the beginning of our new chapter. Please join us for the wedding of Priya &amp; Rohan.
+
+Tap the link below to view the details and RSVP.
+We look forward to celebrating with you!
+
+Warm regards,
+The Family</p>
+</div>
+<div class="bg-surface-container-highest rounded-2xl p-0 max-w-[85%] self-start shadow-sm relative z-10 overflow-hidden border border-outline-variant/30 flex flex-col">
+<div class="bg-cover bg-center w-full h-32" data-alt="An elegant, modern Indian wedding invitation design card featuring minimalist gold foil geometric patterns on a deep burgundy background, soft studio lighting highlighting the premium textured cardstock, high-end editorial style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtRehtChavWSm8M-B7LLiXjZeT0mc-1PHXbINZqO5AcQrxEqBLvizl1DR7Pt6TzJjcS_H4T6Xc0RpmAU1WNsFfM_UpbWCGcQsA-NDlKxjwnDZvXhUGdOzn5no5OUhMeadNiayY7Svi5jtQY1S9BQ2RigAfcKQrHZudJ_soE23Q82QylvQAgPf8GxND5F_va6xzhg4k3DzuzoudiXqwSreIOgS5bu0wCQ95-l6tq4DuVwzsws8bxygHnA')"></div>
+<div class="p-3 bg-surface-container-lowest">
+<h4 class="font-label-md text-label-md text-on-surface truncate">Priya &amp; Rohan's Wedding</h4>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">invitee.com/priyarohan</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<div class="fixed bottom-0 right-0 w-[calc(100%-16rem)] bg-background/95 backdrop-blur-md border-t border-surface-variant p-4 px-margin-desktop flex justify-between items-center z-40">
+<button class="font-label-md text-label-md text-tertiary px-6 py-3 rounded-lg border border-tertiary hover:bg-tertiary/5 transition-colors">
+                Back to Design
+            </button>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md text-on-surface px-6 py-3 hover:bg-surface-container rounded-lg transition-colors">
+                    Save Draft
+                </button>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-8 py-3 rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                    Review Invitation
+                </button>
+</div>
+</div>
+</main>
+</body></html>

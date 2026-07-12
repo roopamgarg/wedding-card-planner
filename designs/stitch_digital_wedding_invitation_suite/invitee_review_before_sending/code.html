@@ -1,0 +1,366 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Review Before Sending - Invitee</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#735c00",
+                        "surface-bright": "#fbf9f5",
+                        "on-secondary-fixed": "#2e1415",
+                        "on-primary-fixed-variant": "#8e0f28",
+                        "primary-fixed": "#ffdada",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1b1c1a",
+                        "error-container": "#ffdad6",
+                        "surface": "#fbf9f5",
+                        "inverse-primary": "#ffb3b5",
+                        "surface-tint": "#af2b3e",
+                        "secondary-fixed": "#ffdad9",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e4e2de",
+                        "surface-container-high": "#eae8e4",
+                        "surface-container": "#efeeea",
+                        "secondary-fixed-dim": "#eabbbb",
+                        "inverse-surface": "#30312e",
+                        "on-secondary-container": "#785454",
+                        "outline-variant": "#e0bfbf",
+                        "on-primary": "#ffffff",
+                        "outline": "#8c7071",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fbcccc",
+                        "on-surface-variant": "#584141",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "primary": "#570013",
+                        "surface-container-low": "#f5f3ef",
+                        "tertiary-container": "#cca730",
+                        "primary-fixed-dim": "#ffb3b5",
+                        "tertiary-fixed": "#ffe088",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-dim": "#dbdad6",
+                        "secondary": "#795555",
+                        "on-primary-fixed": "#40000b",
+                        "background": "#fbf9f5",
+                        "primary-container": "#800020",
+                        "on-surface": "#1b1c1a",
+                        "inverse-on-surface": "#f2f0ed",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#5f3e3f",
+                        "on-primary-container": "#ff828a",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2de",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-tertiary-container": "#4f3d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-xl": "64px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    },
+                    "boxShadow": {
+                        'ambient': '0 4px 20px rgba(87, 0, 19, 0.04)',
+                        'ambient-hover': '0 8px 30px rgba(87, 0, 19, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="bg-background dark:bg-surface-container-low font-body-md text-body-md h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-dim flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-lg flex flex-col items-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-stack-sm bg-surface-container border border-outline-variant flex items-center justify-center">
+<img alt="Wedding logo avatar" class="w-full h-full object-cover" data-alt="A minimalist and elegant wedding logo featuring intertwined initials in a high-end, editorial style. The logo is rendered in dark burgundy on a soft ivory background, exuding a modern yet heritage-rich aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChP0a70GbTJa2_6GjPZlf77y7Ay1Wn6kjDZLrWL-Bi70i7jhPYQFYQRPf_FoqXMnOMj6sSXXpATELPQ-30rQuLIvhyK_Ft7mEQ4G5bXDwW2eXgvgaJUeQObsFf0LPCfx5u3UpnxVx7oTkDjoJTa0wK--65Li3WSIXXOQej9E9bGlHHMFcOmjDt-Y6tNqyfz2YCezEn0rlvgSzjf2KFF5HynUsL_jcl1gc9vt_R9o8u3d-0CtrLsocjtg">
+</div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Invitee</h1>
+<p class="font-caption text-caption text-on-surface-variant">Heritage &amp; Modernity</p>
+</div>
+<ul class="flex flex-col w-full px-stack-sm gap-2 mt-stack-md flex-1">
+<li class="flex items-center px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer group">
+<span class="material-symbols-outlined mr-4 group-hover:scale-110 transition-transform">home</span>
+<span>Home</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer group">
+<span class="material-symbols-outlined mr-4 group-hover:scale-110 transition-transform">group</span>
+<span>Guests</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer group">
+<span class="material-symbols-outlined mr-4 group-hover:scale-110 transition-transform">calendar_today</span>
+<span>Events</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary dark:border-primary-fixed-dim bg-surface-container-high cursor-pointer">
+<span class="material-symbols-outlined mr-4 filled">mail</span>
+<span>Invitations</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer group">
+<span class="material-symbols-outlined mr-4 group-hover:scale-110 transition-transform">analytics</span>
+<span>Responses</span>
+</li>
+</ul>
+<div class="px-stack-sm w-full mt-auto">
+<div class="flex items-center px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer group">
+<span class="material-symbols-outlined mr-4 group-hover:scale-110 transition-transform">settings</span>
+<span>Settings</span>
+</div>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md fixed top-0 right-0 w-[calc(100%-16rem)] border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-margin-desktop ml-64 z-40">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Review &amp; Send</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-label-md text-label-md text-secondary hidden lg:block uppercase tracking-widest border border-outline-variant px-3 py-1 rounded-full">24 Days to Go</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional, high-quality headshot of a person looking forward with a subtle smile. The background is softly blurred in neutral tones. Lighting is bright, modern, and complimentary, fitting for a sophisticated user profile image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1_OWQe2xALQCVTmhocLASDyJkU9FYOE12GDYJI25PYn2VUvksrM5X587TcPPOzpEOgZ5lN6wJjOIxO1GRG8ktg8Z99NggjV2XpaWzzVDZPTOlr7Kal6E5di8W-0-BUHDIdV8C1IQZWY-JvaF_gvvSiyUjGePmKlKL0-GfSjw4oDXXBz1MA-Yd6XOfyMQwNTcWS_d41a_moaPHxMrlp04t5DNuxW6R-MEI0ZxxIvSLCoOxDjs6POgjog">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 mt-16 p-margin-desktop min-h-[calc(100vh-4rem)] max-w-container-max mx-auto">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left Column: Summary & Warnings -->
+<div class="xl:col-span-7 flex flex-col gap-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Almost ready.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Review your invitation details before sending them out to your guests.</p>
+</div>
+<!-- Bento Grid Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Audience Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-stack-md shadow-ambient hover:shadow-ambient-hover transition-shadow duration-300 relative overflow-hidden group border border-outline-variant/30">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed opacity-20 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Total Guests</p>
+<h3 class="font-headline-xl text-headline-xl text-primary">126</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+</div>
+<div class="space-y-2 relative z-10">
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> Close Friends</span>
+<span class="font-semibold text-on-background">42</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span> Family</span>
+<span class="font-semibold text-on-background">64</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-outline"></span> Office</span>
+<span class="font-semibold text-on-background">20</span>
+</div>
+</div>
+</div>
+<!-- Events Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-stack-md shadow-ambient hover:shadow-ambient-hover transition-shadow duration-300 border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Events Included</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">3 Events</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+</div>
+<ul class="space-y-3 font-body-md text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5" style="font-size: 18px;">celebration</span>
+<div>
+<p class="font-semibold text-on-background">Sangeet Night</p>
+<p class="text-caption">Oct 24 • Taj Land's End</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5" style="font-size: 18px;">favorite</span>
+<div>
+<p class="font-semibold text-on-background">Wedding Ceremony</p>
+<p class="text-caption">Oct 25 • Taj Land's End</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5" style="font-size: 18px;">wine_bar</span>
+<div>
+<p class="font-semibold text-on-background">Reception</p>
+<p class="text-caption">Oct 26 • Grand Hyatt</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Warnings Section -->
+<div class="bg-error-container/30 border border-error-container rounded-xl p-stack-md">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-error">warning</span>
+<h3 class="font-headline-md text-headline-md text-error" style="font-size: 20px;">Attention Required</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">no_sim</span>
+<span class="font-body-md text-on-background">5 guests are missing WhatsApp numbers.</span>
+</div>
+<button class="font-label-md text-label-md text-primary hover:underline">Review</button>
+</li>
+<li class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">group_remove</span>
+<span class="font-body-md text-on-background">2 potential duplicate contacts detected.</span>
+</div>
+<button class="font-label-md text-label-md text-primary hover:underline">Merge</button>
+</li>
+</ul>
+</div>
+<!-- Design Selection Summary -->
+<div class="bg-surface-container-lowest rounded-2xl p-stack-md shadow-ambient border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="w-20 h-28 rounded-lg overflow-hidden border border-outline-variant shadow-sm shrink-0">
+<img alt="Selected Design" class="w-full h-full object-cover" data-alt="A highly detailed close-up of a premium, physical wedding invitation card standing upright. It features a minimalist layout with elegant serif typography printed on heavy, textured ivory paper with subtle gold foil accents. The lighting is soft and directional, creating a sense of luxury and depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe-aLUefCkGZg5FtC7l6544H6zBbUucsgKUfh_OWuVI7W-WyIGH8FkDdoKyEjqHifaL__CS50GRpTd7YRFDmq6ljtD6RkGykon6fOloa-e0AeqERUbQhN46r99tSWw3kD8rgFX1yFRttyfKWSJG_np6iODx_JXaRqCept99k2I85xh2T3NrMonSEZwsFGDGhx2UTsS5Hc_NDkEj_lz1BJANqhfcZjzAgVGdcrsBK-itNUrN5B8y5enDg">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-1">Selected Design</p>
+<h4 class="font-headline-md text-headline-md text-on-background mb-1" style="font-size: 20px;">The Royal Heritage</h4>
+<p class="font-body-md text-on-surface-variant">Includes RSVP Link &amp; Itinerary</p>
+</div>
+</div>
+<button class="font-label-md text-label-md text-primary border border-outline-variant rounded-lg px-4 py-2 hover:bg-surface-container transition-colors">Edit Design</button>
+</div>
+</div>
+<!-- Right Column: Interactive Preview & CTA -->
+<div class="xl:col-span-5 flex flex-col items-center xl:items-end">
+<div class="w-full max-w-[360px] flex flex-col gap-stack-md">
+<!-- Guest Selector for Preview -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/30 w-full flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest text-xs">Previewing as Guest</label>
+<div class="relative">
+<select class="appearance-none w-full bg-surface-container border-none border-b border-outline-variant focus:border-primary focus:ring-0 text-on-background font-body-md py-2 pl-3 pr-10 rounded-t-md cursor-pointer transition-colors">
+<option>Rahul Sharma &amp; Family</option>
+<option>Priya Patel (Single)</option>
+<option>Mr. &amp; Mrs. Kapoor</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+<p class="text-caption text-outline mt-1 text-right">Viewing exactly what they will receive</p>
+</div>
+<!-- Mobile Phone Mockup -->
+<div class="w-[320px] h-[640px] bg-black rounded-[3rem] p-3 shadow-2xl relative mx-auto overflow-hidden ring-1 ring-white/10">
+<!-- Screen -->
+<div class="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative flex flex-col">
+<!-- Status Bar Area (Mock) -->
+<div class="h-8 bg-[#075E54] w-full flex items-center justify-between px-6 pt-1 text-white/90 font-sans text-xs shrink-0">
+<span>9:41</span>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined" style="font-size: 14px;">wifi</span>
+<span class="material-symbols-outlined" style="font-size: 14px;">battery_full</span>
+</div>
+</div>
+<!-- WhatsApp Header (Mock) -->
+<div class="h-14 bg-[#075E54] w-full flex items-center px-3 text-white shrink-0 gap-3 shadow-md z-10">
+<span class="material-symbols-outlined">arrow_back</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-white/20">
+<img alt="Sender" class="w-full h-full object-cover" data-alt="A minimal placeholder avatar for a messaging app header." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTCgERL7kJgatuqnT2VF5QLhG9WLNR6ry2PzL_cLlgaM4zwxDI0SvRNofV2dgUtDmsOUFI6fjXuieh1KTasbbCOFFmyBjEJASXbBirr2OYuxNGLAuqzv8PBA_z0pCbxP-NKeiV9tvJzYVXD4dgo0xW0ijyMKFyBOyuPze0CGrSwN7jDdFTM7HaHfIWwLFbkmg81zUc6IjK7u9_mXxaf01fRXFeIIXok5QmfdtCDAq5qGyzRAcjVPGvcA">
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-sm">Ananya &amp; Vikram</span>
+<span class="text-[10px] text-white/80">Online</span>
+</div>
+</div>
+<!-- Chat Area -->
+<div class="flex-1 bg-[#EFEAE2] p-4 flex flex-col gap-4 overflow-y-auto" style="background-image: url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z\' fill=\'%23000000\' fill-opacity=\'0.03\' fill-rule=\'evenodd\'/%3E');">
+<div class="bg-white rounded-lg p-3 shadow-sm max-w-[85%] self-start relative text-sm font-sans text-gray-800 leading-snug rounded-tl-none">
+<p>Dear Rahul &amp; Family,</p>
+<p class="mt-2">We are thrilled to invite you to celebrate our wedding. Please find our digital invitation and RSVP details below.</p>
+<p class="mt-2">With love,<br>Ananya &amp; Vikram</p>
+<span class="text-[10px] text-gray-400 absolute bottom-1 right-2">9:41 AM</span>
+</div>
+<div class="bg-white rounded-lg p-2 shadow-sm max-w-[90%] self-start flex flex-col gap-2 rounded-tl-none relative w-full">
+<div class="w-full h-40 bg-gray-100 rounded-md overflow-hidden relative border border-gray-200">
+<img alt="Invitation Preview" class="w-full h-full object-cover" data-alt="A highly detailed close-up of a premium, physical wedding invitation card standing upright. It features a minimalist layout with elegant serif typography printed on heavy, textured ivory paper with subtle gold foil accents. The lighting is soft and directional, creating a sense of luxury and depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjfm8gT0f_M9T02Qzy_8l7cldYZINNBinRDCKpJFOohA17LzVr-QsGZVIVpuG-eo7gsBFzp4ZnBI5ABnGnxPRJCnmIFhgiCrR9wxH971iSXShL7cXHucAYkEVVzVe9AjNRdeMuL3KLlet_QOgnEPai6XkWZIs1ahXk7XZhPElscqrgbPIdtdo726VICNzTXgXU4F4bZShF9jNqIkQV-Rcd1glZ94Q0sIQA-jgpqFuGAxKtBb124a_jzA">
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<div class="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-gray-800">open_in_new</span>
+</div>
+</div>
+</div>
+<div class="px-1 pb-4">
+<h5 class="font-bold text-gray-800 text-sm font-sans">Ananya &amp; Vikram's Wedding</h5>
+<p class="text-xs text-gray-500 font-sans mt-0.5">invitee.io/a-v-wedding</p>
+</div>
+<span class="text-[10px] text-gray-400 absolute bottom-1 right-2">9:41 AM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<div class="w-full mt-4 bg-surface-container-lowest p-6 rounded-2xl shadow-ambient border border-outline-variant/20 flex flex-col gap-4 sticky bottom-6 z-20">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-3">
+<span class="font-body-md text-on-surface-variant">Ready to send?</span>
+<span class="font-label-md text-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full">126 Recipients</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md h-14 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined">send</span>
+                            Send 126 Invitations Now
+                        </button>
+<p class="text-center text-caption text-on-surface-variant mt-1">This action cannot be undone immediately.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
