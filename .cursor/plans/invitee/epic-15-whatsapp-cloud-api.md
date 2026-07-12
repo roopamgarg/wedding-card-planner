@@ -118,3 +118,31 @@ Business-initiated invites must be pre-approved templates.
 - FB SDK is not loaded on any page other than channel settings
 
 **Tests:** component — gating matrix (fake → dev button, configured → popup launcher invoked (SDK mocked), unconfigured → disabled + tooltip), popup-closed and Meta-error paths; e2e — existing fake-provider journey unchanged; real popup remains on the manual checklist (requires a verified Meta app).
+
+---
+
+## INV-074: Remove SMS and Email sending channels — WhatsApp-only distribution — *W12*
+**Blocked by:** INV-071 (completed)
+**Files:** touches services, controllers, channel + share UI, webhook routes, schema, env, docs, and most channel/share test suites
+
+**Product decision (2026-07-12):** distribution goes WhatsApp-only for now. SMS has no automated from-the-user's-number path (see the SMS options analysis) and Email is descoped with it. Removal is complete per the decision — git history preserves everything if either channel returns (a revived Twilio/DLT path would be a fresh ticket).
+
+**Explicit scope guard:** "Email" = the email *sending channel*. Untouched: email/password + Google **authentication** (Better Auth), `Guest.email` as stored contact data, and paste-import email detection (still useful contact info; only sending through it goes away).
+
+### Removal checklist
+- **Services:** delete `sms.service.ts`; delete `email.service.ts` (+ `EmailDeliveryError`, fake outbox) — its only consumers are invite sends and EMAIL-channel OTP, both being removed; uninstall the `resend` package
+- **Webhook:** delete `/api/webhooks/resend` route + the Svix-style `verifyWebhookSignature` (keep `verifyMetaSignature`); Resend cases drop out of `handleProviderEvent` callers
+- **Channels:** settings page renders only the WhatsApp card (deep-link OTP + Business connect); `ChannelController.link/verify` lose the EMAIL branch (OTP delivery becomes dev-echo only until Twilio); last-verified-channel guard unchanged
+- **Delivery:** `sendInvites` drops the email branch and `needsEmail` logic — eligibility is phone-only, skip reason only "no phone number"; `smsService.buildSmsLink` path removed (WA deep link remains); FSM statuses stay as-is (all still used by the two WhatsApp paths)
+- **Share UI:** SendInviteModal channel step simplifies (WhatsApp variants only); DeliveryBoard channel filter removed or reduced
+- **Schema:** migration narrows `ChannelType` to `WHATSAPP` (recreate enum + cast; delete non-WhatsApp `LinkedChannel`/`OtpChallenge` rows first — dev data only) and applies to both DBs. `Delivery.channel` historical rows: dev-only, delete alongside
+- **Env/docs:** strip `RESEND_*`, `EMAIL_PROVIDER`, `EMAIL_FROM` from `.env.example`, `.env.local`, README, TESTING.md (fake-provider convention now cites WhatsApp only); update `docs/wireframes/channels.md` note; INV-038 stays cancelled
+- **Tests:** delete/rewrite email+SMS unit suites (services, channel EMAIL branches, delivery email path); migrate e2e helpers off SMS — channel/OTP journeys move to the WhatsApp deep-link card, share journey to WA; golden path + a11y specs re-verified
+
+**Acceptance criteria:**
+- `grep -ri "resend\|sms" apps/web/lib apps/web/components apps/web/app` returns no sending-channel hits (auth/Better Auth internals excluded)
+- Settings page shows exactly one channel card; share flow offers only WhatsApp sends
+- Auth flows (email/password, Google) fully intact — regression-guarded by existing auth e2e
+- Full gate green with the rewritten suites; no orphaned FSM states or dead env vars
+
+**Tests:** the rewritten channel/share/golden-path e2e ARE the proof; plus a unit assertion that `ChannelType` accepts only `WHATSAPP` post-migration.

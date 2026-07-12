@@ -221,6 +221,9 @@ todos:
   - id: inv-073
     content: "INV-073: Replace dev-fake WhatsApp Business connect with real Embedded Signup popup"
     status: pending
+  - id: inv-074
+    content: "INV-074: Remove SMS and Email sending channels — WhatsApp-only distribution"
+    status: pending
 isProject: false
 ---
 

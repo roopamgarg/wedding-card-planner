@@ -79,6 +79,7 @@ Mirrors `.cursor/plans/invitee_full_app_cfbdf566.plan.md` frontmatter. Epic deta
 | INV-071 | Automated WA send path + status webhooks | W11 | 069, 070 | completed |
 | INV-072 | My Weddings home (post-login cards + routing) | W10 | 021, 023 | completed |
 | INV-073 | Real Embedded Signup popup (remove dev-fake WA connect) | W12 | 069 | pending |
+| INV-074 | Remove SMS + Email sending channels (WhatsApp-only) | W12 | 071 | pending |
 
 **W10 (post-MVP de-deferred):** Google OAuth — the login design already shows "Continue with Google"; detail in `.cursor/plans/invitee/epic-03-landing-auth-ui.md`. Note: full Google consent flow can't run in CI — e2e covers button + redirect initiation; the round-trip is a documented manual check.
 
